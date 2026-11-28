@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sell your Toronto home as-is, privately | Jason Pittelli, Realtor®</title>
+  <meta name="description" content="No repairs, no cleaning, no public listing. Sell your GTA home as-is, privately, to vetted cash and pre-approved buyers. Free, confidential, no obligation." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="signature.css?v=1" />
+  <style>
+    body { background: var(--sky); }
+    .page { max-width: 580px; margin: 96px auto 48px; padding: 32px; background: #fff; border-radius: 18px; box-shadow: 0 12px 40px rgba(15,27,45,.14); }
+    .page ul.points { padding-left: 18px; color: var(--slate); line-height: 1.75; font-size: 15px; }
+    .page .hp { position: absolute; left: -9999px; }
+    .page .done { color: #1e7b34; font-weight: 500; }
+    .page .fine { font-size: 12px; color: var(--muted); margin-top: 18px; line-height: 1.55; }
+    .page .quote { border-left: 3px solid var(--gold); padding: 6px 14px; color: var(--slate); font-size: 14px; margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="./"><span class="logo-a">Neighbourhood</span><span class="logo-b">Fit</span><small>An educated approach to where you live</small></a>
+    <a class="tag" href="https://homeistoronto.ca" target="_blank" rel="noopener">homeistoronto.ca ↗</a>
+  </header>
+
+  <main class="page">
+    <p class="eyebrow">Private sale · Toronto &amp; GTA</p>
+    <h1>Sell your home as-is. <em>Quietly.</em></h1>
+    <p class="lead">Repairs you can't face. A house that's hard to show. An estate to settle, or tenants in place. You don't have to fix it, stage it or put it on MLS. I'll bring it privately to my list of vetted cash and pre-approved buyers — and tell you honestly what it's worth either way.</p>
+    <ul class="points">
+      <li>No repairs, no clean-out, no staging</li>
+      <li>No public listing, no sign, no open houses</li>
+      <li>You choose the buyer and the closing date</li>
+      <li>Free, confidential conversation — no obligation</li>
+    </ul>
+    <p class="quote">No judgement. Every house has a story, and most of the homes I help sell privately need work.</p>
+
+    <form id="asis-form" novalidate>
+      <input id="name" placeholder="First name" required autocomplete="given-name" />
+      <input id="phone" type="tel" placeholder="Phone (best way to reach you)" autocomplete="tel" />
+      <input id="email" type="email" placeholder="Email" required autocomplete="email" />
+      <input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label>Area or postal code (no full address needed)
+        <input id="area" placeholder="e.g. East York, M4C" />
+      </label>
+      <label>What best describes the home?
+        <select id="situation">
+          <option>Needs repairs or updating</option>
+          <option>Estate / inherited property</option>
+          <option>Tenants in place</option>
+          <option>Full of belongings / hard to show</option>
+          <option>Need to sell quickly (life change)</option>
+          <option>I'd just like privacy</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>When would you like to sell?
+        <select id="timeline">
+          <option value="0-3">Within 3 months</option>
+          <option value="3-6" selected>3 – 6 months</option>
+          <option value="6-12">6 – 12 months</option>
+          <option value="12+">Just exploring</option>
+        </select>
+      </label>
+      <label>Best time to call
+        <select id="when"><option>Anytime</option><option>Mornings</option><option>Afternoons</option><option>Evenings</option><option>Weekends</option></select>
+      </label>
+      <label class="check small"><input type="checkbox" id="consent" required /> Contact me about selling my home privately. I can unsubscribe anytime.</label>
+      <p class="small" id="err" role="alert"></p>
+      <button class="btn primary" type="submit">Get a confidential call</button>
+    </form>
+
+    <p class="fine">I'm a licensed Realtor®, not an investor — I don't buy homes myself. Private sales are arranged under a Bosley seller representation agreement, and fees are agreed with you upfront. Cash offers can be below open-market value; I'll show you both numbers so you can decide. No sale price or timeline is guaranteed. <a href="privacy.html">Privacy</a></p>
+
+    <div class="sig" aria-label="Jason Pittelli, Realtor, Bosley Real Estate">
+      <p class="sig-name">Jason Pittelli, <em class="sig-title">Realtor®</em></p>
+      <p><a href="tel:+16472702157">647 270 2157</a></p>
+      <p><a href="mailto:Jpittelli@bosleyrealestate.com">Jpittelli@bosleyrealestate.com</a></p>
+      <div class="sig-logos">
+        <a class="sig-hit" href="https://homeistoronto.ca" target="_blank" rel="noopener">home<b>is</b>toronto.ca</a>
+        <img src="https://homeistoronto.ca/wp-content/uploads/2026/09/Bosley-Logo-EST-1928.png" alt="Bosley Real Estate" />
+      </div>
+      <p class="sig-brokerage">Bosley Real Estate Ltd., Brokerage · 103 Vanderhoof Ave, East York, ON M4G 2H5</p>
+    </div>
+  </main>
+
+  <script src="config.js?v=10"></script>
+  <script>
+  (() => {
+    const C = window.CONFIG, $ = (s) => document.querySelector(s);
+    if (C.googleAdsId) {
+      const s = document.createElement("script"); s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(C.googleAdsId);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date()); gtag("config", C.googleAdsId);
+    }
+    const score = (d) => {
+      let s = { "0-3": 40, "3-6": 20 }[d.timeline] || 0;
+      if (d.phone) s += 20;
+      if (d.situation !== "I'd just like privacy" && d.situation !== "Other") s += 10;
+      return { score: s, tier: s >= 60 ? "HOT" : s >= 30 ? "WARM" : "NURTURE" };
+    };
+    let busy = false;
+    $("#asis-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      const name = $("#name").value.trim(), email = $("#email").value.trim();
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !$("#consent").checked) {
+        $("#err").textContent = "Please add your first name, a valid email and tick the consent box.";
+        return;
+      }
+      busy = true;
+      if ($("#website").value) { $("#asis-form").innerHTML = '<p class="done">✓ Thanks — I\'ll be in touch.</p>'; return; } // spam trap
+      const btn = $("#asis-form button"); btn.disabled = true; btn.textContent = "Sending…";
+      const q = new URLSearchParams(location.search);
+      const lead = {
+        createdAt: new Date().toISOString(), name, email,
+        phone: $("#phone").value.trim(), website: $("#website").value,
+        stage: "AS-IS SELLER — " + $("#situation").value + " (call: " + $("#when").value + ")",
+        timeline: $("#timeline").value, preapproved: false, budget: "",
+        topMatches: "Area: " + ($("#area").value.trim() || "not given"),
+        priorities: "asis-seller",
+        source: q.get("utm_source") || document.referrer || "direct",
+        campaign: [q.get("utm_campaign"), q.get("gclid") && "gclid:" + q.get("gclid")].filter(Boolean).join(" ")
+      };
+      Object.assign(lead, score({ timeline: lead.timeline, phone: lead.phone, situation: $("#situation").value }));
+      try {
+        if (C.leadEndpoint) await fetch(C.leadEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(lead) });
+      } catch (err) { console.warn("Send failed", err); }
+      try { localStorage.setItem("nf_asis_request", JSON.stringify(lead)); } catch (_) {}
+      if (window.gtag && C.googleAdsId && C.googleAdsLeadLabel) {
+        gtag("event", "conversion", { send_to: C.googleAdsId + "/" + C.googleAdsLeadLabel, value: lead.tier === "HOT" ? 100 : lead.tier === "WARM" ? 40 : 10, currency: "CAD" });
+      }
+      $("#asis-form").innerHTML = '<p class="done">✓ Thank you, ' + name.replace(/[<>&"]/g, "") + '. I\'ll call you personally — everything stays confidential.</p>';
+    });
+  })();
+  </script>
+</body>
+</html>
