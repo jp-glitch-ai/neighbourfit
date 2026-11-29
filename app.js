@@ -50,6 +50,7 @@
     steps.forEach((s, j) => s.classList.toggle("active", j === i));
     current = i;
     $("#panel").scrollTop = 0;
+    if (window.innerWidth <= 600 && i > 0) $("#panel").scrollIntoView({ behavior: "smooth", block: "start" }); // phones: start each step at its top
     track("step_view", { step: steps[i].dataset.step });
   };
   document.querySelectorAll("[data-next]").forEach((b) =>
