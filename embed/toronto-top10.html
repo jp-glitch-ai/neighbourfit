@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The NeighbourhoodFit Index 2026: top 10 Toronto neighbourhoods</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://jp-glitch-ai.github.io/neighbourfit/toronto-index.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" />
+  <style>
+    /* Self-contained widget for other sites' iframes. Palette matches NeighbourFit. */
+    :root { --navy: #0f1b2d; --blue: #2357d6; --gold: #b58e43; --sky: #f2f6fc; --slate: #3d4b5c; --muted: #5f6b78; --line: rgba(26, 26, 26, .12); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #fff; color: var(--navy); font-family: Poppins, "Helvetica Neue", Arial, sans-serif; }
+    .w { max-width: 560px; margin: 0 auto; padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: 16px; }
+    .eb { margin: 0 0 4px; font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); }
+    h1 { margin: 0 0 2px; font-size: 20px; font-weight: 500; line-height: 1.2; }
+    .sub { margin: 0 0 8px; font-size: 11.5px; color: var(--muted); }
+    ol { list-style: none; margin: 0; padding: 0; }
+    li a { display: grid; grid-template-columns: 26px 1fr 34px; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 10px; color: var(--navy); text-decoration: none; }
+    li a:hover, li a:focus-visible { background: var(--sky); }
+    li a:focus-visible { outline: 2px solid var(--blue); }
+    .r { font-weight: 600; color: var(--gold); font-size: 14px; }
+    .n { font-size: 14px; }
+    .n i { display: block; height: 3px; margin-top: 3px; border-radius: 2px; background: #e6ebf3; overflow: hidden; }
+    .n i b { display: block; height: 100%; background: var(--blue); }
+    .s { text-align: right; font-weight: 600; color: var(--blue); font-size: 14px; }
+    .cta { display: block; margin: 10px 0 0; padding: 9px 14px; border-radius: 999px; background: var(--blue); color: #fff; text-align: center; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: .04em; }
+    .cta:hover { background: #1f4fbf; }
+    .sig { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11px; color: var(--navy); }
+    .sig p { margin: 0 0 1px; }
+    .sig a { color: var(--navy); text-decoration: none; }
+    .sig .nm { font-size: 13.5px; font-weight: 500; }
+    .sig .nm em { font-size: 10px; font-weight: 400; color: var(--slate); }
+    .sig .logos { display: flex; align-items: center; gap: 14px; margin: 4px 0 2px; }
+    .sig .logos img { height: 22px; width: auto; }
+    .sig .hit { font-size: 13px; font-weight: 500; }
+    .sig .hit b { color: var(--blue); font-weight: 600; }
+    .sig .br { font-size: 10px; color: var(--muted); }
+    @media (max-width: 420px) {
+      .w { padding: 12px 12px 10px; }
+      .sub { display: none; }
+      .n, .s { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="w">
+    <p class="eb">The NeighbourhoodFit Index · 2026</p>
+    <h1>Top 10 Toronto neighbourhoods</h1>
+    <p class="sub">All 158 City of Toronto neighbourhoods scored on 8 factors from public data, weighted equally.</p>
+    <ol id="list"></ol>
+    <a class="cta" id="cta" href="../" target="_blank" rel="noopener">Find your own top 3 in 60 seconds →</a>
+    <div class="sig" aria-label="Jason Pittelli, Realtor, Bosley Real Estate">
+      <p class="nm">Jason Pittelli, <em>Realtor®</em></p>
+      <p><a href="tel:+16472702157" target="_blank" rel="noopener">647 270 2157</a> · <a href="mailto:Jpittelli@bosleyrealestate.com">Jpittelli@bosleyrealestate.com</a></p>
+      <div class="logos"><a class="hit" href="https://homeistoronto.ca" target="_blank" rel="noopener">home<b>is</b>toronto.ca</a><img src="https://homeistoronto.ca/wp-content/uploads/2026/09/Bosley-Logo-EST-1928.png" alt="Bosley Real Estate" /></div>
+      <p class="br">Bosley Real Estate Ltd., Brokerage · 103 Vanderhoof Ave, East York, ON M4G 2H5</p>
+    </div>
+  </div>
+  <script src="../data/neighbourhoods.js?v=10"></script>
+  <script src="../index-core.js?v=1"></script>
+  <script>
+  (() => {
+    const X = window.NFIndex, list = document.getElementById("list");
+    if (!X || !X.ranked.length) {
+      list.innerHTML = '<li><a href="../toronto-index.html" target="_blank" rel="noopener">See the NeighbourhoodFit Index</a></li>';
+      return;
+    }
+    // Credit the site showing this widget: its host goes into utm_source, so leads show "embed:<site>".
+    let host = "";
+    try { host = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+    if (host === location.hostname) host = "";
+    const DEF = { utm_source: host ? "embed:" + host : "embed", utm_medium: "widget", utm_campaign: "index2026" };
+    list.innerHTML = X.ranked.slice(0, 10).map((h) =>
+      `<li><a target="_blank" rel="noopener" href="${X.esc(X.link("../toronto-index.html", {}, DEF))}#hood-${h.id}">` +
+      `<span class="r">${h.rank}</span><span class="n">${X.esc(h.name)}<i><b style="width:${h.index}%"></b></i></span><span class="s">${h.index}</span></a></li>`).join("");
+    document.getElementById("cta").href = X.link("../", {}, DEF);
+  })();
+  </script>
+</body>
+</html>

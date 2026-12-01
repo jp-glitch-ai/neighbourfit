@@ -21,6 +21,13 @@ A second way in: all 158 neighbourhoods shaded on the map by the same scores as 
 - **Refresh shapes/stations/schools:** `python scripts/build_boundaries.py --raw ../nf-raw-data` (same download folder as `build_data.py`), then bump `?v=` on `data/boundaries.js` in `explore.html`.
 - **Pause it:** delete the "Explore all neighbourhoods on the map" link in `index.html` and push; to remove it fully, also delete `explore.html`. The quiz is unaffected either way.
 
+## Index page and embed widget (`toronto-index.html`, `embed/toronto-top10.html`)
+The NeighbourhoodFit Index: Toronto's top 10 all-round neighbourhoods, the even average of the 8 scores in `data/neighbourhoods.js` (shared logic in `index-core.js`). It updates by itself whenever the data is rebuilt.
+
+- **Leads:** every link into the map or quiz keeps where the visitor came from. Leads that start on the Index page show `index` in the Sheet's **source** column; leads from the widget on someone else's site show `embed:<their website>` (for example `embed:blogto.com`). The **campaign** column shows `index2026`.
+- **Embed code:** on the Index page ("Put the Index on your site"). It includes a credit line linking back, with your name and the brokerage. The widget needs at most 620 px of height; the code sets 660.
+- **Pause:** remove the "Top 10" link from `explore.html`. To stop the widget on other sites, replace `embed/toronto-top10.html` with a short page linking to the Index (deleting it leaves a broken box on their pages).
+
 ## Daily use
 1. Watch Gmail for 🔥 emails — call HOT leads within 5 minutes.
 2. In the Sheet, update the **status** column (New → Contacted → Appointment → Client / Not a fit).
@@ -48,6 +55,8 @@ A second way in: all 158 neighbourhoods shaded on the map by the same scores as 
 | Explore map says "could not load" | `data/boundaries.js` or `data/neighbourhoods.js` missing, or unpkg.com (Leaflet) blocked. Check DevTools → Network. |
 | Explore map shapes look wrong / ids missing | Re-run `build_boundaries.py`; it stops if the City file doesn't have exactly 158 neighbourhoods. |
 | Quiz doesn't open preset from the map | Check the link has `?priorities=` with valid factor keys (schools, safety, transit, parks, walk, nightlife, quiet, family). Unknown keys are ignored. |
+| Widget is cut off on another site | Their iframe height is smaller than the code's 660 px; ask them to paste the code unchanged. |
+| A lead's source says `embed` with no site name | The other site hides where its visitors come from (referrer policy); the lead still came from the widget. |
 | Ads shows no conversions | Conversions take up to 24 h to appear. Check the tag loads: open the site, DevTools → Network → `gtag/js?id=AW-18288361761`. |
 
 ## Safeguards (tested 2026-11-26)

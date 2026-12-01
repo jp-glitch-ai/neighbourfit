@@ -1,0 +1,47 @@
+/* NeighbourhoodFit Index page. Builds on styles.css (palette, fonts, topbar, buttons). */
+body.ti { height: auto; background: var(--sky); }
+.ti-nav { display: flex; gap: 22px; align-items: center; }
+.ti-nav a { font-size: 13px; color: var(--slate); text-decoration: none; white-space: nowrap; }
+.ti-nav a:hover { color: var(--blue); }
+.ti-main { max-width: 760px; margin: 0 auto; padding: 104px 24px 48px; }
+.ti-hero h1 { font-size: 40px; }
+.ti-hero .lead { max-width: 640px; }
+
+.ti-list { list-style: none; padding: 0; margin: 28px 0; display: grid; gap: 12px; }
+.ti-item { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: start; background: #fff; border-radius: 16px; padding: 18px 20px; box-shadow: 0 6px 24px rgba(15, 27, 45, .08); scroll-margin-top: 90px; }
+.ti-rank { font-size: 28px; font-weight: 600; color: var(--gold); line-height: 1.1; }
+.ti-item h3 { margin: 0; font-size: 19px; font-weight: 500; color: var(--navy); }
+.ti-meta { margin: 4px 0 8px; font-size: 13px; color: var(--muted); }
+.ti-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ti-chips span { font-size: 12px; color: var(--slate); background: var(--sky); border-radius: 999px; padding: 3px 10px; }
+.ti-link { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 500; color: var(--blue); text-decoration: none; }
+.ti-link:hover { text-decoration: underline; }
+.ti-score { text-align: right; }
+.ti-score b { display: block; font-size: 30px; font-weight: 600; color: var(--blue); line-height: 1; }
+.ti-score small { font-size: 11px; color: var(--muted); }
+
+.ti-cta { margin: 32px 0; padding: 24px; border-radius: 18px; background: var(--navy); color: #fff; }
+.ti-cta p { margin: 0 0 6px; }
+.ti-cta .who { color: var(--gold); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+.ti-cta strong { font-size: 19px; font-weight: 500; }
+.ti-cta .small { color: #c9d3e0; }
+.ti-cta .ti-ghost { color: #fff; border-color: rgba(255, 255, 255, .35); margin-top: 10px; }
+
+.ti-method, .ti-embed { margin: 28px 0; }
+.ti-method h2, .ti-embed h2 { font-size: 22px; margin-bottom: 10px; }
+.ti-method p { color: var(--slate); line-height: 1.6; font-size: 14px; }
+.ti-method a, .ti-embed a, .ti-foot a { color: var(--blue); }
+.ti-embed textarea { width: 100%; font-family: Consolas, "Courier New", monospace; font-size: 12px; line-height: 1.5; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--navy); resize: vertical; }
+.ti-copy { width: auto !important; padding: 12px 22px; }
+.ti-foot { margin-top: 12px; }
+
+@media (max-width: 600px) {
+  .ti-main { padding: 92px 16px 32px; }
+  .ti-hero h1 { font-size: 29px; }
+  .ti-item { grid-template-columns: 30px 1fr auto; gap: 10px; padding: 14px; }
+  .ti-rank { font-size: 22px; }
+  .ti-score b { font-size: 24px; }
+  .ti-nav { gap: 14px; }
+  .ti-nav #nav-quiz { display: none; }
+  body.ti .logo small { display: none; }
+}

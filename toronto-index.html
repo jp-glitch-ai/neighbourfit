@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The NeighbourhoodFit Index 2026: Toronto's top 10 all-round neighbourhoods</title>
+  <meta name="description" content="All 158 Toronto neighbourhoods scored on schools, safety, transit, parks, walkability, restaurants, quiet streets and families. See the 10 that score best across the board, then build your own shortlist free." />
+  <link rel="canonical" href="https://jp-glitch-ai.github.io/neighbourfit/toronto-index.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="The NeighbourhoodFit Index 2026: Toronto's top 10 all-round neighbourhoods" />
+  <meta property="og:description" content="158 neighbourhoods, 8 factors from public data, every factor counted the same. Here are the top 10." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://jp-glitch-ai.github.io/neighbourfit/toronto-index.html" />
+  <meta name="theme-color" content="#0f1b2d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="toronto-index.css?v=1" />
+  <link rel="stylesheet" href="signature.css?v=1" />
+</head>
+<body class="ti">
+  <header class="topbar">
+    <a class="logo" href="./"><span class="logo-a">Neighbourhood</span><span class="logo-b">Fit</span><small>An educated approach to where you live</small></a>
+    <nav class="ti-nav"><a href="explore.html" id="nav-map">Explore the map</a><a href="./" id="nav-quiz">Take the quiz</a></nav>
+  </header>
+
+  <main class="ti-main">
+    <section class="ti-hero">
+      <p class="eyebrow">The NeighbourhoodFit Index · 2026</p>
+      <h1>Toronto's top 10 <em>all-round</em> neighbourhoods</h1>
+      <p class="lead">We scored all <span id="n-count">158</span> City of Toronto neighbourhoods on eight things buyers ask about: schools, safety, transit, parks, walkability, restaurants, quiet streets and families. Every factor counts the same. These ten do best across the board.</p>
+    </section>
+
+    <ol class="ti-list" id="list" aria-label="Top 10 neighbourhoods"></ol>
+    <noscript><p class="small">Turn on JavaScript to see the Index, or <a href="explore.html">open the map</a>.</p></noscript>
+
+    <section class="ti-cta">
+      <p class="who">Your own shortlist</p>
+      <p><strong>This list weighs everything equally. Yours should weigh what matters to you.</strong></p>
+      <p class="small">Pick your priorities, budget and timing, and get your personal top 3 in about a minute. Free and private.</p>
+      <a class="btn primary" id="cta-quiz" href="./">Build my shortlist</a>
+      <a class="btn ghost ti-ghost" id="cta-map" href="explore.html">See all 158 on the map</a>
+    </section>
+
+    <section class="ti-method">
+      <h2>How the Index works</h2>
+      <p>Each neighbourhood gets a score from 1 to 10 on each factor, based on where it ranks among Toronto's 158 (10 is the best in the city). The Index is the average of the eight, shown out of 100.</p>
+      <p>Data: City of Toronto Open Data, Toronto Police Service (crime rates 2023 to 2025), TTC schedules, Ontario Ministry of Education (EQAO 2024–25), Statistics Canada 2021 Census and OpenStreetMap. Data updated <span id="built">Nov 24, 2026</span>. <a href="data/SOURCES.md" target="_blank" rel="noopener">Full sources and method</a>.</p>
+      <p class="small">Scores compare neighbourhoods using public data. They are a starting point, not advice, and say nothing about any single home or school. Safety figures are police-reported crime rates per resident, shown for information only.</p>
+    </section>
+
+    <section class="ti-embed">
+      <h2>Put the Index on your site</h2>
+      <p class="small">Free to use, with the credit line included. Copy this code into any web page.</p>
+      <textarea id="embed-code" readonly rows="6" aria-label="Embed code"></textarea>
+      <button class="btn primary ti-copy" id="copy" type="button">Copy embed code</button>
+      <p class="small"><a href="embed/toronto-top10.html" target="_blank" rel="noopener">Preview the widget</a></p>
+    </section>
+
+    <div class="sig" aria-label="Jason Pittelli, Realtor, Bosley Real Estate">
+      <p class="sig-name">Jason Pittelli, <em class="sig-title">Realtor®</em></p>
+      <p><a href="tel:+16472702157">647 270 2157</a></p>
+      <p><a href="mailto:Jpittelli@bosleyrealestate.com">Jpittelli@bosleyrealestate.com</a></p>
+      <div class="sig-logos">
+        <a class="sig-hit" href="https://homeistoronto.ca" target="_blank" rel="noopener">home<b>is</b>toronto.ca</a>
+        <img src="https://homeistoronto.ca/wp-content/uploads/2026/09/Bosley-Logo-EST-1928.png" alt="Bosley Real Estate" />
+      </div>
+      <p class="sig-brokerage">Bosley Real Estate Ltd., Brokerage · 103 Vanderhoof Ave, East York, ON M4G 2H5</p>
+    </div>
+    <p class="small ti-foot"><a href="privacy.html">Privacy</a></p>
+  </main>
+
+  <script src="data/neighbourhoods.js?v=10"></script>
+  <script src="index-core.js?v=1"></script>
+  <script src="toronto-index.js?v=2"></script>
+</body>
+</html>
