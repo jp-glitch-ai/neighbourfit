@@ -4,6 +4,8 @@ A free "find your neighbourhood" tool for Toronto home buyers that turns visitor
 
 **Funnel:** ad / social / SEO → 3-step quiz (priorities, budget, timeline) → top-3 matches on a live map (2 blurred) → email gate → full report + "book a call" CTA → lead lands in Google Sheets, scored HOT / WARM / NURTURE, and hot leads email you instantly.
 
+**Explore map** (`explore.html`): all 158 neighbourhoods shaded on one map by the same scores; pick up to 3 priorities, click an area, then "Get my full neighbourhood report" opens the quiz with those priorities preset. See OPERATIONS.md.
+
 ## Run locally
 ```bash
 npx serve .        # or any static server, then open http://localhost:3000
@@ -37,6 +39,7 @@ To refresh it (e.g. when Toronto Police publish a new year):
 ```bash
 pip install -r scripts/requirements.txt
 python scripts/build_data.py --raw ../nf-raw-data
+python scripts/build_boundaries.py --raw ../nf-raw-data   # Explore map shapes, stations, schools
 ```
 
 ## Next steps

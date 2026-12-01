@@ -13,6 +13,14 @@ Visitor answers a 3-step quiz → sees top-3 neighbourhood matches → gives nam
 
 **Limits:** it never emails or calls leads itself; follow-up is Jason's. No payment or password data is collected.
 
+## Explore map (`explore.html`)
+A second way in: all 158 neighbourhoods shaded on the map by the same scores as the quiz (`data/neighbourhoods.js`), with City boundaries, TTC station and school overlays (`data/boundaries.js`). Visitors pick up to 3 priorities, click an area for its scores and facts, then **Get my full neighbourhood report** opens the quiz with those priorities preset (`./?priorities=schools,transit,parks&hood=99`). The lead then goes through the normal email gate. It collects nothing itself.
+
+- **In the Sheet:** leads that came from the map have `explore:<neighbourhood>` in the **campaign** column.
+- **Safety layer:** police-reported rates, shown with an on-page "information only, not advice" note. Keep that note.
+- **Refresh shapes/stations/schools:** `python scripts/build_boundaries.py --raw ../nf-raw-data` (same download folder as `build_data.py`), then bump `?v=` on `data/boundaries.js` in `explore.html`.
+- **Pause it:** delete the "Explore all neighbourhoods on the map" link in `index.html` and push; to remove it fully, also delete `explore.html`. The quiz is unaffected either way.
+
 ## Daily use
 1. Watch Gmail for 🔥 emails — call HOT leads within 5 minutes.
 2. In the Sheet, update the **status** column (New → Contacted → Appointment → Client / Not a fit).
@@ -37,6 +45,9 @@ Visitor answers a 3-step quiz → sees top-3 neighbourhood matches → gives nam
 | Duplicate rows | Same email + same timestamp is blocked server-side; different timestamps are separate leads (e.g. a call request). |
 | Odd text in a cell starting with ' | Intentional: values starting with = + - @ are stored as text so they can't run as formulas. |
 | Site shows old version | Hard refresh; asset links are versioned (`?v=N` in index.html) — bump N when changing JS/CSS. |
+| Explore map says "could not load" | `data/boundaries.js` or `data/neighbourhoods.js` missing, or unpkg.com (Leaflet) blocked. Check DevTools → Network. |
+| Explore map shapes look wrong / ids missing | Re-run `build_boundaries.py`; it stops if the City file doesn't have exactly 158 neighbourhoods. |
+| Quiz doesn't open preset from the map | Check the link has `?priorities=` with valid factor keys (schools, safety, transit, parks, walk, nightlife, quiet, family). Unknown keys are ignored. |
 | Ads shows no conversions | Conversions take up to 24 h to appear. Check the tag loads: open the site, DevTools → Network → `gtag/js?id=AW-18288361761`. |
 
 ## Safeguards (tested 2026-11-26)

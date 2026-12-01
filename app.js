@@ -80,6 +80,19 @@
     $(`#lv-${k}`).textContent = LEVELS[weights[k]];
   });
 
+  // Arriving from the Explore map (explore.html?…): preset its picks to "Must have", the rest to "Somewhat".
+  const PRE = new URLSearchParams(location.search);
+  const presetKeys = (PRE.get("priorities") || "").split(",").filter((k) => k in weights).slice(0, 3);
+  const fromHood = HOODS.find((h) => h.id === Number(PRE.get("hood")));
+  if (presetKeys.length) {
+    FACTORS.forEach((f) => {
+      weights[f.key] = presetKeys.includes(f.key) ? 5 : 2;
+      document.querySelector(`#sliders input[data-key="${f.key}"]`).value = weights[f.key];
+      $(`#lv-${f.key}`).textContent = LEVELS[weights[f.key]];
+    });
+    show(1); // straight to the priorities step, so the visitor sees (and can adjust) the preset
+  }
+
   // ---------- Matching ----------
   function score(h, budget) {
     let num = 0, den = 0;
@@ -138,7 +151,7 @@
       topMatches: ranked.slice(0, 3).map((h) => `${h.name} (${h.match}%)`).join(", "),
       source: q.get("utm_source") || document.referrer || "direct",
       // gclid lets you later match a closed deal back to the exact Google Ads click.
-      campaign: [q.get("utm_campaign"), q.get("gclid") && `gclid:${q.get("gclid")}`].filter(Boolean).join(" "),
+      campaign: [q.get("utm_campaign"), q.get("gclid") && `gclid:${q.get("gclid")}`, fromHood && `explore:${fromHood.name}`].filter(Boolean).join(" "),
       website: $("#website").value // spam trap; the receiver ignores leads where this is filled
     };
     Object.assign(lead, leadScore(lead));
