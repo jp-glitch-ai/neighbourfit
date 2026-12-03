@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Find your Toronto neighbourhood — NeighbourhoodFit map</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <style>
+    /* Hero map for homeistoronto.ca (iframe). Palette matches NeighbourFit / homeistoronto.ca. */
+    :root { --navy: #0f1b2d; --blue: #2357d6; --gold: #b58e43; --sky: #f2f6fc; --slate: #3d4b5c; --muted: #5f6b78; --line: rgba(26,26,26,.12); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; font-family: Poppins, "Helvetica Neue", Arial, sans-serif; color: var(--navy); background: var(--sky); }
+    #map { position: absolute; inset: 0; }
+    .leaflet-container { font-family: inherit; background: var(--sky); }
+    .card { position: absolute; z-index: 1100; top: 16px; left: 16px; width: 340px; max-height: calc(100% - 32px); overflow-y: auto;
+      background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 10px 34px rgba(15,27,45,.18); }
+    .eb { margin: 0 0 6px; font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); }
+    h1 { margin: 0 0 6px; font-size: 22px; font-weight: 500; line-height: 1.2; }
+    h1 em { font-style: normal; color: var(--gold); }
+    .sub { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font: inherit; font-size: 12.5px; border: 1px solid var(--line); background: #fff; color: var(--navy); border-radius: 999px; padding: 6px 11px; cursor: pointer; }
+    .chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .chip:disabled { opacity: .4; cursor: not-allowed; }
+    .lbl { margin: 12px 0 6px; font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    ol { list-style: none; margin: 0; padding: 0; }
+    .row { display: grid; grid-template-columns: 20px 1fr 40px; gap: 8px; align-items: center; width: 100%; padding: 6px 4px; border: 0; background: none; border-radius: 8px; cursor: pointer; font: inherit; font-size: 13.5px; color: var(--navy); text-align: left; }
+    .row:hover, .row.sel { background: var(--sky); }
+    .row .r { color: var(--gold); font-weight: 600; }
+    .row .s { text-align: right; color: var(--blue); font-weight: 600; }
+    .cta { display: block; margin-top: 12px; padding: 11px 14px; border-radius: 999px; background: var(--blue); color: #fff; text-align: center; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: .04em; }
+    .cta:hover { background: #1f4fbf; }
+    .cta { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 -8px 12px #fff; }
+    .detail { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--sky); font-size: 12.5px; display: none; }
+    .detail.open { display: block; }
+    .detail b { font-size: 15px; font-weight: 500; }
+    .detail .m { color: var(--blue); font-weight: 600; }
+    .note { margin: 10px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+    .note a { color: inherit; }
+    .legend { position: absolute; z-index: 500; right: 56px; top: 12px; background: #fff; border-radius: 10px; padding: 7px 10px; font-size: 11px; box-shadow: 0 2px 8px rgba(15,27,45,.15); }
+    .ramp { display: flex; width: 130px; height: 7px; border-radius: 4px; overflow: hidden; margin: 4px 0 2px; }
+    .ramp i { flex: 1; }
+    .ends { display: flex; justify-content: space-between; color: var(--muted); }
+    @media (max-width: 640px) {
+      .card { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 52%; border-radius: 16px 16px 0 0; padding: 14px; }
+      h1 { font-size: 18px; } .sub { display: none; }
+      .legend { top: 10px; right: 52px; }
+      .leaflet-control-attribution { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="map" role="region" aria-label="Map of Toronto neighbourhoods"></div>
+  <div class="legend"><b id="leg">Your match</b><div class="ramp" id="ramp"></div><div class="ends"><span>Lower</span><span>Higher</span></div></div>
+  <section class="card" aria-label="Find your neighbourhood">
+    <p class="eb">158 Toronto neighbourhoods</p>
+    <h1>Find the neighbourhood that <em>fits</em> you.</h1>
+    <p class="sub">Pick up to 3 things that matter most. The map re-ranks every neighbourhood from public data.</p>
+    <div class="chips" id="prefs" role="group" aria-label="What matters most (pick up to 3)"></div>
+    <p class="lbl">Your top matches</p>
+    <ol id="rank"></ol>
+    <div class="detail" id="detail" aria-live="polite"></div>
+    <a class="cta" id="cta" target="_top" href="../">Get my free neighbourhood report →</a>
+    <p class="note">Scores compare neighbourhoods on public data; a starting point, not advice. <a href="../data/SOURCES.md" target="_blank" rel="noopener">Sources</a> · Jason Pittelli, <i>Realtor®</i> · Bosley Real Estate Ltd., Brokerage</p>
+  </section>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="../data/neighbourhoods.js?v=10"></script>
+  <script src="../data/boundaries.js?v=1"></script>
+  <script>
+  (() => {
+    const H = window.NEIGHBOURHOODS, F = window.FACTORS, B = window.BOUNDARIES, $ = (s) => document.querySelector(s);
+    if (!H || !F || !B || !window.L) { $(".card").innerHTML = '<p class="sub">The map could not load. <a class="cta" target="_top" href="../">Take the free quiz instead</a></p>'; return; }
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const SHORT = { schools: "Schools", safety: "Safety", transit: "Transit", parks: "Parks", walk: "Walkability", nightlife: "Restaurants", quiet: "Quiet", family: "Families" };
+    const KEYS = F.map((f) => f.key);
+    const RAMP = ["#e8eef9", "#c3d3f1", "#8fadea", "#5582de", "#2357d6", "#173d9e", "#0f1b2d"];
+    const color = (v) => RAMP[Math.min(RAMP.length - 1, Math.floor((v / 100) * RAMP.length))];
+    let prefs = ["schools", "transit", "parks"], selected = null;
+    const match = (h) => { const ks = prefs.length ? prefs : KEYS; return Math.round((ks.reduce((a, k) => a + h[k], 0) / ks.length) * 10); };
+    const order = () => [...H].sort((a, b) => match(b) - match(a) || a.name.localeCompare(b.name));
+    // Leads from this map: source "homeistoronto" in the NeighbourFit Leads Sheet.
+    const reportUrl = (h) => { const q = new URLSearchParams({ priorities: prefs.join(","), utm_source: "homeistoronto", utm_medium: "hero-map", utm_campaign: "homepage" }); if (h) q.set("hood", h.id); return "../?" + q; };
+
+    const map = L.map("map", { preferCanvas: true, zoomControl: false, scrollWheelZoom: false, minZoom: 9, maxZoom: 16 });
+    L.control.zoom({ position: "topright" }).addTo(map);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> · City of Toronto · TTC · Toronto Police Service', maxZoom: 19 }).addTo(map);
+    H.forEach((h) => {
+      h._l = L.geoJSON({ type: "MultiPolygon", coordinates: B[String(h.id)] }, { style: { color: "#fff", weight: 1, fillOpacity: 0.8 } })
+        .bindTooltip(() => `${esc(h.name)} · ${match(h)}% match`, { sticky: true }).on("click", () => select(h)).addTo(map);
+    });
+    const all = L.featureGroup(H.map((h) => h._l));
+    // Leave room for the card on the left (desktop) or bottom (phone) when fitting the city.
+    let userMoved = false, fitting = false;
+    map.on("dragstart zoomstart", () => { if (!fitting) userMoved = true; });
+    function fit() {
+      map.invalidateSize(); const s = map.getSize(); if (!s.x || !s.y || userMoved || selected) return;
+      const phone = s.x <= 640;
+      fitting = true;
+      map.fitBounds(all.getBounds(), { paddingTopLeft: phone ? [10, 10] : [370, 10], paddingBottomRight: phone ? [10, Math.round(s.y * 0.5)] : [10, 10], animate: false });
+      fitting = false;
+    }
+    map.setView([43.72, -79.38], 10);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe($("#map"));
+    window.addEventListener("load", fit); requestAnimationFrame(fit);
+
+    function chip(parent, text, on, fn, dis) { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = text; b.disabled = !!dis; b.setAttribute("aria-pressed", on ? "true" : "false"); b.onclick = fn; parent.appendChild(b); }
+    function render() {
+      const P = $("#prefs"); P.innerHTML = "";
+      KEYS.forEach((k) => { const on = prefs.includes(k); chip(P, SHORT[k], on, () => { prefs = on ? prefs.filter((x) => x !== k) : [...prefs, k]; render(); }, !on && prefs.length >= 3); });
+      $("#leg").textContent = "Your match" + (prefs.length ? ": " + prefs.map((k) => SHORT[k]).join(" + ") : "");
+      const list = order();
+      list.forEach((h) => h._l.setStyle({ fillColor: color(match(h)), weight: selected === h ? 3 : 1, color: selected === h ? "#b58e43" : "#fff" }));
+      if (selected) selected._l.bringToFront();
+      $("#rank").innerHTML = "";
+      list.slice(0, 3).forEach((h, i) => { const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.className = "row" + (selected === h ? " sel" : "");
+        b.innerHTML = `<span class="r">${i + 1}</span><span>${esc(h.name)}</span><span class="s">${match(h)}%</span>`; b.onclick = () => select(h); li.appendChild(b); $("#rank").appendChild(li); });
+      const d = $("#detail");
+      if (selected) {
+        const h = selected, rank = list.indexOf(h) + 1, x = h.facts || {};
+        d.innerHTML = `<b>${esc(h.name)}</b> · <span class="m">${match(h)}% match</span> · #${rank} of ${H.length}<br>` +
+          prefs.map((k) => `${SHORT[k]} ${h[k].toFixed(1)}/10`).join(" · ") + (h.price ? `<br>Median home value ≈ ${h.price >= 1000 ? "$" + (h.price / 1000).toFixed(2) + "M" : "$" + h.price + "K"} (2021 Census)` : "");
+        d.classList.add("open");
+      } else d.classList.remove("open");
+      $("#cta").href = reportUrl(selected);
+      $("#cta").textContent = selected ? `Get my free report on ${selected.name} →` : "Get my free neighbourhood report →";
+    }
+    function select(h) { selected = h; userMoved = true; map.flyToBounds(h._l.getBounds(), { padding: [40, 40], maxZoom: 13, duration: 0.6 }); render(); }
+    $("#ramp").innerHTML = RAMP.map((c) => `<i style="background:${c}"></i>`).join("");
+    render();
+  })();
+  </script>
+</body>
+</html>
