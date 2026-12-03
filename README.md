@@ -6,6 +6,8 @@ A free "find your neighbourhood" tool for Toronto home buyers that turns visitor
 
 **Explore map** (`explore.html`): all 158 neighbourhoods shaded on one map by the same scores; pick up to 3 priorities, click an area, then "Get my full neighbourhood report" opens the quiz with those priorities preset. See OPERATIONS.md.
 
+**Homepage hero map** (`embed/hero-map.html`): the map shown at the top of homeistoronto.ca's homepage (iframe); its report button opens the quiz tagged `homeistoronto`.
+
 **Index** (`toronto-index.html`): Toronto's top 10 all-round neighbourhoods (every factor weighted the same), with an embed widget (`embed/toronto-top10.html`) other sites can paste in; widget clicks are tagged `embed:<site>` so leads show which site sent them.
 
 ## Run locally

@@ -28,6 +28,15 @@ The NeighbourhoodFit Index: Toronto's top 10 all-round neighbourhoods, the even 
 - **Embed code:** on the Index page ("Put the Index on your site"). It includes a credit line linking back, with your name and the brokerage. The widget needs at most 620 px of height; the code sets 660.
 - **Pause:** remove the "Top 10" link from `explore.html`. To stop the widget on other sites, replace `embed/toronto-top10.html` with a short page linking to the Index (deleting it leaves a broken box on their pages).
 
+## Homepage hero map (`embed/hero-map.html` on homeistoronto.ca)
+The map at the top of homeistoronto.ca's homepage. Visitors pick up to 3 priorities (Schools, Transit and Parks are on to start), see their top 3 neighbourhoods, click any area for its scores, then "Get my free neighbourhood report" opens the quiz (whole page) with those priorities preset.
+
+- **Where it's placed:** wp-admin → Appearance → Theme File Editor → theme `astra-child` → `template-home.php`, the block between "NeighbourFit hero map" and "END NeighbourFit hero map" right after `get_header();`. It is an iframe 620 px tall (78% of the screen on short screens, never under 520 px).
+- **Leads:** source `homeistoronto`, medium `hero-map`, campaign `homepage` in the Leads Sheet.
+- **Pause / remove:** delete that block in `template-home.php` and click Update File (the rest of the homepage is unchanged). Restart: paste it back (copy kept in the 7-point scorecard `Documents\Agent Scorecards\homepage-hero-map.md`).
+- **Change it:** edit `embed/hero-map.html` here and push; the homepage picks it up in about a minute (no WordPress change needed).
+- **If it shows "The map could not load":** same checks as the Explore map row in Troubleshooting; the box still links to the quiz.
+
 ## Daily use
 1. Watch Gmail for 🔥 emails — call HOT leads within 5 minutes.
 2. In the Sheet, update the **status** column (New → Contacted → Appointment → Client / Not a fit).
@@ -55,6 +64,7 @@ The NeighbourhoodFit Index: Toronto's top 10 all-round neighbourhoods, the even 
 | Explore map says "could not load" | `data/boundaries.js` or `data/neighbourhoods.js` missing, or unpkg.com (Leaflet) blocked. Check DevTools → Network. |
 | Explore map shapes look wrong / ids missing | Re-run `build_boundaries.py`; it stops if the City file doesn't have exactly 158 neighbourhoods. |
 | Quiz doesn't open preset from the map | Check the link has `?priorities=` with valid factor keys (schools, safety, transit, parks, walk, nightlife, quiet, family). Unknown keys are ignored. |
+| Homepage map missing on homeistoronto.ca | A theme update replaced `astra-child/template-home.php`, or the block was removed. Paste the block back (see Homepage hero map). Clear the site cache if it still doesn't show. |
 | Widget is cut off on another site | Their iframe height is smaller than the code's 660 px; ask them to paste the code unchanged. |
 | A lead's source says `embed` with no site name | The other site hides where its visitors come from (referrer policy); the lead still came from the widget. |
 | Ads shows no conversions | Conversions take up to 24 h to appear. Check the tag loads: open the site, DevTools → Network → `gtag/js?id=AW-18288361761`. |
