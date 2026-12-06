@@ -22,14 +22,14 @@ A second way in: all 158 neighbourhoods shaded on the map by the same scores as 
 - **Pause it:** delete the "Explore all neighbourhoods on the map" link in `index.html` and push; to remove it fully, also delete `explore.html`. The quiz is unaffected either way.
 
 ## Index page and embed widget (`toronto-index.html`, `embed/toronto-top10.html`)
-The NeighbourhoodFit Index: Toronto's top 10 all-round neighbourhoods, the even average of the 8 scores in `data/neighbourhoods.js` (shared logic in `index-core.js`). It updates by itself whenever the data is rebuilt.
+The NeighbourhoodFit Index page (full version since Dec 6, 2026): headline stats, five findings with charts, the category map (`index-map.js`), the top 10, best value, family favourites, top 10 by category, a sortable/searchable table of all 158 with a CSV download, embed code and citation. Overall = even average of the 8 scores in `data/neighbourhoods.js` (shared logic in `index-core.js`). Every number and finding is worked out from the data when the page loads, so it updates by itself when the data is rebuilt; re-read the five finding headlines after a rebuild.
 
 - **Leads:** every link into the map or quiz keeps where the visitor came from. Leads that start on the Index page show `index` in the Sheet's **source** column; leads from the widget on someone else's site show `embed:<their website>` (for example `embed:blogto.com`). The **campaign** column shows `index2026`.
 - **Embed code:** on the Index page ("Put the Index on your site"). It includes a credit line linking back, with your name and the brokerage. The widget needs at most 620 px of height; the code sets 660.
 - **Pause:** remove the "Top 10" link from `explore.html`. To stop the widget on other sites, replace `embed/toronto-top10.html` with a short page linking to the Index (deleting it leaves a broken box on their pages).
 
 ## Homepage hero map (`embed/hero-map.html` on homeistoronto.ca)
-The map at the top of homeistoronto.ca's homepage. Visitors pick up to 3 priorities (Schools, Transit and Parks are on to start), see their top 3 neighbourhoods, click any area for its scores, then "Get my free neighbourhood report" opens the quiz (whole page) with those priorities preset.
+The map at the top of homeistoronto.ca's homepage (since Dec 6, 2026 it matches the Index page map). Tabs colour all 158 neighbourhoods by Overall or one category (Schools, Safety, Transit, Parks, Walkability, Restaurants, Quiet, Families) and list that tab's top 5; tapping an area shows all its scores. The button opens the quiz (whole page) with that category and area preset; "See all 158 ranked" opens the Index page. Shared map code: `index-map.js`.
 
 - **Where it's placed:** wp-admin → Appearance → Theme File Editor → theme `astra-child` → `template-home.php`, the block between "NeighbourFit hero map" and "END NeighbourFit hero map" right after `get_header();`. It is an iframe 620 px tall (78% of the screen on short screens, never under 520 px).
 - **Leads:** source `homeistoronto`, medium `hero-map`, campaign `homepage` in the Leads Sheet.
