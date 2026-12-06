@@ -3,45 +3,145 @@ body.ti { height: auto; background: var(--sky); }
 .ti-nav { display: flex; gap: 22px; align-items: center; }
 .ti-nav a { font-size: 13px; color: var(--slate); text-decoration: none; white-space: nowrap; }
 .ti-nav a:hover { color: var(--blue); }
-.ti-main { max-width: 760px; margin: 0 auto; padding: 104px 24px 48px; }
-.ti-hero h1 { font-size: 40px; }
-.ti-hero .lead { max-width: 640px; }
+.ti-nav .ti-navcta { background: var(--blue); color: #fff; padding: 8px 16px; border-radius: 999px; }
+.ti-nav .ti-navcta:hover { background: var(--blue-hover); color: #fff; }
+.ti-main { max-width: 1080px; margin: 0 auto; padding: 104px 24px 48px; }
+.ti-hero h1 { font-size: 44px; }
+.ti-hero .lead { max-width: 720px; font-size: 16px; }
+.ti-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.ti-actions .btn { width: auto; padding: 12px 20px; font-size: 12.5px; }
+.ti-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+.ti-stat { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 6px 24px rgba(15, 27, 45, .06); }
+.ti-stat b { display: block; font-size: 26px; font-weight: 600; color: var(--navy); line-height: 1.15; }
+.ti-stat span { font-size: 12.5px; color: var(--muted); }
 
-.ti-list { list-style: none; padding: 0; margin: 28px 0; display: grid; gap: 12px; }
-.ti-item { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: start; background: #fff; border-radius: 16px; padding: 18px 20px; box-shadow: 0 6px 24px rgba(15, 27, 45, .08); scroll-margin-top: 90px; }
-.ti-rank { font-size: 28px; font-weight: 600; color: var(--gold); line-height: 1.1; }
-.ti-item h3 { margin: 0; font-size: 19px; font-weight: 500; color: var(--navy); }
-.ti-meta { margin: 4px 0 8px; font-size: 13px; color: var(--muted); }
+.ti-sec { margin: 48px 0; }
+.ti-sec > h2, .ti-col > h2, .ti-tablehead h2 { font-size: 26px; font-weight: 500; margin: 0 0 14px; color: var(--navy); }
+.ti-h2b { margin-top: 28px !important; }
+.ti-note { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: 0 0 12px; }
+
+/* Findings */
+.ti-find { position: relative; background: #fff; border-radius: 18px; padding: 24px 24px 18px 72px; margin-bottom: 14px; box-shadow: 0 6px 24px rgba(15, 27, 45, .06); }
+.ti-fn { position: absolute; left: 24px; top: 22px; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+.ti-find h3 { margin: 0 0 6px; font-size: 19px; font-weight: 500; color: var(--navy); line-height: 1.35; }
+.ti-find > p { margin: 0 0 14px; color: var(--slate); font-size: 14px; line-height: 1.6; max-width: 760px; }
+.ti-chart { display: grid; gap: 6px; }
+.ti-crow { display: grid; grid-template-columns: 230px 1fr 70px; gap: 12px; align-items: center; }
+.ti-cl b { display: block; font-size: 13.5px; font-weight: 500; color: var(--navy); }
+.ti-cl small { font-size: 11.5px; color: var(--muted); }
+.ti-cb { height: 12px; background: var(--sky); border-radius: 6px; overflow: hidden; }
+.ti-cb i { display: block; height: 100%; background: linear-gradient(90deg, #5582de, var(--blue)); border-radius: 6px; }
+.ti-cv { text-align: right; font-weight: 600; font-size: 13.5px; color: var(--blue); }
+.ti-cnote { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.ti-src { font-size: 11.5px; color: var(--muted); margin: 12px 0 0 !important; }
+
+/* Map */
+.nfm-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.nfm-tab { font: inherit; font-size: 13px; border: 1px solid var(--line); background: #fff; color: var(--navy); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.nfm-tab[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.ti-mapbox { position: relative; height: 560px; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 24px rgba(15, 27, 45, .1); }
+#m-map { position: absolute; inset: 0; background: var(--sky); }
+.ti-mapfail { padding: 24px; }
+.ti-reset { position: absolute; z-index: 500; left: 12px; top: 12px; font: inherit; font-size: 12.5px; background: #fff; color: var(--navy); border: 0; border-radius: 999px; padding: 8px 14px; box-shadow: 0 2px 8px rgba(15, 27, 45, .18); cursor: pointer; }
+.ti-legend { position: absolute; z-index: 500; left: 12px; bottom: 12px; background: #fff; border-radius: 10px; padding: 8px 12px; font-size: 11.5px; box-shadow: 0 2px 8px rgba(15, 27, 45, .15); }
+.ti-ramp { display: flex; width: 150px; height: 8px; border-radius: 4px; overflow: hidden; margin: 5px 0 3px; }
+.ti-ramp i { flex: 1; }
+.ti-ends { display: flex; justify-content: space-between; color: var(--muted); }
+.ti-info { margin-top: 12px; background: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 6px 24px rgba(15, 27, 45, .06); }
+.nfm-hint { margin: 0; color: var(--muted); font-size: 13.5px; }
+.nfm-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 10px; }
+.nfm-head b { font-size: 18px; font-weight: 500; }
+.nfm-head span { font-size: 12.5px; color: var(--muted); }
+.nfm-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 20px; }
+.nfm-bar { display: grid; grid-template-columns: 82px 1fr 30px; gap: 8px; align-items: center; font-size: 12.5px; color: var(--slate); }
+.nfm-bar i { height: 8px; background: var(--sky); border-radius: 4px; overflow: hidden; }
+.nfm-bar em { display: block; height: 100%; background: #8fadea; }
+.nfm-bar.on { color: var(--navy); font-weight: 600; }
+.nfm-bar.on em { background: var(--blue); }
+.nfm-bar b { text-align: right; font-weight: 600; color: var(--navy); }
+.nfm-price { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.nfm-cta { display: inline-block; margin-top: 12px; padding: 10px 18px; border-radius: 999px; background: var(--blue); color: #fff; text-decoration: none; font-size: 13px; font-weight: 500; }
+.nfm-cta:hover { background: var(--blue-hover); }
+
+/* Lists */
+.ti-lists { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; }
+.ti-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.ti-item { display: grid; grid-template-columns: 40px 1fr auto; gap: 14px; align-items: start; background: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 6px 24px rgba(15, 27, 45, .06); scroll-margin-top: 90px; }
+.ti-rank { font-size: 26px; font-weight: 600; color: var(--gold); line-height: 1.1; }
+.ti-item h3 { margin: 0; font-size: 18px; font-weight: 500; color: var(--navy); }
+.ti-meta { margin: 3px 0 8px; font-size: 12.5px; color: var(--muted); }
 .ti-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .ti-chips span { font-size: 12px; color: var(--slate); background: var(--sky); border-radius: 999px; padding: 3px 10px; }
-.ti-link { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 500; color: var(--blue); text-decoration: none; }
+.ti-link { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 500; color: var(--blue); text-decoration: none; }
 .ti-link:hover { text-decoration: underline; }
 .ti-score { text-align: right; }
-.ti-score b { display: block; font-size: 30px; font-weight: 600; color: var(--blue); line-height: 1; }
+.ti-score b { display: block; font-size: 28px; font-weight: 600; color: var(--blue); line-height: 1; }
 .ti-score small { font-size: 11px; color: var(--muted); }
+.ti-mini { list-style: none; padding: 0; margin: 0; background: #fff; border-radius: 16px; padding: 8px 14px; box-shadow: 0 6px 24px rgba(15, 27, 45, .06); }
+.ti-mini li { display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.ti-mini li:last-child { border-bottom: 0; }
+.ti-mini .r { color: var(--gold); font-weight: 600; }
+.ti-mini .n { color: var(--navy); text-decoration: none; }
+.ti-mini .n:hover { color: var(--blue); text-decoration: underline; }
+.ti-mini .s { color: var(--blue); font-weight: 600; font-size: 13px; white-space: nowrap; }
+.ti-cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.ti-cat h3 { margin: 0 0 4px; font-size: 16px; font-weight: 500; color: var(--navy); }
+.ti-cat .ti-note { min-height: 56px; }
 
-.ti-cta { margin: 32px 0; padding: 24px; border-radius: 18px; background: var(--navy); color: #fff; }
+/* Table */
+.ti-tablehead { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+.ti-tablehead h2 { margin: 0 auto 0 0 !important; }
+.ti-tablehead input { font: inherit; font-size: 13.5px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; min-width: 220px; }
+.ti-small { width: auto !important; margin-top: 0 !important; padding: 10px 16px !important; font-size: 12px !important; }
+.ti-tablewrap { overflow-x: auto; background: #fff; border-radius: 16px; box-shadow: 0 6px 24px rgba(15, 27, 45, .06); }
+.ti-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ti-table th, .ti-table td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ti-table th[scope="row"], .ti-table thead th:nth-child(2) { text-align: left; font-weight: 400; }
+.ti-table th[scope="row"] a { color: var(--navy); text-decoration: none; }
+.ti-table th[scope="row"] a:hover { color: var(--blue); text-decoration: underline; }
+.ti-table thead th { position: sticky; top: 0; background: #fff; }
+.ti-table thead button { font: inherit; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 0; }
+.ti-table td.o { font-weight: 600; color: var(--blue); }
+.ti-table tbody tr:hover { background: var(--sky); }
+.ti-more { width: auto !important; display: block; margin: 14px auto 10px; padding: 12px 22px; }
+
+/* CTA, method, embed */
+.ti-cta { margin: 48px 0; padding: 28px; border-radius: 18px; background: var(--navy); color: #fff; }
 .ti-cta p { margin: 0 0 6px; }
 .ti-cta .who { color: var(--gold); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
-.ti-cta strong { font-size: 19px; font-weight: 500; }
+.ti-cta strong { font-size: 21px; font-weight: 500; }
 .ti-cta .small { color: #c9d3e0; }
-.ti-cta .ti-ghost { color: #fff; border-color: rgba(255, 255, 255, .35); margin-top: 10px; }
-
-.ti-method, .ti-embed { margin: 28px 0; }
-.ti-method h2, .ti-embed h2 { font-size: 22px; margin-bottom: 10px; }
-.ti-method p { color: var(--slate); line-height: 1.6; font-size: 14px; }
+.ti-cta .btn { width: auto; padding: 13px 26px; }
+.ti-method p, .ti-method li { color: var(--slate); line-height: 1.6; font-size: 14px; }
+.ti-method-list { padding-left: 18px; }
 .ti-method a, .ti-embed a, .ti-foot a { color: var(--blue); }
 .ti-embed textarea { width: 100%; font-family: Consolas, "Courier New", monospace; font-size: 12px; line-height: 1.5; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--navy); resize: vertical; }
-.ti-copy { width: auto !important; padding: 12px 22px; }
+.ti-copy { width: auto !important; padding: 11px 20px; margin: 6px 0 14px; }
 .ti-foot { margin-top: 12px; }
 
+@media (max-width: 900px) {
+  .ti-lists { grid-template-columns: 1fr; }
+  .ti-cats { grid-template-columns: repeat(2, 1fr); }
+  .ti-stats { grid-template-columns: repeat(2, 1fr); }
+  .nfm-bars { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 600px) {
   .ti-main { padding: 92px 16px 32px; }
-  .ti-hero h1 { font-size: 29px; }
-  .ti-item { grid-template-columns: 30px 1fr auto; gap: 10px; padding: 14px; }
-  .ti-rank { font-size: 22px; }
-  .ti-score b { font-size: 24px; }
-  .ti-nav { gap: 14px; }
-  .ti-nav #nav-quiz { display: none; }
+  .ti-hero h1 { font-size: 31px; }
+  .ti-sec > h2, .ti-col > h2, .ti-tablehead h2 { font-size: 22px; }
+  .ti-find { padding: 20px 16px 16px; }
+  .ti-fn { position: static; margin-bottom: 10px; }
+  .ti-crow { grid-template-columns: 1fr 56px; }
+  .ti-cb { grid-column: 1 / -1; grid-row: 2; }
+  .ti-cats { grid-template-columns: 1fr; }
+  .ti-cat .ti-note { min-height: 0; }
+  .ti-mapbox { height: 440px; }
+  .nfm-bars { grid-template-columns: 1fr; }
+  .ti-item { grid-template-columns: 28px 1fr auto; gap: 10px; padding: 14px; }
+  .ti-rank { font-size: 21px; }
+  .ti-score b { font-size: 23px; }
+  .ti-nav { gap: 12px; }
+  .ti-nav a:not(.ti-navcta) { display: none; }
   body.ti .logo small { display: none; }
+  .ti-tablehead input { min-width: 0; flex: 1; }
 }

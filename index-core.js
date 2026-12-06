@@ -27,5 +27,5 @@
     return u.toString();
   }
 
-  window.NFIndex = { ranked, strengths, label, esc, money, link, SITE, built: (window.DATA_META || {}).built };
+  window.NFIndex = { ranked, strengths, label, esc, money, link, SITE, keys, short: SHORT, built: (window.DATA_META || {}).built };
 })();
