@@ -16,53 +16,18 @@
     html, body { margin: 0; height: 100%; font-family: Poppins, "Helvetica Neue", Arial, sans-serif; color: var(--navy); background: var(--sky); }
     #map { position: absolute; inset: 0; }
     .leaflet-container { font-family: inherit; background: var(--sky); }
-    .card { position: absolute; z-index: 1100; top: 16px; left: 16px; width: 360px; max-height: calc(100% - 32px); overflow-y: auto;
-      background: #fff; border-radius: 16px; padding: 18px 18px 0; box-shadow: 0 10px 34px rgba(15,27,45,.18); }
-    .eb { margin: 0 0 6px; font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); }
-    h1 { margin: 0 0 10px; font-size: 21px; font-weight: 500; line-height: 1.2; }
-    h1 em { font-style: normal; color: var(--gold); }
-    .nfm-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
-    .nfm-tab { font: inherit; font-size: 12px; border: 1px solid var(--line); background: #fff; color: var(--navy); border-radius: 999px; padding: 5px 10px; cursor: pointer; }
-    .nfm-tab[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-    .lbl { margin: 12px 0 4px; font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-    ol { list-style: none; margin: 0; padding: 0; }
-    .nfm-row { display: grid; grid-template-columns: 20px 1fr 34px; gap: 8px; align-items: center; width: 100%; padding: 5px 4px; border: 0; background: none; border-radius: 8px; cursor: pointer; font: inherit; font-size: 13px; color: var(--navy); text-align: left; }
-    .nfm-row:hover, .nfm-row.sel { background: var(--sky); }
-    .nfm-row .r { color: var(--gold); font-weight: 600; }
-    .nfm-row .s { text-align: right; color: var(--blue); font-weight: 600; }
-    .info { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--sky); font-size: 12px; }
-    .nfm-hint { margin: 0; color: var(--muted); }
-    .nfm-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 6px; }
-    .nfm-head b { font-size: 14.5px; font-weight: 500; }
-    .nfm-head span { font-size: 11px; color: var(--muted); white-space: nowrap; }
-    .nfm-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; }
-    .nfm-bar { display: grid; grid-template-columns: 64px 1fr 22px; gap: 5px; align-items: center; font-size: 11px; color: var(--slate); }
-    .nfm-bar i { height: 6px; background: #fff; border-radius: 3px; overflow: hidden; }
-    .nfm-bar em { display: block; height: 100%; background: #8fadea; }
-    .nfm-bar.on { color: var(--navy); font-weight: 600; }
-    .nfm-bar.on em { background: var(--blue); }
-    .nfm-bar b { text-align: right; font-weight: 600; }
-    .nfm-price { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
-    .foot { position: sticky; bottom: 0; background: #fff; padding: 10px 0 12px; margin-top: 4px; box-shadow: 0 -8px 12px #fff; }
-    .cta { display: block; padding: 11px 14px; border-radius: 999px; background: var(--blue); color: #fff; text-align: center; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: .03em; }
-    .cta:hover { background: #1f4fbf; }
-    .more { display: block; margin-top: 6px; text-align: center; font-size: 12px; color: var(--blue); }
-    .note { margin: 8px 0 0; font-size: 10px; color: var(--muted); line-height: 1.4; }
+    .pill { position: absolute; z-index: 1100; left: 16px; top: 16px; padding: 10px 16px; border-radius: 999px; background: var(--blue); color: #fff; text-decoration: none; font-size: 13px; font-weight: 500; box-shadow: 0 4px 14px rgba(15,27,45,.22); }
+    .pill:hover { background: #1f4fbf; }
     .reset { position: absolute; z-index: 500; right: 56px; top: 12px; font: inherit; font-size: 11.5px; background: #fff; color: var(--navy); border: 0; border-radius: 999px; padding: 7px 12px; box-shadow: 0 2px 8px rgba(15,27,45,.18); cursor: pointer; }
     .legend { position: absolute; z-index: 500; right: 12px; bottom: 26px; background: #fff; border-radius: 10px; padding: 7px 10px; font-size: 11px; box-shadow: 0 2px 8px rgba(15,27,45,.15); }
     .ramp { display: flex; width: 130px; height: 7px; border-radius: 4px; overflow: hidden; margin: 4px 0 2px; }
     .ramp i { flex: 1; }
     .ends { display: flex; justify-content: space-between; color: var(--muted); }
-    .fail { padding: 6px 0 14px; font-size: 13px; color: var(--slate); }
     @media (max-width: 640px) {
-      .card { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 56%; border-radius: 16px 16px 0 0; padding: 14px 14px 0; }
-      h1 { font-size: 17px; margin-bottom: 8px; }
-      .nfm-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
-      .nfm-tab { flex: none; }
-      .legend { top: 10px; bottom: auto; right: auto; left: 10px; }
-      .reset { right: 52px; top: 10px; }
+      .pill { left: 10px; top: 10px; font-size: 12px; padding: 8px 12px; }
+      .reset { right: 52px; top: auto; bottom: 26px; }
+      .legend { right: auto; left: 10px; }
       .leaflet-control-attribution { display: none; }
-      .more { display: none; }
     }
   </style>
 </head>
@@ -70,19 +35,7 @@
   <div id="map" role="region" aria-label="Map of Toronto neighbourhoods"></div>
   <button class="reset" id="reset" type="button">Zoom to Toronto</button>
   <div class="legend"><b id="leg">Overall</b><div class="ramp" id="ramp"></div><div class="ends"><span>Lower</span><span>Higher</span></div></div>
-  <section class="card" aria-label="The best neighbourhoods in Toronto">
-    <p class="eb">The NeighbourhoodFit Index 2026</p>
-    <h1>The best neighbourhoods in <em>Toronto</em></h1>
-    <div class="nfm-tabs" id="tabs" role="group" aria-label="Colour the map by"></div>
-    <p class="lbl" id="lbl">Top 5 · Overall</p>
-    <ol id="rank"></ol>
-    <div class="info" id="info" aria-live="polite"></div>
-    <div class="foot">
-      <a class="cta" id="cta" target="_top" href="../">Find the neighbourhood that fits you →</a>
-      <a class="more" id="more" target="_top" href="../toronto-index.html">See all 158 ranked, with findings →</a>
-      <p class="note">Scores compare Toronto's 158 neighbourhoods on public data; a starting point, not advice. Jason Pittelli, <i>Realtor®</i> · Bosley Real Estate Ltd., Brokerage</p>
-    </div>
-  </section>
+  <a class="pill" id="cta" target="_top" href="../">Find the neighbourhood that fits you →</a>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="../data/neighbourhoods.js?v=10"></script>
   <script src="../data/boundaries.js?v=1"></script>
@@ -96,22 +49,15 @@
     const url = (path, extra) => { const q = new URLSearchParams(Object.assign({}, extra, TAGS)); [...q.keys()].forEach((k) => !q.get(k) && q.delete(k)); return path + "?" + q; };
     const CATN = { overall: "Overall", ...X.short };
     const M = window.NFMap && window.NFMap({
-      mapEl: $("#map"), tabsEl: $("#tabs"), listEl: $("#rank"), listN: 5, infoEl: $("#info"), resetEl: $("#reset"),
-      legendTitleEl: $("#leg"), rampEl: $("#ramp"), hint: "Tap any area on the map to see all its scores.",
-      // Leave room for the card on the left (desktop) or bottom (phone) when fitting the city.
-      padTL: (s) => (s.x <= 640 ? [10, 10] : [390, 10]), padBR: (s) => (s.x <= 640 ? [10, Math.round(s.y * 0.55)] : [10, 10]),
-      onChange: ({ cat, sel }) => {
-        $("#lbl").textContent = "Top 5 · " + (CATN[cat] || "Overall");
-        $("#cta").href = url("../", { priorities: cat === "overall" ? "" : cat, hood: sel ? sel.id : "" });
+      mapEl: $("#map"), resetEl: $("#reset"), legendTitleEl: $("#leg"), rampEl: $("#ramp"),
+      // Full-width map: no side panel, so only the pill at top-left needs clearing.
+      padTL: (s) => [10, 10], padBR: (s) => [10, 10],
+      onChange: ({ sel }) => {
+        $("#cta").href = url("../", { hood: sel ? sel.id : "" });
         $("#cta").textContent = sel ? `Get my free report on ${sel.name} →` : "Find the neighbourhood that fits you →";
       }
     });
-    $("#more").href = url("../toronto-index.html", {});
-    if (!M) {
-      $("#tabs").remove(); $("#lbl").remove(); $("#rank").remove(); $("#reset").remove(); $(".legend").remove();
-      $("#info").outerHTML = '<p class="fail">The map could not load right now. You can still get your personal top 3.</p>';
-      $("#cta").href = url("../", {}); $("#cta").textContent = "Take the free quiz →";
-    }
+    if (!M) { $("#cta").href = url("../", {}); $("#cta").textContent = "Take the free quiz →"; }
   })();
   </script>
 </body>
