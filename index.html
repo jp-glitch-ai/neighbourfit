@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <header class="topbar">
@@ -91,12 +91,13 @@
         <p class="small">Unlock your full report: every factor scored, your complete ranking, and what homes in each neighbourhood typically cost. Free and private.</p>
         <input id="name" placeholder="First name" required autocomplete="given-name" />
         <input id="email" type="email" placeholder="Email" required autocomplete="email" />
-        <input id="phone" type="tel" placeholder="Phone (optional)" autocomplete="tel" />
+        <input id="phone" type="tel" placeholder="Mobile number (we'll text you a code)" required autocomplete="tel" />
         <!-- Spam trap: hidden from people, bots fill it in. -->
         <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
         <label class="check small"><input type="checkbox" id="consent" required /> Email me my report and occasional Toronto market insights. Unsubscribe anytime.</label>
         <button class="btn primary" type="submit">Unlock my report</button>
-        <p class="small privacy">Your details go only to Jason Pittelli, REALTOR® (Bosley Real Estate Ltd., Brokerage) to send your report and follow up about your move. Never sold or shared. To see or delete them anytime, contact Jason through <a href="https://homeistoronto.ca" target="_blank" rel="noopener">homeistoronto.ca</a>. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+        <p class="form-err" id="lead-err" role="alert"></p>
+        <p class="small privacy">We'll text a one-time code to confirm your number (message and data rates may apply). Your details go only to Jason Pittelli, REALTOR® (Bosley Real Estate Ltd., Brokerage) to send your report and follow up about your move. Never sold or shared. To see or delete them anytime, contact Jason through <a href="https://homeistoronto.ca" target="_blank" rel="noopener">homeistoronto.ca</a>. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
       </form>
     </section>
 
@@ -114,7 +115,8 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="config.js?v=10"></script>
+  <script src="verify.js?v=1"></script>
   <script src="data/neighbourhoods.js?v=10"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

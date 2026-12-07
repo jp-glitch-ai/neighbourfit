@@ -63,6 +63,8 @@
     resetMap();
     // Allow a fresh lead after "Start over" (the double-submit guard is per lead, not per visit).
     submitting = false;
+    NFVerify.reset($("#lead-form")); // bring the form fields back (they are hidden while a code is entered)
+    $("#lead-err").textContent = "";
     const b = $("#lead-form button[type=submit]");
     b.disabled = false; b.textContent = "Unlock my report";
     show(0);
@@ -135,14 +137,27 @@
     e.preventDefault();
     if (submitting) return;
     submitting = true;
-    const btn = $("#lead-form button[type=submit]");
-    btn.disabled = true; btn.textContent = "Preparing your report…";
+    const form = $("#lead-form"), btn = $("#lead-form button[type=submit]"), errLine = $("#lead-err");
+    // Any failure, or "Change number": back to the form with a message, ready to try again.
+    const fail = (msg) => {
+      NFVerify.reset(form);
+      errLine.textContent = msg || "";
+      submitting = false;
+      btn.disabled = false; btn.textContent = "Unlock my report";
+    };
+    errLine.textContent = "";
+    btn.disabled = true; btn.textContent = "Texting your code…";
+    // The phone number must be confirmed by a one-time text code before the lead is sent.
+    const v = await NFVerify.verify(form, $("#phone").value, $("#website").value);
+    if (!v) { fail(""); $("#phone").focus(); return; }
+    if (v.error) { fail(v.error); return; }
     const q = new URLSearchParams(location.search);
     const lead = {
       createdAt: new Date().toISOString(),
       name: $("#name").value.trim(),
       email: $("#email").value.trim(),
-      phone: $("#phone").value.trim(),
+      phone: v.phone,          // +1XXXXXXXXXX, verified by text
+      phoneToken: v.token,     // proof of that verification; the receiver rejects the lead without it
       budget: $("#budget").selectedOptions[0].text,
       timeline: $("#timeline").value,
       stage: $("#stage").value,
@@ -156,23 +171,29 @@
     };
     Object.assign(lead, leadScore(lead));
 
-    await sendLead(lead);
+    const r = await sendLead(lead);
+    if (!r.ok) {
+      if (r.error === "phone not verified") NFVerify.forget(); // ask for a fresh code next time
+      fail(NFVerify.message(r.error));
+      return;
+    }
+    // Only a lead the receiver accepted counts: conversion and report come after ok:true.
     track("lead", { tier: lead.tier });
     renderReport(lead);
     show(4);
   });
 
+  // Posts the lead and returns the receiver's reply ({ok:true} or {ok:false,error}).
   async function sendLead(lead) {
-    const saved = JSON.parse(localStorage.getItem("nf_leads") || "[]");
-    saved.push(lead); localStorage.setItem("nf_leads", JSON.stringify(saved));
-    if (!C.leadEndpoint) {
-      console.info("[NeighbourFit] No leadEndpoint set in config.js — lead kept in localStorage only:", lead);
-      return;
+    const r = await NFVerify.post(lead);
+    if (r.ok) {
+      try {
+        const { phoneToken, ...keep } = lead; // the token is never stored
+        const saved = JSON.parse(localStorage.getItem("nf_leads") || "[]");
+        saved.push(keep); localStorage.setItem("nf_leads", JSON.stringify(saved));
+      } catch (_) {}
     }
-    try {
-      // text/plain avoids a CORS preflight, which Apps Script can't answer.
-      await fetch(C.leadEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(lead) });
-    } catch (err) { console.warn("Lead send failed", err); }
+    return r;
   }
 
   // ---------- Report ----------
@@ -224,27 +245,45 @@
     const f = document.createElement("form");
     f.className = "callback";
     f.innerHTML = `
-      <input name="phone" type="tel" placeholder="Best phone number" required autocomplete="tel" />
+      <p class="small callback-num"></p>
       <select name="when" aria-label="Best time to call">
         <option>Anytime</option><option>Mornings</option><option>Afternoons</option><option>Evenings</option><option>Weekends</option>
       </select>
       <button class="btn primary" type="submit">Have someone call me</button>`;
-    f.phone.value = lead.phone || "";
+    f.insertAdjacentHTML("beforeend", '<p class="form-err" role="alert"></p>');
+    f.querySelector(".callback-num").textContent = `We'll call ${NFVerify.pretty(lead.phone)}, the number you verified.`;
     let sent = false; // one call request per report
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (sent) return;
       sent = true;
-      const btn = f.querySelector("button");
+      const btn = f.querySelector("button[type=submit]"), errLine = f.querySelector(".form-err");
+      const fail = (msg) => {
+        NFVerify.reset(f);
+        errLine.textContent = msg || "";
+        sent = false;
+        btn.disabled = false; btn.textContent = "Have someone call me";
+      };
+      errLine.textContent = "";
       btn.disabled = true; btn.textContent = "Sending…";
-      await sendLead({
+      // Normally instant (same number, already verified). If the report sat open past the token's 2 hours, this asks for a new code.
+      const v = await NFVerify.verify(f, lead.phone, "");
+      if (!v) { fail(""); return; }
+      if (v.error) { fail(v.error); return; }
+      const r = await sendLead({
         ...lead,
         createdAt: new Date().toISOString(),
-        phone: f.phone.value.trim(),
+        phone: v.phone,
+        phoneToken: v.token,
         stage: `CALL REQUESTED (${f.when.value}) — ${lead.stage}`,
         tier: "HOT",
         score: 100
       });
+      if (!r.ok) {
+        if (r.error === "phone not verified") NFVerify.forget();
+        fail(NFVerify.message(r.error));
+        return;
+      }
       track("callback_request", {});
       f.innerHTML = `<p class="done">✓ Got it — expect a call ${f.when.value === "Anytime" ? "soon" : "in the " + f.when.value.toLowerCase().replace("weekends", "weekend")}.</p>`;
     });
