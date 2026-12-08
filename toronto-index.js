@@ -94,7 +94,7 @@
   // ---------- Map ----------
   const reportUrl = (h, cat) => X.link("./", { priorities: cat === "overall" ? "" : cat, hood: h.id }, DEF);
   const M = window.NFMap && window.NFMap({
-    mapEl: $("#m-map"), tabsEl: $("#m-tabs"), infoEl: $("#m-info"), resetEl: $("#m-reset"),
+    mapEl: $("#m-map"), tabsEl: $("#m-tabs"), districtBtnEl: $("#m-dbtn"), infoEl: $("#m-info"), resetEl: $("#m-reset"),
     legendTitleEl: $("#m-leg"), rampEl: $("#m-ramp"), reportUrl
   });
   if (!M) $("#m-map").innerHTML = '<p class="small ti-mapfail">The map could not load. <a href="explore.html">Open the Explore map</a>.</p>';
@@ -126,21 +126,24 @@
   }).join("");
 
   // ---------- Table ----------
-  const COLS = [["rank", "#"], ["name", "Area"], ["overall", "Overall"], ...K.map((k) => [k, X.short[k]]), ["price", "Home value"]];
+  const HD = window.HOOD_DISTRICT || {};
+  const dOf = (h) => (HD[String(h.id)] || {}).d || "";
+  const COLS = [["rank", "#"], ["name", "Area"], ["district", "District"], ["overall", "Overall"], ...K.map((k) => [k, X.short[k]]), ["price", "Home value"]];
   let sortK = "rank", sortDir = 1, showAll = false;
-  const cell = (h, c) => (c === "rank" ? h.rank : c === "name" ? h.name : c === "price" ? h.price || 0 : val(h, c));
+  const cell = (h, c) => (c === "rank" ? h.rank : c === "name" ? h.name : c === "district" ? dOf(h) : c === "price" ? h.price || 0 : val(h, c));
   function table() {
     const q = $("#q").value.trim().toLowerCase();
+    const qd = q.toUpperCase();
     $("#table thead").innerHTML = `<tr>${COLS.map(([c, t]) => `<th scope="col"><button type="button" data-c="${c}" aria-sort="${sortK === c ? (sortDir > 0 ? "ascending" : "descending") : "none"}">${t}${sortK === c ? (sortDir > 0 ? " ↑" : " ↓") : ""}</button></th>`).join("")}</tr>`;
-    let rows = R.filter((h) => !q || h.name.toLowerCase().includes(q));
+    let rows = R.filter((h) => !q || h.name.toLowerCase().includes(q) || dOf(h) === qd);
     rows.sort((a, b) => { const x = cell(a, sortK), y = cell(b, sortK); return (typeof x === "string" ? x.localeCompare(y) : x - y) * sortDir || a.rank - b.rank; });
     const many = !q && !showAll && rows.length > 25;
     if (many) rows = rows.slice(0, 25);
     $("#more").hidden = !many;
-    $("#table tbody").innerHTML = rows.map((h) => `<tr><td>${h.rank}</td><th scope="row"><a class="js-map" href="#the-map" data-id="${h.id}">${esc(h.name)}</a></th><td class="o">${h.index}</td>${K.map((k) => `<td>${val(h, k)}</td>`).join("")}<td>${h.price ? X.money(h.price) : "–"}</td></tr>`).join("") ||
+    $("#table tbody").innerHTML = rows.map((h) => `<tr><td>${h.rank}</td><th scope="row"><a class="js-map" href="#the-map" data-id="${h.id}">${esc(h.name)}</a></th><td class="d">${dOf(h) || "–"}</td><td class="o">${h.index}</td>${K.map((k) => `<td>${val(h, k)}</td>`).join("")}<td>${h.price ? X.money(h.price) : "–"}</td></tr>`).join("") ||
       `<tr><td colspan="${COLS.length}">No neighbourhood matches “${esc(q)}”.</td></tr>`;
     $("#table thead").querySelectorAll("button").forEach((b) => (b.onclick = () => {
-      const c = b.dataset.c; if (sortK === c) sortDir = -sortDir; else { sortK = c; sortDir = c === "rank" || c === "name" ? 1 : -1; } table();
+      const c = b.dataset.c; if (sortK === c) sortDir = -sortDir; else { sortK = c; sortDir = c === "rank" || c === "name" || c === "district" ? 1 : -1; } table();
     }));
   }
   $("#q").addEventListener("input", table);
@@ -155,8 +158,8 @@
   // ---------- CSV ----------
   function csv() {
     const safeCell = (v) => { let s = String(v ?? ""); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-    const head = ["rank", "neighbourhood", "overall", ...K, "eqao_pct", "crime_per_100k", "green_space_pct", "subway_within_800m", "kids_under_15_pct", "median_home_value_2021_k"];
-    const lines = [head.join(",")].concat(R.map((h) => [h.rank, h.name, h.index, ...K.map((k) => val(h, k)),
+    const head = ["rank", "neighbourhood", "trreb_district", "trreb_community", "overall", ...K, "eqao_pct", "crime_per_100k", "green_space_pct", "subway_within_800m", "kids_under_15_pct", "median_home_value_2021_k"];
+    const lines = [head.join(",")].concat(R.map((h) => [h.rank, h.name, dOf(h), (HD[String(h.id)] || {}).c || "", h.index, ...K.map((k) => val(h, k)),
       h.facts && h.facts.eqao, h.facts && h.facts.crimePer100k, h.facts && h.facts.greenPct, h.facts && h.facts.subway ? "yes" : "no", h.facts && h.facts.kidsPct, h.price].map(safeCell).join(",")));
     lines.push("", safeCell("Source: The NeighbourhoodFit Index 2026 (" + X.SITE + "toronto-index.html), Jason Pittelli, Realtor®, Bosley Real Estate Ltd., Brokerage. Scores 10-100 = rank among Toronto's " + N + " neighbourhoods."));
     const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
