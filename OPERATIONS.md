@@ -29,13 +29,20 @@ The NeighbourhoodFit Index page (full version since Dec 6, 2026): headline stats
 - **Pause:** remove the "Top 10" link from `explore.html`. To stop the widget on other sites, replace `embed/toronto-top10.html` with a short page linking to the Index (deleting it leaves a broken box on their pages).
 
 ## Homepage hero map (`embed/hero-map.html` on homeistoronto.ca)
-The map at the top of homeistoronto.ca's homepage (since Dec 6, 2026 it matches the Index page map). Tabs colour all 158 neighbourhoods by Overall or one category (Schools, Safety, Transit, Parks, Walkability, Restaurants, Quiet, Families) and list that tab's top 5; tapping an area shows all its scores. The button opens the quiz (whole page) with that category and area preset; "See all 158 ranked" opens the Index page. Shared map code: `index-map.js`.
+The map at the top of homeistoronto.ca's homepage (since Dec 8, 2026: navy homeistoronto.ca branding, side panel plus map card, same map as the Index page). Tabs colour all 158 neighbourhoods by Overall or one category (Schools, Safety, Transit, Parks, Walkability, Restaurants, Quiet, Families) and list that tab's top 5; tapping an area shows all its scores. The button opens the quiz (whole page) with that category and area preset; "See all 158 ranked" opens the Index page. Shared map code: `index-map.js`.
 
 - **Where it's placed:** wp-admin → Appearance → Theme File Editor → theme `astra-child` → `template-home.php`, the block between "NeighbourFit hero map" and "END NeighbourFit hero map" right after `get_header();`. It is an iframe 620 px tall (78% of the screen on short screens, never under 520 px).
 - **Leads:** source `homeistoronto`, medium `hero-map`, campaign `homepage` in the Leads Sheet.
 - **Pause / remove:** delete that block in `template-home.php` and click Update File (the rest of the homepage is unchanged). Restart: paste it back (copy kept in the 7-point scorecard `Documents\Agent Scorecards\homepage-hero-map.md`).
 - **Change it:** edit `embed/hero-map.html` here and push; the homepage picks it up in about a minute (no WordPress change needed).
 - **If it shows "The map could not load":** same checks as the Explore map row in Troubleshooting; the box still links to the quiz.
+
+## TRREB districts layer (both maps, since Dec 8, 2026)
+A "TRREB districts" button on both maps draws the 35 TRREB districts (C01–C15, E01–E11, W01–W10) as white outlines with their codes. Each area's tooltip and detail box show its district and TRREB community; the Index table has a District column (type "E01" in the search box) and the CSV has `trreb_district` and `trreb_community`.
+
+- **Approximate:** TRREB publishes no boundary file, so each City neighbourhood is assigned to the district its TRREB community falls in, and outlines are drawn from those shapes. The pages say so; check exact lines in REALM.
+- **Fix an area:** edit its line in `DISTRICT` in `scripts/build_districts.py`, run `python scripts/build_districts.py --raw "C:/Users/jason/Documents/nf-raw-data"`, bump `data/districts.js?v=` in `toronto-index.html` and `embed/hero-map.html`, push.
+- **Turn off:** remove the `data/districts.js` script line from a page; its button hides itself.
 
 ## Daily use
 1. Watch Gmail for 🔥 emails — call HOT leads within 5 minutes.
