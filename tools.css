@@ -35,7 +35,20 @@
 .tl-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .tl-kpis div { background: var(--sky-2); border-radius: 12px; padding: 14px; font-size: 12px; color: var(--muted); }
 .tl-kpis b { display: block; font-size: 24px; font-weight: 500; color: var(--navy); }
+/* Press kit */
+.pk-findings li { margin-bottom: 12px; line-height: 1.65; }
+.pk-findings b { color: var(--navy); font-weight: 600; }
+.pk-src { color: var(--muted); font-size: 12.5px; }
+.pk-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pk-chart { margin: 0; scroll-margin-top: 20px; }
+.pk-chart canvas { width: 100%; height: auto; display: block; border-radius: 12px; }
+.pk-chart figcaption { font-size: 13px; color: var(--slate); margin-top: 8px; line-height: 1.5; }
+.pk-chart figcaption span { display: block; margin-top: 4px; }
+.pk-dl, .pk-link { font: inherit; background: none; border: 0; padding: 0; color: var(--blue); cursor: pointer; text-decoration: underline; }
+.pk-dl { font-size: 12.5px; margin-right: 12px; }
+.tl-card ul + h2 { margin-top: 22px; }
 @media (max-width: 760px) {
+  .pk-charts { grid-template-columns: 1fr; }
   .tl-grid, .tl-calc.on { grid-template-columns: 1fr; }
   .tl-kpis { grid-template-columns: repeat(2, 1fr); }
   .tl-card { padding: 20px; }

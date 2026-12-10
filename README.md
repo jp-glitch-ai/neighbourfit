@@ -12,7 +12,7 @@ A free "find your neighbourhood" tool for Toronto home buyers that turns visitor
 
 **Listings by email** (`listings.html`): a buyer gives area, home type, budget, bedrooms and how often. The lead lands in the Sheet (type `listing-request`) and Jason gets a "New listing request" email with the search laid out for a REALM saved search. Open with `?area=<name>` to prefill. Needs the current `apps-script/Code.gs` deployed (new version) for the new email and columns.
 
-**Press kit** (`press.html`): findings, top 10, CSV, citation and contact, all worked out from the data.
+**Press kit** (`press.html`): data-driven findings with sources, a downloadable chart per finding (PNG, wide and square), top 10, CSV, logos, citation and contact. All worked out from the data.
 
 **Calculators** (`calculators.html`): land transfer tax (Ontario + Toronto, April 1, 2026 rates), mortgage, affordability, closing costs, property tax (Toronto 2026) and rent vs buy. Rates live in `RATES` at the top of `calculators.js`.
 
