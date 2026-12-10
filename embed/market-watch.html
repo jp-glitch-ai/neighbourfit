@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Market Watch archive | TRREB monthly reports</title>
+  <meta name="description" content="Five years of monthly Market Watch reports from the Toronto Regional Real Estate Board (TRREB). Each link opens TRREB's own PDF." />
+  <link rel="canonical" href="https://jp-glitch-ai.github.io/neighbourfit/embed/market-watch.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
+  <style>
+    /* Market Watch archive for homeistoronto.ca /market/ (iframe). Brand: navy #0f1b2d, blue #2357d6, Poppins. */
+    :root { --navy: #0f1b2d; --navy-2: #1d2b40; --blue: #2357d6; --blue-d: #1f4fbf; --paper: #ffffff; --paper-2: #f2f6fc; --line: #d9e2ef; --slate: #4a5a70; --muted: #6b7a90; }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); }
+    body { margin: 0; font-family: Poppins, "Helvetica Neue", Arial, sans-serif; color: var(--navy); background: var(--paper); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    .mw { max-width: 980px; margin: 0 auto; padding: 28px 20px 24px; }
+    h1 { font-size: clamp(24px, 4vw, 32px); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; margin: 0 0 8px; }
+    .intro { margin: 0 0 4px; max-width: 62ch; color: var(--slate); font-size: 15px; }
+    .newest { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .years { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .year { font: inherit; font-size: 14px; font-weight: 500; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--navy); cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+    .year:hover { border-color: var(--blue); color: var(--blue); }
+    .year[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .year .count { font-weight: 400; opacity: .7; margin-left: 2px; font-size: 12px; }
+
+    .panel { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: start; margin-top: 20px; padding: 22px; border-radius: 18px; background: var(--paper-2); }
+    .panel-year { margin: 0; font-size: 64px; font-weight: 300; line-height: .9; letter-spacing: -.04em; color: var(--blue); font-variant-numeric: tabular-nums; }
+    .panel-year small { display: block; margin-top: 10px; font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--muted); line-height: 1.35; }
+    .months { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .months a { display: flex; flex-direction: column; gap: 6px; min-height: 76px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--navy); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+    .months a:hover { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue) inset; }
+    .months .m { font-size: 15px; font-weight: 500; }
+    .months .pdf { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--blue); }
+    .months svg { width: 16px; height: 16px; flex: none; }
+
+    .notes { margin-top: 22px; font-size: 13px; color: var(--slate); max-width: 72ch; }
+    .notes p { margin: 0 0 8px; }
+    .notes a, noscript a { color: var(--blue); text-underline-offset: 2px; }
+    .notes a:hover { color: var(--blue-d); }
+    .source { color: var(--muted); }
+
+    :focus { outline: none; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+    .year:focus-visible { border-radius: 999px; }
+    .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 760px) {
+      .panel { grid-template-columns: 1fr; gap: 14px; padding: 16px; }
+      .panel-year { font-size: 44px; }
+      .panel-year small { display: inline; margin: 0 0 0 10px; }
+      .months { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .mw { padding: 20px 14px 18px; }
+      .months { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .year { padding: 8px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="mw">
+    <h1>Market Watch archive</h1>
+    <p class="intro">Monthly reports from the Toronto Regional Real Estate Board (TRREB). Each link opens TRREB's own PDF.</p>
+    <p class="newest" id="newest"></p>
+
+    <noscript>
+      <p>This list needs JavaScript. <a href="https://trreb.ca/market-watch-archive/" target="_blank" rel="noopener">Open TRREB's full Market Watch archive</a>.</p>
+    </noscript>
+
+    <div id="archive" hidden>
+      <div class="years" id="years" role="group" aria-label="Choose a year"></div>
+      <section class="panel" id="panel" aria-labelledby="panel-year">
+        <p class="panel-year" id="panel-year"></p>
+        <ul class="months" id="months"></ul>
+      </section>
+    </div>
+
+    <div class="notes">
+      <p class="source">Source: Toronto Regional Real Estate Board (TRREB), Market Watch.</p>
+      <p>TRREB later revised some historic figures. For revised numbers, use the <a href="https://trreb.ca/market-data/market-watch-historic-dashboard/" target="_blank" rel="noopener">Market Watch historic dashboard<span class="sr"> (opens in a new tab)</span></a>. For older reports, see <a href="https://trreb.ca/market-watch-archive/" target="_blank" rel="noopener">TRREB's full archive<span class="sr"> (opens in a new tab)</span></a>.</p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      // TRREB publishes each report in the first week of the next month.
+      var FLOOR_LATEST = "2026-11"; // never show a newest month earlier than this
+      var MONTHS_SHOWN = 60;
+      var PDF_BASE = "https://trreb.ca/wp-content/files/market-stats/market-watch/mw";
+      var NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      var ICON_DOC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>';
+      var ICON_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      function idx(y, m) { return y * 12 + (m - 1); }
+
+      function newestMonth(now) {
+        var y = now.getFullYear();
+        var m = now.getMonth() + 1;
+        m -= now.getDate() > 8 ? 1 : 2;
+        while (m < 1) { m += 12; y -= 1; }
+        var f = FLOOR_LATEST.split("-");
+        var fy = parseInt(f[0], 10), fm = parseInt(f[1], 10);
+        if (idx(y, m) < idx(fy, fm)) { y = fy; m = fm; }
+        return { y: y, m: m };
+      }
+
+      function buildMonths(newest) {
+        var out = [];
+        var start = idx(newest.y, newest.m);
+        for (var i = 0; i < MONTHS_SHOWN; i++) {
+          var k = start - i;
+          var y = Math.floor(k / 12), m = (k % 12) + 1;
+          out.push({ y: y, m: m, url: PDF_BASE + pad(y % 100) + pad(m) + ".pdf", label: NAMES[m - 1] + " " + y });
+        }
+        return out; // newest first
+      }
+
+      var newest = newestMonth(new Date());
+      var list = buildMonths(newest);
+      var byYear = {}, years = [];
+      list.forEach(function (it) {
+        if (!byYear[it.y]) { byYear[it.y] = []; years.push(it.y); }
+        byYear[it.y].push(it);
+      });
+
+      var yearsEl = document.getElementById("years");
+      var monthsEl = document.getElementById("months");
+      var panelYear = document.getElementById("panel-year");
+      document.getElementById("newest").textContent = "Newest report here: " + NAMES[newest.m - 1] + " " + newest.y + ". Shows " + MONTHS_SHOWN + " months.";
+
+      function show(y) {
+        var items = byYear[y].slice().sort(function (a, b) { return a.m - b.m; });
+        panelYear.innerHTML = "";
+        panelYear.appendChild(document.createTextNode(String(y)));
+        var s = document.createElement("small");
+        s.textContent = items.length === 1 ? "1 report" : items.length + " reports";
+        panelYear.appendChild(s);
+        monthsEl.innerHTML = "";
+        items.forEach(function (it) {
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = it.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.setAttribute("aria-label", it.label + " Market Watch, PDF, opens in a new tab");
+          a.innerHTML = '<span class="m"></span><span class="pdf">' + ICON_DOC + "<span>Open PDF</span>" + ICON_EXT + "</span>";
+          a.querySelector(".m").textContent = NAMES[it.m - 1];
+          li.appendChild(a);
+          monthsEl.appendChild(li);
+        });
+        Array.prototype.forEach.call(yearsEl.querySelectorAll("button"), function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-year") === String(y) ? "true" : "false");
+        });
+        postHeight();
+      }
+
+      years.forEach(function (y) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "year";
+        b.setAttribute("data-year", String(y));
+        b.setAttribute("aria-pressed", "false");
+        b.setAttribute("aria-controls", "panel");
+        b.innerHTML = String(y) + '<span class="count"></span>';
+        b.querySelector(".count").textContent = " (" + byYear[y].length + ")";
+        b.setAttribute("aria-label", y + ", " + byYear[y].length + " reports");
+        b.addEventListener("click", function () { show(y); });
+        yearsEl.appendChild(b);
+      });
+
+      document.getElementById("archive").hidden = false;
+
+      // Tell the parent page how tall this frame needs to be.
+      var lastH = 0;
+      function postHeight() {
+        if (window.parent === window) return;
+        var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+        if (h === lastH) return;
+        lastH = h;
+        try { window.parent.postMessage({ type: "nf-height", height: h }, "*"); } catch (e) { /* ignore */ }
+      }
+
+      show(years[0]);
+      window.addEventListener("load", postHeight);
+      window.addEventListener("resize", postHeight);
+      if ("ResizeObserver" in window) { new ResizeObserver(postHeight).observe(document.body); }
+      if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+    })();
+  </script>
+</body>
+</html>

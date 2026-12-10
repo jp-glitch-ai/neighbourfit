@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Build my plan: your Toronto path from renting to owning | NeighbourhoodFit</title>
+  <meta name="description" content="Build your own Toronto real estate plan in about a minute. Pick where you are now, move a few sliders and see your numbers and next steps. Free, no sign-up." />
+  <link rel="canonical" href="https://jp-glitch-ai.github.io/neighbourfit/plan.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0f1b2d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="toronto-index.css?v=4" />
+  <link rel="stylesheet" href="signature.css?v=1" />
+  <link rel="stylesheet" href="tools.css?v=1" />
+  <link rel="stylesheet" href="plan.css?v=3" />
+</head>
+<body class="ti pl">
+  <header class="topbar">
+    <a class="logo" href="./"><span class="logo-a">Neighbourhood</span><span class="logo-b">Fit</span><small>An educated approach to where you live</small></a>
+    <nav class="ti-nav"><a href="toronto-index.html">Index</a><a href="calculators.html">Calculators</a><a href="listings.html">Listings by email</a><a href="./" class="ti-navcta">Find my fit</a></nav>
+  </header>
+
+  <main class="ti-main pl-main" id="plan-app">
+    <section class="ti-hero pl-hero">
+      <p class="eyebrow">Build my plan</p>
+      <h1>Your plan starts <em>where you are now</em></h1>
+      <p class="lead">Pick where you are. Move a few sliders. Your numbers and your next steps appear at once.</p>
+      <p class="pl-micro">Free. About a minute. No call required.</p>
+      <p class="pl-welcome" id="welcome" role="status" hidden>Welcome back. Your plan is saved on this device.</p>
+    </section>
+
+    <section class="pl-step" id="step-who" aria-labelledby="h-who">
+      <p class="pl-stepno">Step 1 of 4</p>
+      <h2 id="h-who" tabindex="-1">Where are you now?</h2>
+      <div class="pl-cards" id="personas"></div>
+    </section>
+
+    <section class="pl-step pl-after" id="step-numbers" aria-labelledby="h-numbers">
+      <p class="pl-stepno">Step 2 of 4</p>
+      <h2 id="h-numbers" tabindex="-1">Your numbers</h2>
+      <p class="pl-who" id="who"></p>
+      <div class="pl-grid">
+        <div class="pl-inputs">
+          <div id="fields"></div>
+          <div class="pl-field">
+            <p class="pl-legend" id="l-pri">What matters in a neighbourhood? Pick up to 3.</p>
+            <div class="pl-chips" id="priorities" role="group" aria-labelledby="l-pri"></div>
+            <p class="pl-hint" id="pri-msg" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="pl-numbers">
+          <p class="pl-numhead">Your key numbers</p>
+          <div id="headline" aria-live="polite"></div>
+          <p class="pl-est">Estimates only. See how these numbers are calculated below.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pl-step pl-after" id="step-plan" aria-labelledby="h-plan">
+      <p class="pl-stepno">Step 3 of 4</p>
+      <h2 id="h-plan" tabindex="-1">Your plan</h2>
+      <div class="pl-picks" id="picks" hidden></div>
+      <div class="pl-progress">
+        <div class="pl-bar" id="progress" role="progressbar" aria-label="Plan progress" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0"><i></i></div>
+        <p id="progress-text" aria-live="polite">0 of 0 steps done</p>
+      </div>
+      <h3 class="pl-pathhead">Your path</h3>
+      <p class="pl-hint">Tick each step when you finish it. Each step links to a free tool or guide.</p>
+      <ol class="pl-path" id="path"></ol>
+
+      <details class="pl-how" id="how">
+        <summary>How these numbers are calculated</summary>
+        <ul id="assumptions"></ul>
+        <p class="pl-est">Estimates only. Not financial, legal or tax advice. Confirm your own numbers with your lender, lawyer and accountant.</p>
+      </details>
+    </section>
+
+    <section class="pl-step pl-after" id="step-keep" aria-labelledby="h-keep">
+      <p class="pl-stepno">Step 4 of 4</p>
+      <h2 id="h-keep" tabindex="-1">Keep my plan</h2>
+      <div class="pl-keep">
+        <div class="pl-keepbox">
+          <h3>Print or save as PDF</h3>
+          <p class="pl-hint">Prints your numbers, your path and how the numbers are calculated.</p>
+          <button type="button" class="btn ghost pl-btn" id="print">Print or save as PDF</button>
+          <button type="button" class="btn ghost pl-btn" id="restart">Start over</button>
+        </div>
+        <div class="pl-keepbox tl-card">
+          <form id="pf" novalidate>
+            <h3>Email me my plan</h3>
+            <p class="pl-hint">Jason reads your plan and emails it to you himself, with listings or links that fit. It is not an automatic email.</p>
+            <label>First name <input id="name" required autocomplete="given-name" /></label>
+            <label>Email <input id="email" type="email" required autocomplete="email" /></label>
+            <label>Phone (optional) <input id="phone" type="tel" autocomplete="tel" /></label>
+            <input id="website" name="nf_hp_7" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+            <label class="check small"><input type="checkbox" id="consent" required /> Yes, email me my plan and occasional Toronto market insights. Unsubscribe anytime.</label>
+            <p class="tl-err" id="err" role="alert"></p>
+            <button class="btn primary" type="submit">Ask Jason to email my plan</button>
+            <p class="small privacy">Your details go only to Jason Pittelli, Realtor® (Bosley Real Estate Ltd., Brokerage) to send your plan and follow up about your move. Never sold. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>. Not intended to solicit buyers or sellers currently under contract with a brokerage.</p>
+          </form>
+          <div class="tl-done pl-done" id="done" role="status" tabindex="-1" hidden>
+            <span class="pl-donetick" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L19 7"/></svg></span>
+            <h3>Request sent, <span id="d-name"></span>.</h3>
+            <p>Jason will email you your plan. No email within one business day? Call 647 270 2157.</p>
+            <p>Your plan is also saved on this device.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="small pl-foot">Estimates only. Not financial, legal or tax advice.</p>
+
+    <div class="sig" aria-label="Jason Pittelli, Realtor, Bosley Real Estate">
+      <p class="sig-name">Jason Pittelli, <em class="sig-title">Realtor®</em></p>
+      <p><a href="tel:+16472702157">647 270 2157</a></p>
+      <p><a href="mailto:Jpittelli@bosleyrealestate.com">Jpittelli@bosleyrealestate.com</a></p>
+      <div class="sig-logos">
+        <a class="sig-hit" href="https://homeistoronto.ca" target="_blank" rel="noopener">home<b>is</b>toronto.ca</a>
+        <img src="https://homeistoronto.ca/wp-content/uploads/2026/09/Bosley-Logo-EST-1928.png" alt="Bosley Real Estate" />
+      </div>
+      <p class="sig-brokerage">Bosley Real Estate Ltd., Brokerage · 103 Vanderhoof Ave, East York, ON M4G 2H5</p>
+    </div>
+    <p class="small ti-foot pl-noprint"><a href="toronto-index.html">Index</a> · <a href="calculators.html">Calculators</a> · <a href="listings.html">Listings by email</a> · <a href="privacy.html">Privacy</a></p>
+    <p class="small">The trademarks REALTOR®, REALTORS® and the REALTOR® logo are controlled by The Canadian Real Estate Association (CREA) and identify real estate professionals who are members of CREA. The trademarks MLS®, Multiple Listing Service® and the associated logos are owned by CREA and identify the quality of services provided by real estate professionals who are members of CREA.</p>
+  </main>
+
+  <script src="config.js?v=11"></script>
+  <script src="data/neighbourhoods.js?v=10"></script>
+  <script src="calculators.js?v=3"></script>
+  <script src="plan.js?v=3"></script>
+</body>
+</html>

@@ -29,13 +29,33 @@ The NeighbourhoodFit Index page (full version since Dec 6, 2026): headline stats
 - **Pause:** remove the "Top 10" link from `explore.html`. To stop the widget on other sites, replace `embed/toronto-top10.html` with a short page linking to the Index (deleting it leaves a broken box on their pages).
 
 ## Homepage hero map (`embed/hero-map.html` on homeistoronto.ca)
-The map at the top of homeistoronto.ca's homepage (since Dec 8, 2026: navy homeistoronto.ca branding, side panel plus map card, same map as the Index page). Tabs colour all 158 neighbourhoods by Overall or one category (Schools, Safety, Transit, Parks, Walkability, Restaurants, Quiet, Families) and list that tab's top 5; tapping an area shows all its scores. The button opens the quiz (whole page) with that category and area preset; "See all 158 ranked" opens the Index page. Shared map code: `index-map.js`.
+The map at the top of homeistoronto.ca's homepage. Version 4 (built Dec 10, 2026, NOT pushed yet): the map fills the whole box on a real street map. No side panel, no top-5 list, no rank numbers, no "Lower / Higher" legend (Jason, Dec 10: ranking areas insults the people who live there). Eight push buttons (Parks, Safety, Schools, Transit, Walkable, Food and nightlife, Quiet, Families) light up the areas that stand out for up to 3 picks. Smaller keys add subway stations, school dots and TRREB districts. Tapping an area shows its district, what it stands out for and plain facts for the pressed keys. One button, "Build my plan", opens `plan.html` with the picks and the area. Code: `hero-map.js` + `hero-map.css` (its own engine; `index-map.js` still drives the Index page). Test from the console with `NFHero.press("parks")`, `NFHero.select(id)`, `NFHero.ctaHref()`.
+
+The live site still shows version 3 (navy side panel) until this is pushed.
 
 - **Where it's placed:** wp-admin → Appearance → Theme File Editor → theme `astra-child` → `template-home.php`, the block between "NeighbourFit hero map" and "END NeighbourFit hero map" right after `get_header();`. It is an iframe 620 px tall (78% of the screen on short screens, never under 520 px).
 - **Leads:** source `homeistoronto`, medium `hero-map`, campaign `homepage` in the Leads Sheet.
 - **Pause / remove:** delete that block in `template-home.php` and click Update File (the rest of the homepage is unchanged). Restart: paste it back (copy kept in the 7-point scorecard `Documents\Agent Scorecards\homepage-hero-map.md`).
 - **Change it:** edit `embed/hero-map.html` here and push; the homepage picks it up in about a minute (no WordPress change needed).
-- **If it shows "The map could not load":** same checks as the Explore map row in Troubleshooting; the box still links to the quiz.
+- **If it shows "The map could not load":** same checks as the Explore map row in Troubleshooting; the "Build my plan" button still works.
+- **Where the button goes:** `planUrl` in `config.js`. Empty = `plan.html` on this site. Set it to `https://homeistoronto.ca/my-plan/` once that WordPress page exists, so visitors stay on homeistoronto.ca.
+
+## Build my plan (`plan.html`)
+Built Dec 10, 2026, NOT pushed yet. A visitor picks where they are now (8 starting points, from "I rent" to "I want to invest"), moves a few sliders and gets key numbers plus a step-by-step path with one useful link per step. No contact details are needed to see the plan. Money math comes only from `calculators.js` (`window.NFCalc`). The plan is saved on the visitor's device (`localStorage` key `nf_plan_v1`).
+
+- **Leads:** "Ask Jason to email my plan" posts to the same `leadEndpoint` as Listings by email, type `plan`. Consent box is never pre-ticked. It does not send an automatic email: Jason replies himself.
+- **Embed on homeistoronto.ca:** paste `drafts/wp-kit/my-plan-page.html` into a Custom HTML block on a new page `/my-plan/`. The page sizes itself (it posts `nf-height` to the parent).
+- **Test:** open `plan.html`, run `window.NF_TEST = true` in the console (no network), then use the form. `NFPlan.build("firstbuyer", NFPlan.state.inputs)` returns the numbers.
+- **Pause:** set `planUrl` to the quiz URL, or remove the block from the WordPress page.
+
+## Market Watch archive (`embed/market-watch.html`)
+Built Dec 10, 2026, NOT pushed yet. Year tabs with links to the last 60 TRREB Market Watch reports. Every link opens TRREB's own PDF (`https://trreb.ca/wp-content/files/market-stats/market-watch/mwYYMM.pdf`); nothing is copied or re-hosted. A new month appears by itself after the 8th of the next month.
+
+- **Embed on homeistoronto.ca:** paste `drafts/wp-kit/market-archive-block.html` into a Custom HTML block on `/market/`.
+- **If a link is dead:** TRREB changed its file path. Check https://trreb.ca/market-watch-archive/ and update the pattern in the page.
+
+## WordPress change kit (`drafts/wp-kit/`, never published)
+Click card (`README.md`) and paste-ready blocks for the homeistoronto.ca side: menu order with icons (Buy, Sell, Renovate, Rent > Tenants / Landlords, Invest), the tagline line, the search box text, the `/my-plan/` and `/market/` blocks, the above-the-fold order for `template-home.php`, and page copy for Renovate, Tenants and Landlords. `drafts/` is in `.gitignore`. Blog drafts are in `drafts/blog/`.
 
 ## TRREB districts layer (both maps, since Dec 8, 2026)
 A "TRREB districts" button on both maps draws the 35 TRREB districts (C01–C15, E01–E11, W01–W10) as white outlines with their codes. Each area's tooltip and detail box show its district and TRREB community; the Index table has a District column (type "E01" in the search box) and the CSV has `trreb_district` and `trreb_community`.

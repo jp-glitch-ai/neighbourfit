@@ -5,6 +5,7 @@ window.CONFIG = {
   agentTitle: "REALTOR®",
   brokerage: "Bosley Real Estate Ltd., Brokerage",
   agentSite: "https://homeistoronto.ca",
+  planUrl: "",                       // "Build my plan" page: set to the WordPress page URL once it exists
   bookingUrl: "",                    // e.g. a Calendly link; leave "" to show the "call me" box instead
   // Google Ads: tag ID ("AW-123456789") and the lead conversion label (the part after the slash in send_to).
   googleAdsId: "AW-18288361761",

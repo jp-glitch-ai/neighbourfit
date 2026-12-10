@@ -82,7 +82,8 @@
     const buy = value * .95 - Math.max(0, balance(m.principal, ratePct, 25, yrs * 12));       // 5% cost to sell
     return { buy, rent: portfolio, value };
   }
-  window.NFCalc = { RATES, ltt, minDown, cmhc, payment, mortgage, affordability, closing, rentVsBuy, propTaxRate };
+  window.NFCalc = { RATES, ltt, minDown, cmhc, payment, balance, mortgage, affordability, closing, rentVsBuy, propTaxRate };
+  if (!document.getElementById("tabs")) return;   // loaded for its maths only (plan.html): no calculator UI on this page
 
   // ---------- UI ----------
   const $ = (s, el) => (el || document).querySelector(s);

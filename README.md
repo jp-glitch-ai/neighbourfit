@@ -6,7 +6,9 @@ A free "find your neighbourhood" tool for Toronto home buyers that turns visitor
 
 **Explore map** (`explore.html`): all 158 neighbourhoods shaded on one map by the same scores; pick up to 3 priorities, click an area, then "Get my full neighbourhood report" opens the quiz with those priorities preset. See OPERATIONS.md.
 
-**Homepage hero map** (`embed/hero-map.html`): the category-tab map shown at the top of homeistoronto.ca's homepage (iframe); its report button opens the quiz tagged `homeistoronto`.
+**Homepage hero map** (`embed/hero-map.html`, `hero-map.js`, `hero-map.css`): the full-width push-button map shown at the top of homeistoronto.ca's homepage (iframe). Buttons light up areas that stand out for what the visitor picks; no rankings. Its one button opens **Build my plan** tagged `homeistoronto`.
+
+**Build my plan** (`plan.html`): the visitor picks where they are now and gets their numbers and a step-by-step path, from renting to owning. **Market Watch archive** (`embed/market-watch.html`): links to 5 years of TRREB monthly reports.
 
 **Index** (`toronto-index.html`): all 158 neighbourhoods ranked (every factor weighted the same) with findings, a category map, top 10s, the full table and CSV, and an embed widget (`embed/toronto-top10.html`) other sites can paste in; widget clicks are tagged `embed:<site>` so leads show which site sent them.
 

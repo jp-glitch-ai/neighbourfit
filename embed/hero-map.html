@@ -1,148 +1,52 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Toronto's best neighbourhoods on a map — homeistoronto.ca</title>
+  <title>Map of Toronto neighbourhoods | homeistoronto.ca</title>
+  <meta name="description" content="A map of Toronto's 158 neighbourhoods. Push a button to light up areas that stand out for parks, safety, schools, transit and more, from open public data." />
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <style>
-    /* Hero map for homeistoronto.ca (iframe). homeistoronto.ca brand: navy #0f1b2d, blue #2357d6, light blue #9cc0ff, Poppins. */
-    :root { --navy: #0f1b2d; --navy-2: #1d2b40; --blue: #2357d6; --blue-d: #1f4fbf; --lt: #9cc0ff; --paper-2: #f2f6fc; --mute: #a9b4c4; --line: rgba(255,255,255,.12); }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; font-family: Poppins, "Helvetica Neue", Arial, sans-serif; color: #fff; background: var(--navy); }
-    .wrap { height: 100%; display: grid; grid-template-columns: 360px 1fr; gap: 20px; padding: 20px; }
-    .side { display: flex; flex-direction: column; min-height: 0; }
-    .eb { margin: 0 0 8px; font-size: 10.5px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--lt); }
-    h1 { margin: 0 0 6px; font-size: 27px; font-weight: 500; line-height: 1.15; letter-spacing: -.01em; }
-    h1 em { font-style: normal; color: var(--lt); }
-    .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--mute); line-height: 1.5; }
-    .lbl { margin: 0 0 4px; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
-    .scroll { flex: 1; min-height: 0; overflow-y: auto; }
-    ol { list-style: none; margin: 0; padding: 0; }
-    .nfm-row { display: grid; grid-template-columns: 22px 1fr 36px; gap: 8px; align-items: center; width: 100%; padding: 8px 6px; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: pointer; font: inherit; font-size: 13.5px; color: #fff; text-align: left; }
-    .nfm-row:hover, .nfm-row.sel { background: rgba(156,192,255,.1); }
-    .nfm-row .r { color: var(--lt); font-weight: 600; font-size: 12px; }
-    .nfm-row .s { text-align: right; color: var(--lt); font-weight: 600; }
-    .info { margin-top: 10px; font-size: 12px; }
-    .nfm-hint { margin: 0; color: var(--mute); }
-    .nfm-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 8px; }
-    .nfm-head b { font-size: 15px; font-weight: 500; }
-    .nfm-head span { font-size: 11px; color: var(--mute); white-space: nowrap; }
-    .nfm-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
-    .nfm-bar { display: grid; grid-template-columns: 66px 1fr 22px; gap: 6px; align-items: center; font-size: 11px; color: var(--mute); }
-    .nfm-bar i { height: 5px; background: var(--navy-2); border-radius: 3px; overflow: hidden; }
-    .nfm-bar em { display: block; height: 100%; background: #4f7fe6; }
-    .nfm-bar.on { color: #fff; font-weight: 600; }
-    .nfm-bar.on em { background: var(--lt); }
-    .nfm-bar b { text-align: right; font-weight: 600; color: #fff; }
-    .nfm-price { margin: 8px 0 0; font-size: 11px; color: var(--mute); }
-    .foot { padding-top: 12px; }
-    .cta { display: block; padding: 13px 16px; border-radius: 999px; background: var(--blue); color: #fff; text-align: center; text-decoration: none; font-size: 13.5px; font-weight: 500; }
-    .cta:hover { background: var(--blue-d); }
-    .more { display: block; margin-top: 8px; text-align: center; font-size: 12px; color: var(--lt); }
-    .note { margin: 8px 0 0; font-size: 10px; color: var(--mute); line-height: 1.45; }
-    /* The map card */
-    .card { position: relative; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--line); border-radius: 20px; padding: 14px; background: #0b1524; }
-    .nfm-tabs { display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 2; }
-    .nfm-tab { font: inherit; font-size: 12.5px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: #fff; border-radius: 999px; padding: 6px 13px; cursor: pointer; }
-    .nfm-tab:hover { border-color: var(--lt); }
-    .nfm-tab[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); }
-    #map { flex: 1; min-height: 0; background: transparent; }
-    .leaflet-container { background: transparent; font-family: inherit; }
-    .tools { position: absolute; z-index: 600; right: 14px; top: 56px; display: flex; gap: 6px; }
-    .tool { font: inherit; font-size: 12px; background: var(--navy); color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 7px 13px; cursor: pointer; }
-    .tool:hover { border-color: var(--lt); }
-    .tool[aria-pressed="true"] { background: #fff; color: var(--navy); border-color: #fff; }
-    .nfm-dlabel { color: #fff; font: 600 11px Poppins, Arial, sans-serif; text-align: center; line-height: 18px; text-shadow: 0 0 3px #0f1b2d, 0 0 3px #0f1b2d, 0 0 6px #0f1b2d; pointer-events: none; }
-    .nfm-d { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 6px; background: var(--blue); font-size: 10.5px; font-weight: 600; }
-    .nfm-dist { margin: -4px 0 8px; font-size: 11px; color: var(--mute); }
-    .nfm-dist b { color: #fff; }
-    .legend { display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--mute); padding-top: 8px; }
-    .legend .ramp { width: 130px; height: 7px; border-radius: 4px; }
-    .legend .src { margin-left: auto; font-size: 10.5px; }
-    .leaflet-control-zoom a { background: var(--navy) !important; color: #fff !important; border-color: rgba(255,255,255,.2) !important; }
-    .leaflet-bar { border: 1px solid rgba(255,255,255,.2) !important; }
-    .nfm-tip { background: var(--navy); color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; font-family: Poppins, Arial, sans-serif; font-size: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
-    .nfm-tip::before { display: none; }
-    .fail { font-size: 13px; color: var(--mute); }
-    @media (max-width: 760px) {
-      .wrap { display: flex; flex-direction: column; gap: 10px; padding: 14px; overflow-y: auto; }
-      h1 { font-size: 20px; } .sub { display: none; }
-      .card { flex: none; height: 360px; padding: 10px; border-radius: 16px; }
-      .nfm-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-      .nfm-tab { flex: none; font-size: 12px; padding: 6px 11px; }
-      .tools { top: 50px; right: 10px; }
-      .nfm-dlabel { font-size: 9px; }
-      .tool { font-size: 11px; padding: 6px 10px; }
-      .legend .src { display: none; }
-      .side { display: contents; }
-      .eb, h1 { order: 0; margin-bottom: 0; }
-      .card { order: 1; }
-      .scroll { order: 2; overflow: visible; flex: none; }
-      .foot { order: 3; position: sticky; bottom: -14px; background: var(--navy); padding: 10px 0 14px; }
-      .more { display: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="../hero-map.css?v=20261210d" />
 </head>
 <body>
-  <div class="wrap">
-    <aside class="side">
-      <p class="eb">homeistoronto.ca · Neighbourhood Index 2026</p>
-      <h1>The best neighbourhoods in <em>Toronto</em></h1>
-      <p class="sub">All 158 City of Toronto neighbourhoods ranked on schools, safety, transit, parks, walkability, restaurants, quiet streets and families, from open public data.</p>
-      <div class="scroll">
-        <p class="lbl" id="lbl">Top 5 · Overall</p>
-        <ol id="rank"></ol>
-        <div class="info" id="info" aria-live="polite"></div>
+  <main class="hm">
+    <h1 class="sr-only">Map of Toronto neighbourhoods</h1>
+    <div id="map" role="region" aria-label="Map of Toronto neighbourhoods"></div>
+    <div class="hm-pick" id="hm-pick">
+      <label for="hm-pick-select">Choose an area</label>
+      <select id="hm-pick-select"><option value="">No area chosen</option></select>
+    </div>
+
+    <div class="hm-top" id="hm-top">
+      <div class="hm-legend"><p aria-live="polite"><span class="hm-swatch" id="hm-swatch" hidden aria-hidden="true"><i></i></span><span id="hm-legend-text">Push a button to light up the map.</span></p></div>
+      <p class="hm-fine" id="hm-fine"><span class="long">Contains information licensed under the Open Government Licence – Toronto, the Open Government Licence – Ontario and the Open Government Licence – Toronto Police Service. Map and data © </span><span class="short">Data: Open Government Licence (Toronto, Ontario, Toronto Police Service) · © </span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a><span class="long"> contributors.</span><span id="hm-fine-d" hidden> TRREB district outlines are approximate.</span>
+        <span class="who">Jason Pittelli, <em>Realtor®</em> · Bosley Real Estate Ltd., Brokerage</span></p>
+    </div>
+
+    <div class="hm-dock">
+      <section class="hm-card" id="hm-card" aria-labelledby="hm-card-title" hidden></section>
+      <nav class="hm-rail" id="hm-rail" aria-label="Map layers">
+        <p class="hm-rail-title">Light up the map</p>
+        <div class="hm-keys" id="hm-keys" role="group" aria-label="What matters to you (pick up to 3)"></div>
+        <div class="hm-ovl" id="hm-ovl" role="group" aria-label="Extra map layers"></div>
+      </nav>
+      <div class="hm-go" id="hm-go">
+        <p class="hm-help">What matters to you? Push a button.</p>
+        <a class="hm-cta" id="hm-cta" target="_top" href="../plan.html?utm_source=homeistoronto&amp;utm_medium=hero-map&amp;utm_campaign=homepage">Build my plan →</a>
       </div>
-      <div class="foot">
-        <a class="cta" id="cta" target="_top" href="../">Find the neighbourhood that fits you →</a>
-        <a class="more" id="more" target="_top" href="../toronto-index.html">See all 158 ranked, with findings →</a>
-        <p class="note">Scores compare Toronto's 158 neighbourhoods on public data (City of Toronto, Toronto Police Service, TTC, EQAO, OpenStreetMap); a starting point, not advice. District outlines follow TRREB district names and are approximate. Jason Pittelli, <i>Realtor®</i> · Bosley Real Estate Ltd., Brokerage</p>
-      </div>
-    </aside>
-    <section class="card" aria-label="Map of Toronto neighbourhoods">
-      <div class="nfm-tabs" id="tabs" role="group" aria-label="Colour the map by"></div>
-      <div class="tools"><button class="tool" id="dbtn" type="button" aria-pressed="false" hidden>TRREB districts</button><button class="tool" id="reset" type="button">Zoom to Toronto</button></div>
-      <div id="map" role="region" aria-label="Map of Toronto neighbourhoods"></div>
-      <div class="legend"><span>Lower</span><span class="ramp" id="ramp"></span><span>Higher</span><span class="src">Tap an area to see its scores</span></div>
-    </section>
-  </div>
+    </div>
+  </main>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="../config.js?v=20261210"></script>
   <script src="../data/neighbourhoods.js?v=10"></script>
   <script src="../data/boundaries.js?v=1"></script>
-  <script src="../index-core.js?v=2"></script>
   <script src="../data/districts.js?v=1"></script>
-  <script src="../index-map.js?v=3"></script>
-  <script>
-  (() => {
-    const $ = (s) => document.querySelector(s), X = window.NFIndex || { short: {} };
-    // Leads from this map: source "homeistoronto" in the NeighbourFit Leads Sheet.
-    const TAGS = { utm_source: "homeistoronto", utm_medium: "hero-map", utm_campaign: "homepage" };
-    const url = (path, extra) => { const q = new URLSearchParams(Object.assign({}, extra, TAGS)); [...q.keys()].forEach((k) => !q.get(k) && q.delete(k)); return path + "?" + q; };
-    const CATN = { overall: "Overall", ...X.short };
-    const phone = () => innerWidth <= 760;
-    const M = window.NFMap && window.NFMap({
-      mapEl: $("#map"), tabsEl: $("#tabs"), districtBtnEl: $("#dbtn"), listEl: $("#rank"), listN: phone() ? 3 : 5, infoEl: $("#info"), resetEl: $("#reset"),
-      rampEl: $("#ramp"), hint: "Tap any area on the map to see all its scores.",
-      padTL: () => [10, 46], padBR: () => [10, 10],
-      onChange: ({ cat, sel }) => {
-        $("#lbl").textContent = "Top " + (phone() ? 3 : 5) + " · " + (CATN[cat] || "Overall");
-        $("#cta").href = url("../", { priorities: cat === "overall" ? "" : cat, hood: sel ? sel.id : "" });
-        $("#cta").textContent = sel ? `Get my free report on ${sel.name} →` : "Find the neighbourhood that fits you →";
-      }
-    });
-    $("#more").href = url("../toronto-index.html", {});
-    if (!M) {
-      $(".card").innerHTML = '<p class="fail">The map could not load right now. You can still get your personal top 3.</p>';
-      $("#lbl").remove(); $("#rank").remove(); $("#info").remove();
-      $("#cta").href = url("../", {}); $("#cta").textContent = "Take the free quiz →";
-    }
-  })();
-  </script>
+  <script src="../index-core.js?v=2"></script>
+  <script src="../hero-map.js?v=20261210d"></script>
 </body>
 </html>
