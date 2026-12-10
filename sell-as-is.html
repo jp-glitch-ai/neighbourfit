@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=12" />
   <link rel="stylesheet" href="signature.css?v=1" />
   <style>
     body { background: var(--sky); }
@@ -41,7 +41,7 @@
 
     <form id="asis-form" novalidate>
       <input id="name" placeholder="First name" required autocomplete="given-name" />
-      <input id="phone" type="tel" placeholder="Phone (best way to reach you)" autocomplete="tel" />
+      <input id="phone" type="tel" placeholder="Mobile number (we'll text you a code)" required autocomplete="tel" />
       <input id="email" type="email" placeholder="Email" required autocomplete="email" />
       <input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <label>Area or postal code (no full address needed)
@@ -74,7 +74,7 @@
       <button class="btn primary" type="submit">Get a confidential call</button>
     </form>
 
-    <p class="fine">I'm a licensed Realtor®, not an investor — I don't buy homes myself. Private sales are arranged under a Bosley seller representation agreement, and fees are agreed with you upfront. Cash offers can be below open-market value; I'll show you both numbers so you can decide. No sale price or timeline is guaranteed. <a href="privacy.html">Privacy</a></p>
+    <p class="fine">We'll text a one-time code to confirm your mobile number before your request is sent (message and data rates may apply). I'm a licensed Realtor®, not an investor — I don't buy homes myself. Private sales are arranged under a Bosley seller representation agreement, and fees are agreed with you upfront. Cash offers can be below open-market value; I'll show you both numbers so you can decide. No sale price or timeline is guaranteed. <a href="privacy.html">Privacy</a></p>
 
     <div class="sig" aria-label="Jason Pittelli, Realtor, Bosley Real Estate">
       <p class="sig-name">Jason Pittelli, <em class="sig-title">Realtor®</em></p>
@@ -89,6 +89,7 @@
   </main>
 
   <script src="config.js?v=10"></script>
+  <script src="verify.js?v=1"></script>
   <script>
   (() => {
     const C = window.CONFIG, $ = (s) => document.querySelector(s);
@@ -110,18 +111,30 @@
     $("#asis-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (busy) return;
+      const form = $("#asis-form");
       const name = $("#name").value.trim(), email = $("#email").value.trim();
-      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !$("#consent").checked) {
-        $("#err").textContent = "Please add your first name, a valid email and tick the consent box.";
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !NFVerify.normalize($("#phone").value) || !$("#consent").checked) {
+        $("#err").textContent = "Please add your first name, a valid email, a Canadian or US mobile number we can text, and tick the consent box.";
         return;
       }
+      $("#err").textContent = "";
       busy = true;
       if ($("#website").value) { $("#asis-form").innerHTML = '<p class="done">✓ Thanks — I\'ll be in touch.</p>'; return; } // spam trap
-      const btn = $("#asis-form button"); btn.disabled = true; btn.textContent = "Sending…";
+      const btn = $("#asis-form button[type=submit]"); btn.disabled = true; btn.textContent = "Texting your code…";
+      // Any failure, or "Change number": back to the form with a message, ready to try again.
+      const fail = (msg) => {
+        NFVerify.reset(form);
+        $("#err").textContent = msg || "";
+        busy = false; btn.disabled = false; btn.textContent = "Get a confidential call";
+      };
+      // The phone number must be confirmed by a one-time text code before anything is sent.
+      const v = await NFVerify.verify(form, $("#phone").value, "");
+      if (!v) { fail(""); $("#phone").focus(); return; }
+      if (v.error) { fail(v.error); return; }
       const q = new URLSearchParams(location.search);
       const lead = {
         createdAt: new Date().toISOString(), name, email,
-        phone: $("#phone").value.trim(), website: $("#website").value,
+        phone: v.phone, phoneToken: v.token, website: $("#website").value,
         stage: "AS-IS SELLER — " + $("#situation").value + " (call: " + $("#when").value + ")",
         timeline: $("#timeline").value, preapproved: false, budget: "",
         topMatches: "Area: " + ($("#area").value.trim() || "not given"),
@@ -130,10 +143,13 @@
         campaign: [q.get("utm_campaign"), q.get("gclid") && "gclid:" + q.get("gclid")].filter(Boolean).join(" ")
       };
       Object.assign(lead, score({ timeline: lead.timeline, phone: lead.phone, situation: $("#situation").value }));
-      try {
-        if (C.leadEndpoint) await fetch(C.leadEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(lead) });
-      } catch (err) { console.warn("Send failed", err); }
-      try { localStorage.setItem("nf_asis_request", JSON.stringify(lead)); } catch (_) {}
+      const r = await NFVerify.post(lead);
+      if (!r.ok) { // not saved: no thank-you, no ad conversion
+        if (r.error === "phone not verified") NFVerify.forget();
+        fail(NFVerify.message(r.error));
+        return;
+      }
+      try { const { phoneToken, ...keep } = lead; localStorage.setItem("nf_asis_request", JSON.stringify(keep)); } catch (_) {}
       if (window.gtag && C.googleAdsId && C.googleAdsLeadLabel) {
         gtag("event", "conversion", { send_to: C.googleAdsId + "/" + C.googleAdsLeadLabel, value: lead.tier === "HOT" ? 100 : lead.tier === "WARM" ? 40 : 10, currency: "CAD" });
       }

@@ -112,3 +112,23 @@ label.check input { margin-top: 3px; accent-color: var(--blue); }
 .disclaimer a { color: inherit; }
 .logo .logo-a { color: var(--navy); }
 .logo .logo-b { color: var(--blue); font-weight: 600; }
+
+/* Phone verification (verify.js). !important because inputs/labels are display:block above, so [hidden] alone wouldn't hide them. */
+.verify-hide { display: none !important; }
+.verify { margin: 4px 0 0; }
+.verify-text { font-size: 14px; color: var(--slate); line-height: 1.5; margin: 0 0 10px; }
+.verify .verify-code { font-size: 22px; letter-spacing: .3em; text-align: center; margin-bottom: 6px; }
+.verify-err, .form-err { color: #b3261e; font-size: 13px; line-height: 1.45; margin: 8px 0 0; }
+.verify-err:empty, .form-err:empty { display: none; }
+.verify .btn:disabled, #lead-form .btn:disabled { opacity: .6; cursor: default; }
+.verify-links { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0 0; }
+.verify-link { background: none; border: 0; padding: 4px 0; font: inherit; font-size: 13px; color: var(--blue); text-decoration: underline; cursor: pointer; }
+.verify-link:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+.verify-ok { color: #1e7b34; font-weight: 500; margin: 0; }
+.cta .verify-text, .cta .callback-num { color: #c9d3e0; }
+.cta .callback-num { margin: 0 0 8px; }
+.cta .verify-err, .cta .form-err { color: #ffb4ab; }
+.cta .verify-link { color: #cfe0ff; }
+.cta .verify-link:disabled { color: #8f9bab; }
+.cta .verify-ok { color: #9fe0b0; }
+.verify .verify-code::placeholder { letter-spacing: normal; font-size: 15px; }
