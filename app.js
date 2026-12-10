@@ -177,6 +177,7 @@
 
   // ---------- Report ----------
   function renderReport(lead) {
+    const q0 = new URLSearchParams(location.search);
     $("#report-title").textContent = `${lead.name}, here's where you fit`;
     const bars = (h) => FACTORS.map((f) =>
       `<div class="bar" title="${f.source || ""}">${f.label}<i><b style="width:${h[f.key] * 10}%"></b></i></div>`).join("");
@@ -216,6 +217,11 @@
     } else {
       cta.appendChild(callbackForm(lead));
     }
+    const la = document.createElement("a");
+    la.className = "btn ghost"; la.style.cssText = "color:#fff;border-color:rgba(255,255,255,.4)";
+    la.href = "listings.html?area=" + encodeURIComponent(ranked[0].name) + (q0.get("utm_source") ? "&utm_source=" + encodeURIComponent(q0.get("utm_source")) : "");
+    la.textContent = `Email me new listings in ${ranked[0].name}`;
+    cta.appendChild(la);
     highlight(ranked.slice(0, 5));
   }
 

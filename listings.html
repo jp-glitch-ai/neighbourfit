@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Get new Toronto listings by email | NeighbourhoodFit</title>
+  <meta name="description" content="Tell us the neighbourhood, home type, budget and bedrooms. New MLS® listings that match arrive by email, as often as you choose. Free." />
+  <link rel="canonical" href="https://jp-glitch-ai.github.io/neighbourfit/listings.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0f1b2d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="toronto-index.css?v=4" />
+  <link rel="stylesheet" href="signature.css?v=1" />
+  <link rel="stylesheet" href="tools.css?v=1" />
+</head>
+<body class="ti">
+  <header class="topbar">
+    <a class="logo" href="./"><span class="logo-a">Neighbourhood</span><span class="logo-b">Fit</span><small>An educated approach to where you live</small></a>
+    <nav class="ti-nav"><a href="toronto-index.html">Index</a><a href="calculators.html">Calculators</a><a href="press.html">Press</a><a href="./" class="ti-navcta">Find my fit</a></nav>
+  </header>
+
+  <main class="ti-main" style="max-width:820px">
+    <section class="ti-hero">
+      <p class="eyebrow">New listings by email</p>
+      <h1>Get new listings in <em id="h-area">your neighbourhood</em></h1>
+      <p class="lead">Tell us what you want. Jason sets up your search on the MLS® System. New matches arrive by email, as often as you choose. Free, and you can stop anytime.</p>
+    </section>
+
+    <div class="tl-card">
+      <form id="lf" novalidate>
+        <h2>Your search</h2>
+        <div class="tl-grid">
+          <label class="full">Neighbourhood
+            <input id="area" list="areas" placeholder="Start typing, e.g. Lawrence Park North" required autocomplete="off" />
+            <datalist id="areas"></datalist>
+          </label>
+          <div class="full">
+            <p class="tl-legend">Home type (pick any)</p>
+            <div class="tl-chips" id="types">
+              <label><input type="checkbox" value="Detached" /><span>Detached</span></label>
+              <label><input type="checkbox" value="Semi-detached" /><span>Semi-detached</span></label>
+              <label><input type="checkbox" value="Townhouse" /><span>Townhouse</span></label>
+              <label><input type="checkbox" value="Condo" /><span>Condo</span></label>
+            </div>
+          </div>
+          <label>Budget, up to
+            <select id="budget">
+              <option>$600K</option><option>$800K</option><option>$1M</option><option selected>$1.25M</option><option>$1.5M</option>
+              <option>$2M</option><option>$2.5M</option><option>$3M</option><option>$4M</option><option>No limit</option>
+            </select>
+          </label>
+          <label>Bedrooms
+            <select id="beds"><option>Any</option><option>1 or more</option><option selected>2 or more</option><option>3 or more</option><option>4 or more</option></select>
+          </label>
+          <label class="full">Send new matches
+            <select id="freq"><option>As soon as they list</option><option selected>Once a day</option><option>Once a week</option></select>
+          </label>
+        </div>
+
+        <h2 style="margin-top:18px">What else should Jason know? <span class="small">(optional)</span></h2>
+        <p class="tl-legend">What matters most</p>
+        <div class="tl-chips" id="matters">
+          <label><input type="checkbox" value="Schools" /><span>Schools</span></label>
+          <label><input type="checkbox" value="Transit" /><span>Transit</span></label>
+          <label><input type="checkbox" value="Quiet streets" /><span>Quiet streets</span></label>
+          <label><input type="checkbox" value="Parks" /><span>Parks</span></label>
+          <label><input type="checkbox" value="Shops and cafés" /><span>Shops and cafés</span></label>
+          <label><input type="checkbox" value="Family friendly" /><span>Family friendly</span></label>
+        </div>
+        <div class="tl-grid">
+          <label>Commute
+            <select id="commute"><option value="">No preference</option><option>Up to 30 min by transit</option><option>Up to 45 min by transit</option><option>Up to 60 min by transit</option><option>I drive</option></select>
+          </label>
+          <label>Must-haves
+            <input id="musts" placeholder="e.g. backyard, parking" maxlength="140" />
+          </label>
+        </div>
+
+        <h2 style="margin-top:18px">Where do we send them?</h2>
+        <div class="tl-grid">
+          <label>First name <input id="name" required autocomplete="given-name" /></label>
+          <label>Email <input id="email" type="email" required autocomplete="email" /></label>
+          <label class="full">Phone (optional) <input id="phone" type="tel" autocomplete="tel" /></label>
+        </div>
+        <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+        <label class="check small"><input type="checkbox" id="consent" required /> Yes, email me new listings that match, and occasional Toronto market insights. Unsubscribe anytime.</label>
+        <p class="tl-err" id="err" role="alert"></p>
+        <button class="btn primary" type="submit">Send me listings</button>
+        <p class="small privacy">Your details go only to Jason Pittelli, Realtor® (Bosley Real Estate Ltd., Brokerage) to set up your listing emails and follow up about your move. Never sold or shared. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>. Not intended to solicit buyers or sellers currently under contract with a brokerage.</p>
+      </form>
+      <div class="tl-done" id="done" hidden>
+        <div class="tick">✓</div>
+        <h2>You're set, <span id="d-name"></span>.</h2>
+        <p class="lead">Jason will set up your <b id="d-area"></b> search and email you. Your first listings follow soon after.</p>
+        <p><a class="btn ghost" style="width:auto" href="toronto-index.html">See how every neighbourhood ranks</a></p>
+      </div>
+    </div>
+
+    <div class="sig" aria-label="Jason Pittelli, Realtor, Bosley Real Estate">
+      <p class="sig-name">Jason Pittelli, <em class="sig-title">Realtor®</em></p>
+      <p><a href="tel:+16472702157">647 270 2157</a></p>
+      <p><a href="mailto:Jpittelli@bosleyrealestate.com">Jpittelli@bosleyrealestate.com</a></p>
+      <div class="sig-logos">
+        <a class="sig-hit" href="https://homeistoronto.ca" target="_blank" rel="noopener">home<b>is</b>toronto.ca</a>
+        <img src="https://homeistoronto.ca/wp-content/uploads/2026/09/Bosley-Logo-EST-1928.png" alt="Bosley Real Estate" />
+      </div>
+      <p class="sig-brokerage">Bosley Real Estate Ltd., Brokerage · 103 Vanderhoof Ave, East York, ON M4G 2H5</p>
+    </div>
+    <p class="small ti-foot"><a href="privacy.html">Privacy</a></p>
+  </main>
+
+  <script src="config.js?v=10"></script>
+  <script src="data/neighbourhoods.js?v=10"></script>
+  <script src="listings.js?v=1"></script>
+</body>
+</html>

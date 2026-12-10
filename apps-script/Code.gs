@@ -12,7 +12,9 @@ const MAX_LEN = 300;                                       // per-field cap
 const DEDUPE_ROWS = 500;                                   // how many recent rows to check for repeats
 
 const COLUMNS = ["createdAt", "tier", "score", "name", "email", "phone", "stage", "timeline",
-  "preapproved", "budget", "topMatches", "priorities", "source", "campaign", "status"];
+  "preapproved", "budget", "topMatches", "priorities", "source", "campaign", "status",
+  // Listing-request columns (listings.html). Keep new columns at the end so old rows stay lined up.
+  "type", "area", "homeType", "bedrooms", "frequency", "matters", "commute", "mustHaves"];
 
 // Set to your Sheet's ID (from its URL) when using a standalone script; leave "" if the script is bound to the Sheet.
 const SHEET_ID = "";
@@ -40,7 +42,9 @@ function doPost(e) {
       lock.releaseLock();
     }
 
-    if (NOTIFY_TIERS.includes(lead.tier) && NOTIFY_EMAIL) {
+    if (lead.type === "listing-request" && NOTIFY_EMAIL) {
+      sendListingRequest_(lead);
+    } else if (NOTIFY_TIERS.includes(lead.tier) && NOTIFY_EMAIL) {
       MailApp.sendEmail({
         to: NOTIFY_EMAIL,
         subject: `🔥 ${lead.tier} lead: ${plain_(lead.name)} — ${plain_(lead.timeline)} mo, ${plain_(lead.budget)}`,
@@ -56,6 +60,35 @@ function doPost(e) {
     console.error("doPost failed: " + (err && err.stack || err)); // visible under Executions in the Apps Script editor
     return reply_({ ok: false, error: "server" });
   }
+}
+
+// "New listing request" email: the buyer's search, laid out for a REALM saved search with auto-email.
+// Reply goes straight to the buyer.
+function sendListingRequest_(lead) {
+  const h = (v) => plain_(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const table = (rows) => '<table style="border-collapse:collapse;width:100%;max-width:520px;margin:8px 0 18px">' +
+    rows.filter((r) => r[1]).map((r) => '<tr><td style="padding:9px 12px;border:1px solid #e3e7ee;color:#5f6b78;font-size:13px;width:140px">' + r[0] +
+      '</td><td style="padding:9px 12px;border:1px solid #e3e7ee;font-size:15px;color:#0f1b2d">' + h(r[1]) + "</td></tr>").join("") + "</table>";
+  const html = '<div style="font-family:Arial,sans-serif;color:#0f1b2d;max-width:560px">' +
+    '<h2 style="font-weight:600;font-size:20px">New listing request: a buyer in ' + h(lead.area) + "</h2>" +
+    "<p>" + h(lead.name) + " just asked NeighbourhoodFit for listings in " + h(lead.area) + ", to be sent by email. Reply to this email to reach them directly.</p>" +
+    table([["Name", lead.name], ["Email", lead.email], ["Phone", lead.phone]]) +
+    "<p><b>Their search, for the MLS auto-email:</b></p>" +
+    table([["Area", lead.area], ["Home type", lead.homeType], ["Budget", lead.budget], ["Bedrooms", lead.bedrooms], ["New matches", lead.frequency]]) +
+    "<p>Set up a REALM saved search for " + h(lead.area) + " matching their search, sent " + h(String(lead.frequency || "").toLowerCase()) + ".</p>" +
+    ((lead.matters || lead.commute || lead.mustHaves) ? "<p><b>What else they told us:</b></p>" +
+      table([["What matters most", lead.matters], ["Commute", lead.commute], ["Must-haves", lead.mustHaves]]) : "") +
+    '<p style="color:#5f6b78;font-size:12px">Consent to email: yes (ticked on the form). Source: ' + h(lead.source) + " " + h(lead.campaign) +
+    ". Buyers usually go with the first agent who answers. Reply within the hour.</p></div>";
+  const opts = {
+    to: NOTIFY_EMAIL,
+    subject: "New listing request: a buyer in " + plain_(lead.area),
+    htmlBody: html,
+    body: plain_(lead.name) + " (" + plain_(lead.email) + ") wants listings in " + plain_(lead.area) + ": " + plain_(lead.homeType) + ", " +
+      plain_(lead.budget) + ", " + plain_(lead.bedrooms) + " bedrooms, " + plain_(lead.frequency) + "."
+  };
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(lead.email))) opts.replyTo = String(lead.email);
+  MailApp.sendEmail(opts);
 }
 
 function validate_(lead) {
@@ -105,5 +138,7 @@ function getSheet_() {
     sh.appendRow(COLUMNS);
     sh.setFrozenRows(1);
   }
+  // Add headers for columns added after the Sheet was first made.
+  if (sh.getLastColumn() < COLUMNS.length) sh.getRange(1, 1, 1, COLUMNS.length).setValues([COLUMNS]);
   return sh;
 }

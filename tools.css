@@ -1,0 +1,42 @@
+/* Shared by listings.html, press.html and calculators.html. Builds on styles.css + toronto-index.css. */
+.tl-card { background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 8px 28px rgba(15, 27, 45, .08); margin: 24px 0; }
+.tl-card h2 { font-size: 22px; font-weight: 500; margin: 0 0 14px; }
+.tl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.tl-grid .full { grid-column: 1 / -1; }
+.tl-card textarea { width: 100%; font: inherit; font-size: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--sky-2); margin-top: 6px; }
+.tl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 16px; }
+.tl-chips label { margin: 0; cursor: pointer; }
+.tl-chips input { position: absolute; opacity: 0; }
+.tl-chips span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; color: var(--slate); background: #fff; }
+.tl-chips input:checked + span { background: var(--blue); border-color: var(--blue); color: #fff; }
+.tl-chips input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+.tl-legend { font-size: 14px; color: var(--slate); margin: 0; }
+.tl-card .btn.primary { width: auto; padding: 14px 30px; }
+.tl-card .btn:disabled { opacity: .6; cursor: default; }
+.tl-done { text-align: center; padding: 20px 0; }
+.tl-done .tick { font-size: 44px; color: #1f9d55; }
+.tl-err { color: #b3261e; font-size: 13px; min-height: 18px; margin: 6px 0 0; }
+
+/* Calculators */
+.tl-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.tl-tabs button { font: inherit; font-size: 13px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--slate); cursor: pointer; }
+.tl-tabs button[aria-selected=true] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.tl-calc { display: none; }
+.tl-calc.on { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.tl-out { background: var(--navy); color: #fff; border-radius: 14px; padding: 22px; align-self: start; }
+.tl-out .big { font-size: 34px; font-weight: 500; margin: 2px 0 12px; }
+.tl-out .cap { color: #9cc0ff; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.tl-out table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.tl-out td { padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+.tl-out td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.tl-out .note { color: #c9d3e0; font-size: 12px; line-height: 1.5; margin: 12px 0 0; }
+.tl-list { padding-left: 20px; line-height: 1.8; color: var(--slate); font-size: 14.5px; }
+.tl-list a, .tl-card p a { color: var(--blue); }
+.tl-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tl-kpis div { background: var(--sky-2); border-radius: 12px; padding: 14px; font-size: 12px; color: var(--muted); }
+.tl-kpis b { display: block; font-size: 24px; font-weight: 500; color: var(--navy); }
+@media (max-width: 760px) {
+  .tl-grid, .tl-calc.on { grid-template-columns: 1fr; }
+  .tl-kpis { grid-template-columns: repeat(2, 1fr); }
+  .tl-card { padding: 20px; }
+}
