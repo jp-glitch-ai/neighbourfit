@@ -219,7 +219,8 @@
     }
     const la = document.createElement("a");
     la.className = "btn ghost"; la.style.cssText = "color:#fff;border-color:rgba(255,255,255,.4)";
-    la.href = "listings.html?area=" + encodeURIComponent(ranked[0].name) + (q0.get("utm_source") ? "&utm_source=" + encodeURIComponent(q0.get("utm_source")) : "");
+    la.href = "listings.html?area=" + encodeURIComponent(ranked[0].name) +
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "gclid"].map((k) => q0.get(k) ? `&${k}=${encodeURIComponent(q0.get(k))}` : "").join("");
     la.textContent = `Email me new listings in ${ranked[0].name}`;
     cta.appendChild(la);
     highlight(ranked.slice(0, 5));

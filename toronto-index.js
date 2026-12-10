@@ -172,6 +172,7 @@
   // ---------- Links, embed, citation ----------
   $("#cta-quiz").href = X.link("./", {}, DEF);
   $("#nav-quiz").href = X.link("./", {}, DEF);
+  $("#cta-listings").href = X.link("listings.html", {}, DEF);
   const credit = X.SITE + "toronto-index.html?utm_source=embed&amp;utm_medium=backlink&amp;utm_campaign=index2026";
   const code = `<iframe src="${X.SITE}embed/toronto-top10.html" title="The NeighbourhoodFit Index 2026: top 10 Toronto neighbourhoods" width="100%" height="660" style="border:0;max-width:560px" loading="lazy"></iframe>\n<p>Source: <a href="${credit}">The NeighbourhoodFit Index 2026</a> by Jason Pittelli, Realtor®, Bosley Real Estate Ltd., Brokerage</p>`;
   const cite = `Source: The NeighbourhoodFit Index 2026 (${X.SITE}toronto-index.html) by Jason Pittelli, Realtor®, Bosley Real Estate Ltd., Brokerage, built ${$("#built").textContent} from open public data.`;

@@ -44,6 +44,24 @@ A "TRREB districts" button on both maps draws the 35 TRREB districts (C01–C15,
 - **Fix an area:** edit its line in `DISTRICT` in `scripts/build_districts.py`, run `python scripts/build_districts.py --raw "C:/Users/jason/Documents/nf-raw-data"`, bump `data/districts.js?v=` in `toronto-index.html` and `embed/hero-map.html`, push.
 - **Turn off:** remove the `data/districts.js` script line from a page; its button hides itself.
 
+## Buyer tools: listings by email, calculators, press kit (since Dec 9, 2026) — "Nora in Listings" 🏡
+**Purpose:** give a buyer three reasons to stay and one reason to raise a hand. **Success:** a listing request reaches Jason's Gmail within a minute, with the search ready to copy into REALM.
+
+| Page | Input | Output | Limits |
+|---|---|---|---|
+| `listings.html` | Area, home type, budget, bedrooms, how often; name, email, consent box (unticked) | Row in **NeighbourFit Leads** (`type` = `listing-request`, stage `LISTING ALERTS`, tier HOT) and one email to Jason: "New listing request: a buyer in <area>" | Never emails the buyer. Never touches REALM. Jason saves the search himself (skill `listing-alert-setup` writes the click card). |
+| `calculators.html` | Numbers typed by the visitor | Land transfer tax, mortgage, affordability, closing costs, property tax, rent vs buy | Collects nothing. Estimates only; the page says so. |
+| `press.html` | None | Findings, top 10, CSV, citation, contact | Collects nothing. All numbers come from `data/neighbourhoods.js`. |
+
+- **Prefill the form:** `listings.html?area=Lawrence%20Park%20North`. The quiz report and the Index page link to it.
+- **Reply:** hit Reply on the email. It goes to the buyer (Reply-To).
+- **Change a tax rate:** edit `RATES` at the top of `calculators.js`, bump `calculators.js?v=` in `calculators.html`, push. Check each January (CMHC, property tax) and when Toronto or Ontario change land transfer tax. Sources: toronto.ca MLTT rates page and property tax rates page.
+- **Pause the form:** remove the `listings.html` links from `toronto-index.html` and `app.js`, or replace the form with a "call Jason" line, and push. **Pause all three:** `git revert 07347ee` and push.
+- **Email looks like the old "HOT lead" format, or the new Sheet columns are empty:** the web app is still on an old version. Apps Script → Deploy → Manage deployments → pencil → Version: New version → Deploy. Do not use "New deployment": that makes a new URL the site does not call.
+- **Safeguards (tested Dec 9, 28 simulator scenarios + 10 live):** a listing request needs a ticked consent box (wording, time and page are stored in the Sheet: columns `consent`, `consentText`, `consentAt`, `consentPage`, `receivedAt`). Same email + same area inside 6 hours counts once. At most 30 alert emails an hour; extra rows are saved with status `New - EMAIL HELD`. If the email fails, the row says `New - EMAIL FAILED`: check the Sheet for those. The page tells the visitor to call if the send fails.
+- **After any change to `apps-script/Code.gs`:** paste it into Apps Script and deploy a new version of the SAME deployment. Then send one test request and check the email subject starts "New listing request".
+- **Monitoring (to Dec 23):** daily, Gmail for "New listing request"; weekly, filter the Sheet's `type` column for `listing-request`.
+
 ## Daily use
 1. Watch Gmail for 🔥 emails — call HOT leads within 5 minutes.
 2. In the Sheet, update the **status** column (New → Contacted → Appointment → Client / Not a fit).

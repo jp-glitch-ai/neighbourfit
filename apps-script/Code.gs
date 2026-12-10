@@ -14,7 +14,11 @@ const DEDUPE_ROWS = 500;                                   // how many recent ro
 const COLUMNS = ["createdAt", "tier", "score", "name", "email", "phone", "stage", "timeline",
   "preapproved", "budget", "topMatches", "priorities", "source", "campaign", "status",
   // Listing-request columns (listings.html). Keep new columns at the end so old rows stay lined up.
-  "type", "area", "homeType", "bedrooms", "frequency", "matters", "commute", "mustHaves"];
+  "type", "area", "homeType", "bedrooms", "frequency", "matters", "commute", "mustHaves",
+  // CASL consent record: what they agreed to, when (their clock and ours) and on which page.
+  "consent", "consentText", "consentAt", "consentPage", "receivedAt"];
+const MAX_ALERTS_PER_HOUR = 30;                            // listing-request emails; rows are still saved above this
+const REPEAT_HOURS = 6;                                    // same email + same area inside this window = one request (Apps Script cache limit is 6 h)
 
 // Set to your Sheet's ID (from its URL) when using a standalone script; leave "" if the script is bound to the Sheet.
 const SHEET_ID = "";
@@ -24,13 +28,20 @@ function doPost(e) {
     const lead = JSON.parse((e && e.postData && e.postData.contents) || "{}");
 
     // Spam trap: real visitors never see or fill the hidden "website" field.
-    if (lead.website) return reply_({ ok: true, ignored: "honeypot" });
+    if (lead.website) { console.warn("Honeypot hit, lead dropped: " + plain_(lead.email)); return reply_({ ok: true, ignored: "honeypot" }); }
 
     const err = validate_(lead);
     if (err) { console.warn("Rejected lead: " + err); return reply_({ ok: false, error: err }); }
 
     lead.status = "New";
+    lead.receivedAt = new Date().toISOString();               // server clock; the client cannot set it
+    const isListing = lead.type === "listing-request";
+    const cache = CacheService.getScriptCache();
+    const repeatKey = "lr:" + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,
+      String(lead.email).toLowerCase() + "|" + String(lead.area || "").toLowerCase()));
+    if (isListing && cache.get(repeatKey)) return reply_({ ok: true, duplicate: true }); // repeat click or replay
     const row = COLUMNS.map((c) => clean_(lead[c]));
+    let rowNumber = 0;
 
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
@@ -38,13 +49,20 @@ function doPost(e) {
       const sheet = getSheet_();
       if (isDuplicate_(sheet, row)) return reply_({ ok: true, duplicate: true });
       sheet.appendRow(row);
+      rowNumber = sheet.getLastRow();
+      if (isListing) cache.put(repeatKey, "1", REPEAT_HOURS * 3600);
     } finally {
       lock.releaseLock();
     }
 
-    if (lead.type === "listing-request" && NOTIFY_EMAIL) {
-      sendListingRequest_(lead);
-    } else if (NOTIFY_TIERS.includes(lead.tier) && NOTIFY_EMAIL) {
+    // The lead is saved. A mail problem must not lose it or hide it: mark the row instead.
+    try {
+      if (isListing && NOTIFY_EMAIL) {
+        const hour = "alerts:" + new Date().toISOString().slice(0, 13), n = Number(cache.get(hour) || 0);
+        if (n >= MAX_ALERTS_PER_HOUR) { markRow_(rowNumber, "New - EMAIL HELD (over " + MAX_ALERTS_PER_HOUR + " an hour)"); return reply_({ ok: true, held: true }); }
+        cache.put(hour, String(n + 1), 3700);
+        sendListingRequest_(lead);
+      } else if (NOTIFY_TIERS.includes(lead.tier) && NOTIFY_EMAIL) {
       MailApp.sendEmail({
         to: NOTIFY_EMAIL,
         subject: `🔥 ${lead.tier} lead: ${plain_(lead.name)} — ${plain_(lead.timeline)} mo, ${plain_(lead.budget)}`,
@@ -54,6 +72,10 @@ function doPost(e) {
           `Top matches: ${plain_(lead.topMatches)}\nSource: ${plain_(lead.source)} ${plain_(lead.campaign)}\n\n` +
           `Call within 5 minutes — speed to lead wins.`
       });
+    }
+    } catch (mailErr) {
+      console.error("Lead saved but email failed: " + (mailErr && mailErr.message || mailErr));
+      markRow_(rowNumber, "New - EMAIL FAILED");
     }
     return reply_({ ok: true });
   } catch (err) {
@@ -78,7 +100,7 @@ function sendListingRequest_(lead) {
     "<p>Set up a REALM saved search for " + h(lead.area) + " matching their search, sent " + h(String(lead.frequency || "").toLowerCase()) + ".</p>" +
     ((lead.matters || lead.commute || lead.mustHaves) ? "<p><b>What else they told us:</b></p>" +
       table([["What matters most", lead.matters], ["Commute", lead.commute], ["Must-haves", lead.mustHaves]]) : "") +
-    '<p style="color:#5f6b78;font-size:12px">Consent to email: yes (ticked on the form). Source: ' + h(lead.source) + " " + h(lead.campaign) +
+    '<p style="color:#5f6b78;font-size:12px">Consent to email: ' + (lead.consent === true ? "yes, ticked " + h(lead.consentAt) + " (&quot;" + h(lead.consentText) + "&quot;)" : "NOT RECORDED") + '. Source: ' + h(lead.source) + " " + h(lead.campaign) +
     ". Buyers usually go with the first agent who answers. Reply within the hour.</p></div>";
   const opts = {
     to: NOTIFY_EMAIL,
@@ -91,11 +113,21 @@ function sendListingRequest_(lead) {
   MailApp.sendEmail(opts);
 }
 
+function markRow_(rowNumber, text) {
+  try { if (rowNumber > 1) getSheet_().getRange(rowNumber, COLUMNS.indexOf("status") + 1).setValue(text); }
+  catch (e) { console.error("Could not mark row " + rowNumber + ": " + e); }
+}
+
 function validate_(lead) {
   if (typeof lead !== "object" || lead === null || Array.isArray(lead)) return "not an object";
   if (!lead.name || String(lead.name).trim().length < 1) return "missing name";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(lead.email || ""))) return "bad email";
+  if (String(lead.email).length > 254) return "email too long";
   if (!TIERS.includes(lead.tier)) return "bad tier";
+  if (lead.type === "listing-request") {
+    if (lead.consent !== true) return "no consent";            // CASL: no ticked box, no request
+    if (!String(lead.area || "").trim()) return "missing area";
+  }
   return "";
 }
 

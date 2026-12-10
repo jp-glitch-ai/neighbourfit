@@ -38,8 +38,8 @@
             <datalist id="areas"></datalist>
           </label>
           <div class="full">
-            <p class="tl-legend">Home type (pick any)</p>
-            <div class="tl-chips" id="types">
+            <p class="tl-legend" id="types-l">Home type (pick any)</p>
+            <div class="tl-chips" id="types" role="group" aria-labelledby="types-l">
               <label><input type="checkbox" value="Detached" /><span>Detached</span></label>
               <label><input type="checkbox" value="Semi-detached" /><span>Semi-detached</span></label>
               <label><input type="checkbox" value="Townhouse" /><span>Townhouse</span></label>
@@ -61,8 +61,8 @@
         </div>
 
         <h2 style="margin-top:18px">What else should Jason know? <span class="small">(optional)</span></h2>
-        <p class="tl-legend">What matters most</p>
-        <div class="tl-chips" id="matters">
+        <p class="tl-legend" id="matters-l">What matters most</p>
+        <div class="tl-chips" id="matters" role="group" aria-labelledby="matters-l">
           <label><input type="checkbox" value="Schools" /><span>Schools</span></label>
           <label><input type="checkbox" value="Transit" /><span>Transit</span></label>
           <label><input type="checkbox" value="Quiet streets" /><span>Quiet streets</span></label>
@@ -85,16 +85,16 @@
           <label>Email <input id="email" type="email" required autocomplete="email" /></label>
           <label class="full">Phone (optional) <input id="phone" type="tel" autocomplete="tel" /></label>
         </div>
-        <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+        <input id="website" name="nf_hp_7" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
         <label class="check small"><input type="checkbox" id="consent" required /> Yes, email me new listings that match, and occasional Toronto market insights. Unsubscribe anytime.</label>
         <p class="tl-err" id="err" role="alert"></p>
         <button class="btn primary" type="submit">Send me listings</button>
-        <p class="small privacy">Your details go only to Jason Pittelli, Realtor® (Bosley Real Estate Ltd., Brokerage) to set up your listing emails and follow up about your move. Never sold or shared. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>. Not intended to solicit buyers or sellers currently under contract with a brokerage.</p>
+        <p class="small privacy">Your details go only to Jason Pittelli, Realtor® (Bosley Real Estate Ltd., Brokerage) to set up your listing emails and follow up about your move. To send the listings, Jason enters your name and email in the Toronto Regional Real Estate Board MLS® System, which emails you the matches. Never sold. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>. Not intended to solicit buyers or sellers currently under contract with a brokerage.</p>
       </form>
-      <div class="tl-done" id="done" hidden>
+      <div class="tl-done" id="done" role="status" tabindex="-1" hidden>
         <div class="tick">✓</div>
-        <h2>You're set, <span id="d-name"></span>.</h2>
-        <p class="lead">Jason will set up your <b id="d-area"></b> search and email you. Your first listings follow soon after.</p>
+        <h2>Request sent, <span id="d-name"></span>.</h2>
+        <p class="lead">Jason will set up your <b id="d-area"></b> search and email you. No email within one business day? Call 647 270 2157.</p>
         <p><a class="btn ghost" style="width:auto" href="toronto-index.html">See how every neighbourhood ranks</a></p>
       </div>
     </div>
@@ -109,11 +109,12 @@
       </div>
       <p class="sig-brokerage">Bosley Real Estate Ltd., Brokerage · 103 Vanderhoof Ave, East York, ON M4G 2H5</p>
     </div>
-    <p class="small ti-foot"><a href="privacy.html">Privacy</a></p>
+    <p class="small ti-foot"><a href="toronto-index.html">Index</a> · <a href="calculators.html">Calculators</a> · <a href="press.html">Press</a> · <a href="privacy.html">Privacy</a></p>
+    <p class="small">The trademarks REALTOR®, REALTORS® and the REALTOR® logo are controlled by The Canadian Real Estate Association (CREA) and identify real estate professionals who are members of CREA. The trademarks MLS®, Multiple Listing Service® and the associated logos are owned by CREA and identify the quality of services provided by real estate professionals who are members of CREA.</p>
   </main>
 
   <script src="config.js?v=10"></script>
   <script src="data/neighbourhoods.js?v=10"></script>
-  <script src="listings.js?v=1"></script>
+  <script src="listings.js?v=2"></script>
 </body>
 </html>
