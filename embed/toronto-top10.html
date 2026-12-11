@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The NeighbourhoodFit Index 2026: top 10 Toronto neighbourhoods</title>
+  <title>The NeighbourhoodFit Index 2026: find your fit in Toronto</title>
   <meta name="robots" content="noindex" />
   <link rel="canonical" href="https://jp-glitch-ai.github.io/neighbourfit/toronto-index.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,16 +18,19 @@
     .eb { margin: 0 0 4px; font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); }
     h1 { margin: 0 0 2px; font-size: 20px; font-weight: 500; line-height: 1.2; }
     .sub { margin: 0 0 8px; font-size: 11.5px; color: var(--muted); }
-    ol { list-style: none; margin: 0; padding: 0; }
-    li a { display: grid; grid-template-columns: 26px 1fr 34px; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 10px; color: var(--navy); text-decoration: none; }
-    li a:hover, li a:focus-visible { background: var(--sky); }
-    li a:focus-visible { outline: 2px solid var(--blue); }
-    .r { font-weight: 600; color: var(--gold); font-size: 14px; }
-    .n { font-size: 14px; }
-    .n i { display: block; height: 3px; margin-top: 3px; border-radius: 2px; background: #e6ebf3; overflow: hidden; }
-    .n i b { display: block; height: 100%; background: var(--blue); }
-    .s { text-align: right; font-weight: 600; color: var(--blue); font-size: 14px; }
-    .cta { display: block; margin: 10px 0 0; padding: 9px 14px; border-radius: 999px; background: var(--blue); color: #fff; text-align: center; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: .04em; }
+    html, body { height: 100%; }
+    .w { min-height: 100%; display: flex; flex-direction: column; }
+    .mid { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 18px 6px; }
+    h1 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; margin: 0 0 10px; }
+    .sub { font-size: 14px; margin: 0 0 22px; }
+    .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 22px; }
+    .key { display: flex; align-items: center; gap: 8px; font: inherit; font-size: 14px; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; text-align: left; }
+    .key:hover { border-color: var(--blue); }
+    .key:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .key[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .more { display: block; margin-top: 14px; font-size: 13px; color: var(--blue); text-decoration: none; }
+    .more:hover { text-decoration: underline; }
+    .cta { display: block; margin: 0; padding: 14px 18px; border-radius: 999px; background: var(--blue); color: #fff; text-align: center; text-decoration: none; font-size: 16px; font-weight: 500; }
     .cta:hover { background: #1f4fbf; }
     .sig { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11px; color: var(--navy); }
     .sig p { margin: 0 0 1px; }
@@ -41,18 +44,21 @@
     .sig .br { font-size: 10px; color: var(--muted); }
     @media (max-width: 420px) {
       .w { padding: 12px 12px 10px; }
-      .sub { display: none; }
-      .n, .s { font-size: 13px; }
+      h1 { font-size: 22px; }
+      .key { font-size: 13px; padding: 10px; }
     }
   </style>
 </head>
 <body>
   <div class="w">
-    <p class="eb">The NeighbourhoodFit Index · 2026</p>
-    <h1>Top 10 Toronto neighbourhoods</h1>
-    <p class="sub">All 158 City of Toronto neighbourhoods scored on 8 factors from public data, weighted equally.</p>
-    <ol id="list"></ol>
-    <a class="cta" id="cta" href="../" target="_blank" rel="noopener">Find your own top 3 in 60 seconds →</a>
+<div class="mid">
+      <p class="eb">The NeighbourhoodFit Index · 2026</p>
+      <h1>Find the Toronto neighbourhood that fits you.</h1>
+      <p class="sub">Pick up to 3 things that matter to you.</p>
+      <div class="keys" id="keys" role="group" aria-label="What matters to you (pick up to 3)"></div>
+      <a class="cta" id="cta" href="../" target="_blank" rel="noopener">Find my fit</a>
+      <a class="more" id="more" href="../toronto-index.html" target="_blank" rel="noopener">See all 158 neighbourhoods, A to Z</a>
+    </div>
     <div class="sig" aria-label="Jason Pittelli, Realtor, Bosley Real Estate">
       <p class="nm">Jason Pittelli, <em>Realtor®</em></p>
       <p><a href="tel:+16472702157" target="_blank" rel="noopener">647 270 2157</a> · <a href="mailto:Jpittelli@bosleyrealestate.com">Jpittelli@bosleyrealestate.com</a></p>
@@ -60,24 +66,31 @@
       <p class="br">Bosley Real Estate Ltd., Brokerage · 103 Vanderhoof Ave, East York, ON M4G 2H5</p>
     </div>
   </div>
-  <script src="../data/neighbourhoods.js?v=10"></script>
-  <script src="../index-core.js?v=1"></script>
+  <script src="../index-core.js?v=3"></script>
   <script>
   (() => {
-    const X = window.NFIndex, list = document.getElementById("list");
-    if (!X || !X.ranked.length) {
-      list.innerHTML = '<li><a href="../toronto-index.html" target="_blank" rel="noopener">See the NeighbourhoodFit Index</a></li>';
-      return;
-    }
+    // No list of areas here. The visitor picks what matters and opens the quiz with those picks preset.
+    const X = window.NFIndex, keys = document.getElementById("keys"), cta = document.getElementById("cta");
+    if (!X) return; // the two links still work
     // Credit the site showing this widget: its host goes into utm_source, so leads show "embed:<site>".
     let host = "";
     try { host = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
     if (host === location.hostname) host = "";
     const DEF = { utm_source: host ? "embed:" + host : "embed", utm_medium: "widget", utm_campaign: "index2026" };
-    list.innerHTML = X.ranked.slice(0, 10).map((h) =>
-      `<li><a target="_blank" rel="noopener" href="${X.esc(X.link("../toronto-index.html", {}, DEF))}#hood-${h.id}">` +
-      `<span class="r">${h.rank}</span><span class="n">${X.esc(h.name)}<i><b style="width:${h.index}%"></b></i></span><span class="s">${h.index}</span></a></li>`).join("");
-    document.getElementById("cta").href = X.link("../", {}, DEF);
+    const LIST = [["schools", "Schools"], ["safety", "Safety"], ["transit", "Transit"], ["parks", "Parks"], ["walk", "Walkability"], ["nightlife", "Restaurants"], ["quiet", "Quiet"], ["family", "Families"]];
+    let picks = [];
+    const draw = () => {
+      keys.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", picks.includes(b.dataset.k) ? "true" : "false"));
+      cta.href = X.link("../", { priorities: picks.join(",") }, DEF);
+    };
+    LIST.forEach(([k, t]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "key"; b.dataset.k = k; b.innerHTML = X.icon(k) + "<span>" + X.esc(t) + "</span>";
+      b.onclick = () => { picks = picks.includes(k) ? picks.filter((x) => x !== k) : picks.concat(k).slice(-3); draw(); };
+      keys.appendChild(b);
+    });
+    document.getElementById("more").href = X.link("../toronto-index.html", {}, DEF);
+    draw();
   })();
   </script>
 </body>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,36 +12,37 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
   <link rel="stylesheet" href="styles.css?v=11" />
-  <link rel="stylesheet" href="toronto-index.css?v=4" />
+  <link rel="stylesheet" href="toronto-index.css?v=5" />
   <link rel="stylesheet" href="signature.css?v=1" />
   <link rel="stylesheet" href="tools.css?v=2" />
 </head>
-<body class="ti">
+<body class="ti ng">
   <header class="topbar">
     <a class="logo" href="./"><span class="logo-a">Neighbourhood</span><span class="logo-b">Fit</span><small>An educated approach to where you live</small></a>
     <nav class="ti-nav"><a href="toronto-index.html">Index</a><a href="calculators.html">Calculators</a><a href="listings.html">Listings by email</a><a href="./" class="ti-navcta">Find my fit</a></nav>
   </header>
 
-  <main class="ti-main" style="max-width:860px">
-    <section class="ti-hero">
-      <p class="eyebrow">Press kit</p>
-      <h1>The NeighbourhoodFit Index <em>2026</em></h1>
-      <p class="lead">Everything you need to cover the Index: the findings, a chart for each one, the full data, the method, logos and how to reach us. Use anything here with the credit "Source: The NeighbourhoodFit Index 2026".</p>
-      <div class="ti-actions">
-        <a class="btn primary" href="mailto:Jpittelli@bosleyrealestate.com?subject=NeighbourhoodFit%20Index%202026">Email Jason</a>
-        <a class="btn ghost" href="toronto-index.html#method">Method and sources</a>
-        <button class="btn ghost js-csv" type="button">Download the data (CSV)</button>
+  <main>
+    <section class="ng-hero">
+      <p class="ng-eyebrow">Press kit</p>
+      <h1>The NeighbourhoodFit Index 2026.</h1>
+      <p class="ng-lead">Findings, a chart for each one, the data, the method and logos. Use anything here with the credit "Source: The NeighbourhoodFit Index 2026".</p>
+      <div class="ng-actions">
+        <a class="ng-btn" href="mailto:Jpittelli@bosleyrealestate.com?subject=NeighbourhoodFit%20Index%202026">Email Jason</a>
+        <button class="ng-btn ng-btn2 js-csv" type="button">Download the data (CSV)</button>
       </div>
+      <p class="ng-links"><a class="ng-link" href="toronto-index.html#method">Method and sources</a></p>
     </section>
 
+    <div class="ng-wrap ng-narrow">
     <div class="tl-card">
       <h2>About</h2>
-      <p class="lead" id="about">NeighbourhoodFit is a free neighbourhood finder for Toronto home buyers. Buyers say how they live. NeighbourhoodFit shows which of Toronto's <span class="js-n">158</span> official neighbourhoods fit. The Index ranks every neighbourhood on eight things buyers ask about: schools, safety, transit, parks, walkability, restaurants, quiet streets and families. All scores come from open public data. No sale prices are used in the scores. It is built by Jason Pittelli, Realtor®, Bosley Real Estate Ltd., Brokerage.</p>
-      <button class="btn ghost" style="width:auto;margin-bottom:16px" id="copy-about" type="button">Copy paragraph</button>
+      <p class="lead" id="about">NeighbourhoodFit is a free neighbourhood finder for Toronto home buyers. Buyers say how they live. NeighbourhoodFit shows which of Toronto's <span class="js-n">158</span> official neighbourhoods fit. The Index shows what each neighbourhood stands out for among eight things buyers ask about: schools, safety, transit, parks, walkability, restaurants, quiet streets and families. It does not put neighbourhoods in order. All facts come from open public data. No sale prices are used. It is built by Jason Pittelli, Realtor®, Bosley Real Estate Ltd., Brokerage.</p>
+      <button class="ng-btn ng-btn2" id="copy-about" type="button">Copy paragraph</button>
       <div class="tl-kpis">
-        <div><b class="js-n">158</b>neighbourhoods ranked</div>
-        <div><b>8</b>categories</div>
-        <div><b id="k-no1">…</b>ranked number 1</div>
+        <div><b class="js-n">158</b>neighbourhoods, A to Z</div>
+        <div><b>8</b>factors</div>
+        <div><b id="k-sub">…</b>with a subway station within 800 m</div>
         <div><b id="k-built">…</b>data updated</div>
       </div>
     </div>
@@ -49,7 +50,7 @@
     <div class="tl-card">
       <h2>Key findings</h2>
       <ul class="tl-list pk-findings" id="findings"></ul>
-      <p class="small">Scores run from 10 to 100. A score shows where a neighbourhood ranks among Toronto's <span class="js-n">158</span>. Safety figures are police-reported crime rates per resident, for information only.</p>
+      <p class="small">Each finding is a count or a median across Toronto's <span class="js-n">158</span> neighbourhoods. "Stands out for" means an area's own three strongest factors.</p>
     </div>
 
     <div class="tl-card">
@@ -59,20 +60,20 @@
     </div>
 
     <div class="tl-card">
-      <h2>The overall top 10</h2>
-      <ol class="tl-list" id="top10"></ol>
+      <h2>What areas stand out for</h2>
+      <ul class="tl-list" id="stands"></ul>
     </div>
 
     <div class="tl-card">
       <h2>Use it</h2>
       <ul class="tl-list">
-        <li><a href="toronto-index.html">The full Index</a>: map, top 10s by category and the full table.</li>
-        <li><a href="embed/toronto-top10.html" target="_blank" rel="noopener">Live top 10 widget</a>. The embed code is on the <a href="toronto-index.html">Index page</a>, under "Use it".</li>
+        <li><a href="toronto-index.html">The full Index</a>: map, findings and the A to Z table.</li>
+        <li><a href="embed/toronto-top10.html" target="_blank" rel="noopener">Live "Find your fit" box</a>. The embed code is on the <a href="toronto-index.html">Index page</a>, under "Use it".</li>
         <li><a href="data/SOURCES.md" target="_blank" rel="noopener">Sources and licences</a>.</li>
       </ul>
       <h2>Data</h2>
       <ul class="tl-list">
-        <li><button class="pk-link js-csv" type="button">Toronto: every neighbourhood and score (CSV)</button></li>
+        <li><button class="pk-link js-csv" type="button">Toronto: every neighbourhood, A to Z, with its facts (CSV)</button></li>
         <li><a href="toronto-index.html#method">Method, sources and dates</a>. Data built <span id="k-built2"></span>.</li>
       </ul>
       <h2>Logos</h2>
@@ -84,7 +85,7 @@
       </ul>
       <p class="small">Cite it:</p>
       <textarea id="cite" readonly rows="2" aria-label="Citation"></textarea>
-      <button class="btn ghost" style="width:auto" id="copy-cite" type="button">Copy citation</button>
+      <button class="ng-btn ng-btn2" id="copy-cite" type="button">Copy citation</button>
     </div>
 
     <div class="tl-card">
@@ -102,10 +103,12 @@
       </div>
     </div>
     <p class="small ti-foot"><a href="privacy.html">Privacy</a></p>
+    </div>
   </main>
 
   <script src="data/neighbourhoods.js?v=10"></script>
-  <script src="index-core.js?v=2"></script>
-  <script src="press.js?v=2"></script>
+  <script src="data/districts.js?v=1"></script>
+  <script src="index-core.js?v=3"></script>
+  <script src="press.js?v=3"></script>
 </body>
 </html>
