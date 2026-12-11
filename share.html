@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your client link | NeighbourhoodFit</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0f1b2d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="toronto-index.css?v=4" />
+  <link rel="stylesheet" href="tools.css?v=1" />
+  <style>
+    .sh-row { display: flex; gap: 10px; align-items: stretch; margin: 6px 0 4px; }
+    .sh-row input { flex: 1; min-width: 0; }
+    .sh-row .btn, .sh-btns .btn { width: auto; margin-top: 0; }
+    .sh-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    #sh-msg { width: 100%; min-height: 150px; font: inherit; line-height: 1.55; padding: 12px; border: 1px solid var(--line); border-radius: 12px; box-sizing: border-box; }
+    .sh-ok { color: #1a7f37; font-size: 13px; min-height: 18px; margin: 6px 0 0; }
+    .sh-note { color: var(--slate); font-size: 13.5px; line-height: 1.6; }
+    @media (max-width: 560px) { .sh-row { flex-direction: column; } .sh-row .btn, .sh-btns .btn { width: 100%; } }
+  </style>
+</head>
+<body class="ti">
+  <header class="topbar">
+    <a class="logo" href="./"><span class="logo-a">Neighbourhood</span><span class="logo-b">Fit</span><small>An educated approach to where you live</small></a>
+  </header>
+
+  <main class="ti-main" style="max-width:760px">
+    <section class="ti-hero">
+      <p class="eyebrow">For Jason only</p>
+      <h1>Your client link</h1>
+      <p class="lead">Send this link to buyers. It opens the neighbourhood match tool with your name and photo. Every open and every lead it brings shows in your Leads Sheet, on the Introductions tab.</p>
+    </section>
+
+    <div class="tl-card">
+      <h2>1. Who is it for? (optional)</h2>
+      <label class="full">Client first name
+        <input id="sh-name" placeholder="e.g. Priya" autocomplete="off" maxlength="40" />
+      </label>
+      <p class="sh-note">The name goes in the message only. It never goes in the link.</p>
+      <label class="full" style="margin-top:10px">Link tag (optional)
+        <input id="sh-tag" placeholder="e.g. b7, or a code from your CRM" autocomplete="off" maxlength="20" />
+      </label>
+      <p class="sh-note">A short code you choose, not a name. The Introductions tab counts opens per tag, so you can see which client opened the link.</p>
+
+      <h2 style="margin-top:22px">2. Your link</h2>
+      <div class="sh-row">
+        <input id="sh-link" readonly aria-label="Your client link" />
+        <button class="btn primary" type="button" id="sh-copy-link">Copy link</button>
+      </div>
+      <p class="sh-ok" id="sh-ok-link" role="status"></p>
+
+      <h2 style="margin-top:14px">3. Your message</h2>
+      <textarea id="sh-msg" aria-label="Message to send"></textarea>
+      <div class="sh-btns">
+        <button class="btn primary" type="button" id="sh-copy-msg">Copy message</button>
+        <a class="btn ghost" id="sh-open" href="with/jason-pittelli/?preview=1" target="_blank" rel="noopener">Preview the page</a>
+      </div>
+      <p class="sh-ok" id="sh-ok-msg" role="status"></p>
+      <p class="sh-note">Send it yourself, by text or email, to people you know. Nothing is sent from this page.</p>
+    </div>
+
+    <div class="tl-card">
+      <h2>Opens and leads</h2>
+      <p class="sh-note">Opens are counted once per browser per day. Your own visits are not counted when you use "Preview the page", or when you mark this browser below.</p>
+      <label class="check small"><input type="checkbox" id="sh-owner" /> This is my browser. Do not count my opens.</label>
+      <p class="sh-note">To see the numbers: open the NeighbourFit Leads Sheet in Google Drive, then the <b>Introductions</b> tab.</p>
+    </div>
+  </main>
+
+  <script src="share.js?v=1"></script>
+</body>
+</html>

@@ -83,6 +83,23 @@ A "TRREB districts" button on both maps draws the 35 TRREB districts (C01–C15,
 - **After any change to `apps-script/Code.gs`:** paste it into Apps Script and deploy a new version of the SAME deployment. Then send one test request and check the email subject starts "New listing request".
 - **Monitoring (to Dec 23):** daily, Gmail for "New listing request"; weekly, filter the Sheet's `type` column for `listing-request`.
 
+## Client link, Introductions tab, "Find my fit" section (built Dec 11, 2026)
+Three small tools. All use the same lead receiver (`apps-script/Code.gs`) and the same NeighbourFit Leads Sheet. No second database, no paid service.
+
+**Remy Referral 🔗: client link** (`with/jason-pittelli/`, `share.html`, `client-link.js`, `share.js`)
+- Jason opens `share.html`, types the client's first name (message only) and an optional link tag (a short code, never a name), then clicks Copy link or Copy message and sends it himself. Nothing is sent from the page.
+- The link page shows Jason's photo and name. "Find my neighbourhood" opens the quiz; "Get new listings by email" opens the listing request. Both carry `utm_source=client-link`, `utm_campaign=with-jason-pittelli` and the tag, so leads show where they came from.
+- Opens: one per browser per day, sent as type `link-open` to the receiver, saved in the **Opens** tab (date, link, tag, referring site). No name, email or IP. Not counted: `?preview=1`, or a browser marked "This is my browser" on `share.html`. Capped at 200 an hour. Opens never send email and never make a lead row.
+- Opens count only after the receiver runs the Dec 11 `Code.gs` (Version 4). Until then the page works and simply counts nothing.
+
+**Ivy Introductions 📋: Introductions tab** (first tab of NeighbourFit Leads)
+- Formulas only; updates by itself. Totals: listing requests delivered, quiz leads, client link opens (all time, last 7 days), leads from the client link. Table: every listing request, newest first (date, name, email, phone, area, home type, budget, bedrooms, how often, must-haves, status, source). Right side: opens per link tag.
+- Do not type in this tab. If it breaks: re-paste the formulas from the 7-Point scorecard `introductions-dashboard.md`.
+
+**Finn Fitfinder 🧭: "Find the one that fits you" section** (`fit-cta.js`)
+- One line in an Index page (`<script src="fit-cta.js?v=1" defer></script>`) adds the section above Jason's signature. The button opens the quiz and keeps the visit's ad tags; with no tags it uses `utm_source=index`, `utm_campaign=find-your-fit`.
+- Pause: remove that one line.
+
 ## Daily use
 1. Watch Gmail for 🔥 emails — call HOT leads within 5 minutes.
 2. In the Sheet, update the **status** column (New → Contacted → Appointment → Client / Not a fit).

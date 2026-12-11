@@ -30,6 +30,9 @@ function doPost(e) {
     // Spam trap: real visitors never see or fill the hidden "website" field.
     if (lead.website) { console.warn("Honeypot hit, lead dropped: " + plain_(lead.email)); return reply_({ ok: true, ignored: "honeypot" }); }
 
+    // Client link opens (client-link.js): count only, no lead row, no email.
+    if (lead && lead.type === "link-open") return reply_(logOpen_(lead));
+
     const err = validate_(lead);
     if (err) { console.warn("Rejected lead: " + err); return reply_({ ok: false, error: err }); }
 
@@ -111,6 +114,31 @@ function sendListingRequest_(lead) {
   };
   if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(lead.email))) opts.replyTo = String(lead.email);
   MailApp.sendEmail(opts);
+}
+
+// One row per counted open in the "Opens" tab: date, which link, which client tag, referring site.
+// Capped per hour so a bot cannot flood the Sheet. Opens never send email.
+const OPEN_COLUMNS = ["openedAt", "link", "client", "fromSite"];
+const MAX_OPENS_PER_HOUR = 200;
+function logOpen_(o) {
+  const link = String(o.link || "").toLowerCase();
+  if (!/^[a-z0-9-]{1,60}$/.test(link)) return { ok: false, error: "bad link" };
+  const cache = CacheService.getScriptCache(), hour = "opens:" + new Date().toISOString().slice(0, 13);
+  const n = Number(cache.get(hour) || 0);
+  if (n >= MAX_OPENS_PER_HOUR) return { ok: true, held: true };
+  cache.put(hour, String(n + 1), 3700);
+  const tidy = (v, max) => { let t = plain_(v).replace(/[^\w .:-]/g, "").slice(0, max); if (/^[=+\-@]/.test(t)) t = "'" + t; return t; };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+    let sh = ss.getSheetByName("Opens");
+    if (!sh) { sh = ss.insertSheet("Opens"); sh.appendRow(OPEN_COLUMNS); sh.setFrozenRows(1); }
+    sh.appendRow([new Date().toISOString(), link, tidy(o.content, 30), tidy(o.ref, 80)]);
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true, counted: true };
 }
 
 function markRow_(rowNumber, text) {
