@@ -1,10 +1,11 @@
-// Explore map: all 158 neighbourhoods shaded by NeighbourFit's own scores (data/neighbourhoods.js),
+// Explore map: pick up to 3 factors and the map lights up the areas that fit (about a third of them).
+// No numbers, no order numbers, no "more / less" colour scale (Jason, Dec 10, 2026). Data: data/neighbourhoods.js,
 // drawn with the City's boundaries (data/boundaries.js). "Get my full neighbourhood report" sends the
 // visitor into the quiz (index.html) with their priorities preset, so leads use the existing flow.
 (() => {
-  const C = window.CONFIG || {}, HOODS = window.NEIGHBOURHOODS, FACTORS = window.FACTORS, SHAPES = window.BOUNDARIES;
+  const C = window.CONFIG || {}, X = window.NFIndex, HOODS = window.NEIGHBOURHOODS, FACTORS = window.FACTORS, SHAPES = window.BOUNDARIES;
   const $ = (s) => document.querySelector(s);
-  if (!HOODS || !FACTORS || !SHAPES || !window.L) {
+  if (!X || !HOODS || !FACTORS || !SHAPES || !window.L) {
     $(".ex-app").innerHTML = '<p class="small" style="padding:24px">The map could not load. Please refresh, or <a href="./">take the quiz</a> instead.</p>';
     return;
   }
@@ -13,14 +14,11 @@
   const LABEL = Object.fromEntries(FACTORS.map((f) => [f.key, f.label]));
   const SHORT = { schools: "Schools", safety: "Safety", transit: "Transit", parks: "Parks", walk: "Walkability", nightlife: "Nightlife", quiet: "Quiet", family: "Families" };
   const short = (k) => SHORT[k] || LABEL[k];
-  const RAMP = ["#e8eef9", "#c3d3f1", "#8fadea", "#5582de", "#2357d6", "#173d9e", "#0f1b2d"];
-  const color = (v) => RAMP[Math.min(RAMP.length - 1, Math.floor((v / 100) * RAMP.length))];
-  const CITY_CRIME = (() => {
-    const v = HOODS.map((h) => h.facts && h.facts.crimePer100k).filter((x) => x != null).sort((a, b) => a - b);
-    return v.length ? v[Math.floor(v.length / 2)] : null;
-  })();
+  // Same look as the home page map: areas that fit glow in 3 tints, all others stay neutral.
+  const NEUTRAL = { fillColor: "#4a5f86", fillOpacity: 0.1, color: "#0f1b2d", opacity: 0.38, weight: 0.7 };
+  const TINT = [{ c: "#ef9b12", o: 0.74 }, { c: "#f5b648", o: 0.62 }, { c: "#f9d58f", o: 0.56 }];
   const fmt = (n) => Number(n).toLocaleString("en-CA");
-  const money = (k) => (k >= 1000 ? `$${(k / 1000).toFixed(2)}M` : `$${k}K`);
+  const stands = (h) => X.strengths(h).map((x) => x.label);
 
   if (C.agentSite) $("#site-link").href = C.agentSite;
   $("#n-count").textContent = HOODS.length;
@@ -29,11 +27,11 @@
   const qs = new URLSearchParams(location.search);
   let prefs = (qs.get("priorities") || "schools,transit,parks").split(",").filter((k) => KEYS.includes(k));
   prefs = [...new Set(prefs)].slice(0, 3);
-  let layer = "match", showAll = false, selected = null, showStations = false, showSchools = false;
+  let showAll = false, lit = [], band = new Map(), selected = null, showStations = false, showSchools = false;
 
-  const match = (h) => { const ks = prefs.length ? prefs : KEYS; return Math.round((ks.reduce((a, k) => a + h[k], 0) / ks.length) * 10); };
-  const val = (h) => (layer === "match" ? match(h) : Math.round(h[layer] * 10));
-  const order = (fn) => [...HOODS].sort((a, b) => fn(b) - fn(a) || a.name.localeCompare(b.name));
+  // Personal fit: the average of the picked factors. Used only to choose which areas light up.
+  const match = (h) => (prefs.length ? Math.round((prefs.reduce((a, k) => a + h[k], 0) / prefs.length) * 10) : 0);
+  const pickText = () => prefs.map(short).join(" + ");
 
   // ---------- map ----------
   const map = L.map("ex-map", { preferCanvas: true, zoomControl: true, minZoom: 9, maxZoom: 17 });
@@ -43,8 +41,8 @@
   }).addTo(map);
   HOODS.forEach((h) => {
     const g = SHAPES[String(h.id)];
-    h._layer = L.geoJSON({ type: "MultiPolygon", coordinates: g }, { style: { color: "#fff", weight: 1, fillOpacity: 0.78 } })
-      .bindTooltip(() => `${esc(h.name)} · ${val(h)}${layer === "match" ? "%" : "/100"}`, { sticky: true })
+    h._layer = L.geoJSON({ type: "MultiPolygon", coordinates: g }, { style: Object.assign({}, NEUTRAL) })
+      .bindTooltip(() => `<b>${esc(h.name)}</b><br>Stands out for: ${esc(stands(h).join(" · "))}`, { sticky: true })
       .on("click", () => select(h))
       .addTo(map);
   });
@@ -90,69 +88,58 @@
     const P = $("#prefs"); P.innerHTML = "";
     KEYS.forEach((k) => {
       const on = prefs.includes(k);
-      chip(P, LABEL[k], on, () => { prefs = on ? prefs.filter((x) => x !== k) : [...prefs, k]; layer = "match"; render(); },
+      chip(P, LABEL[k], on, () => { prefs = on ? prefs.filter((x) => x !== k) : [...prefs, k]; showAll = false; render(); },
         { disabled: !on && prefs.length >= 3 });
     });
     const Lr = $("#layers"); Lr.innerHTML = "";
-    chip(Lr, "Your match", layer === "match", () => { layer = "match"; render(); });
-    KEYS.forEach((k) => chip(Lr, short(k), layer === k, () => { layer = k; render(); }));
-    chip(Lr, "● TTC stations", showStations, () => { showStations = !showStations; showStations ? stations.addTo(map) : stations.remove(); render(); }, { cls: "ov" });
-    chip(Lr, "● Schools", showSchools, () => { showSchools = !showSchools; showSchools ? schools.addTo(map) : schools.remove(); render(); }, { cls: "ov" });
+    chip(Lr, "TTC stations", showStations, () => { showStations = !showStations; showStations ? stations.addTo(map) : stations.remove(); render(); }, { cls: "ov dot-a" });
+    chip(Lr, "Schools", showSchools, () => { showSchools = !showSchools; showSchools ? schools.addTo(map) : schools.remove(); render(); }, { cls: "ov dot-b" });
 
-    $("#leg-title").textContent = layer === "match"
-      ? "Your match" + (prefs.length ? ": " + prefs.map(short).join(" + ") : " (all factors)")
-      : LABEL[layer];
-    $("#safety-note").hidden = !(layer === "safety" || prefs.includes("safety"));
+    $("#leg-title").textContent = prefs.length ? `Lit up: areas that fit ${pickText()}.` : "Pick something to light up the map.";
+    $("#ramp").hidden = !prefs.length;
+    $("#safety-note").hidden = !prefs.includes("safety");
 
-    const list = order(val);
-    list.forEach((h, i) => {
-      h._rank = i + 1;
-      h._layer.setStyle({ fillColor: color(val(h)), weight: selected === h ? 3 : 1, color: selected === h ? "#b58e43" : "#fff" });
+    // About a third of the areas light up, closest fit first, in 3 tints. Nothing lights up with no picks.
+    band = new Map(); lit = [];
+    if (prefs.length) {
+      lit = [...HOODS].sort((a, b) => match(b) - match(a) || a.name.localeCompare(b.name)).slice(0, Math.round(HOODS.length / 3));
+      lit.forEach((h, i) => band.set(h.id, i < lit.length / 3 ? 0 : i < (2 * lit.length) / 3 ? 1 : 2));
+    }
+    HOODS.forEach((h) => {
+      const t = band.get(h.id), on = selected === h;
+      h._layer.setStyle({ fillColor: t == null ? NEUTRAL.fillColor : TINT[t].c, fillOpacity: t == null ? NEUTRAL.fillOpacity : TINT[t].o,
+        color: NEUTRAL.color, weight: on ? 3 : NEUTRAL.weight, opacity: on ? 1 : NEUTRAL.opacity });
     });
     if (selected) selected._layer.bringToFront();
 
-    const R = $("#rank"); R.innerHTML = "";
-    list.slice(0, showAll ? list.length : 10).forEach((h) => {
+    const R = $("#fit-list"); R.innerHTML = "";
+    lit.slice(0, showAll ? lit.length : 10).forEach((h) => {
       const li = document.createElement("li");
       const b = document.createElement("button");
       b.type = "button"; b.className = "ex-row" + (selected === h ? " sel" : "");
-      b.innerHTML = `<span class="rk">${h._rank}</span><span>${esc(h.name)}<i><b style="width:${val(h)}%"></b></i></span><span class="sc">${val(h)}${layer === "match" ? "%" : ""}</span>`;
+      b.innerHTML = `<span>${esc(h.name)}</span><small>Stands out for: ${esc(stands(h).join(" · "))}</small>`;
       b.addEventListener("click", () => select(h));
       li.appendChild(b); R.appendChild(li);
     });
-    $("#rank-label").textContent = (showAll ? "All neighbourhoods" : "Top matches") + " · " + (layer === "match" ? "your match" : LABEL[layer]);
-    $("#more").textContent = showAll ? "Show top 10" : `Show all ${HOODS.length}`;
+    $("#fit-label").textContent = prefs.length ? `Areas that fit ${pickText()}` : "Pick up to 3 things above";
+    $("#more").hidden = lit.length <= 10;
+    $("#more").textContent = showAll ? "Show fewer" : `Show all ${lit.length} that fit`;
     renderDetail();
-  }
-
-  function why(h, k) {
-    const x = h.facts || {};
-    switch (k) {
-      case "schools": return x.eqao != null ? `EQAO average ${x.eqao}% meeting the standard, ${x.schoolsNearby} schools within 1 km` : "";
-      case "safety": return x.crimePer100k != null ? `${fmt(x.crimePer100k)} reported crimes per 100,000 residents a year${CITY_CRIME ? ` (city median ${fmt(CITY_CRIME)})` : ""}` : "";
-      case "transit": return x.subway ? "Subway station within 800 m" : "No subway station within 800 m";
-      case "parks": return x.greenPct != null ? `${x.greenPct}% of the area is green space` : "";
-      case "family": return x.kidsPct != null ? `${x.kidsPct}% of residents are under 15` : "";
-      default: return (FACTORS.find((f) => f.key === k) || {}).source || "";
-    }
   }
 
   function renderDetail() {
     const el = $("#detail");
     if (!selected) { el.classList.remove("open"); el.innerHTML = ""; return; }
     const h = selected, x = h.facts || {};
-    const mRank = order(match).indexOf(h) + 1;
     el.innerHTML = `
-      <div class="ex-dh"><h2>${esc(h.name)}</h2><button class="ex-x" type="button" aria-label="Close details">×</button></div>
-      <p class="ex-meta">${x.population ? fmt(x.population) + " residents · " : ""}${h.price ? "median home value ≈ " + money(h.price) + " (2021 Census)" : ""}</p>
-      <div><span class="ex-big">${match(h)}%</span> <span class="small">your match${prefs.length ? " (" + prefs.map(short).join(" + ") + ")" : ""} · #${mRank} of ${HOODS.length}</span></div>
-      ${KEYS.map((k) => `
-        <div class="ex-f${prefs.includes(k) ? " star" : ""}">
-          <div class="top"><span>${esc(LABEL[k])}</span><b>${h[k].toFixed(1)}/10</b></div>
-          <i><b style="width:${h[k] * 10}%"></b></i>
-          <div class="why">${esc(why(h, k))}</div>
-        </div>`).join("")}
-      <p class="ex-note">Scores compare this area with Toronto's other neighbourhoods on open public data. They are a starting point, not advice${prefs.includes("safety") || layer === "safety" ? "; safety figures are police-reported rates, shown for information only" : ""}.</p>
+      <div class="ex-dh"><h2>${esc(h.name)}</h2><button class="ex-x" type="button" aria-label="Close details">${X.icon("close")}</button></div>
+      <p class="ex-meta">${x.population ? fmt(x.population) + " residents" : ""}</p>
+      ${band.has(h.id) ? `<p class="ex-fit">${X.icon("check")}<span>Fits what you picked: ${esc(pickText())}</span></p>` : ""}
+      <p class="ex-cap">Stands out for</p>
+      <p class="ex-stand">${X.strengths(h).map((s) => `<span>${X.icon(s.k)}${esc(s.label)}</span>`).join("")}</p>
+      <p class="ex-cap">Facts</p>
+      <ul class="ex-facts">${X.facts(h, true).map((f) => `<li>${esc(f.text)}</li>`).join("")}</ul>
+      <p class="ex-note">Facts come from open public data. They are a starting point, not advice. Crime figures are police-reported rates, shown for information only.</p>
       <a class="btn primary" id="report-btn" href="${reportUrl(h)}">Get my full neighbourhood report</a>`;
     el.classList.add("open");
     el.querySelector(".ex-x").addEventListener("click", () => { selected = null; render(); });
@@ -177,7 +164,7 @@
 
   window.NeighbourhoodMap = { select: (id) => { const h = HOODS.find((x) => x.id === Number(id)); if (h) select(h); }, selection: () => selected && { id: selected.id, name: selected.name, priorities: prefs.slice(), match: match(selected) } };
   $("#more").addEventListener("click", () => { showAll = !showAll; render(); });
-  $("#ramp").innerHTML = RAMP.map((c) => `<i style="background:${c}"></i>`).join("");
+  $("#ramp").innerHTML = TINT.map((t) => `<i style="background:${t.c}"></i>`).join("");
   render();
   requestAnimationFrame(fitCity);
   window.addEventListener("load", fitCity);

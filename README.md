@@ -2,17 +2,17 @@
 
 A free "find your neighbourhood" tool for Toronto home buyers that turns visitors into scored real-estate leads.
 
-**Funnel:** ad / social / SEO → 3-step quiz (priorities, budget, timeline) → top-3 matches on a live map (2 blurred) → email gate → full report + "book a call" CTA → lead lands in Google Sheets, scored HOT / WARM / NURTURE, and hot leads email you instantly.
+**Funnel:** ad / social / SEO → 3-step quiz (priorities, budget, timeline) → 3 closest matches on a live map (2 blurred) → email gate → full report + "book a call" CTA → lead lands in Google Sheets, scored HOT / WARM / NURTURE, and hot leads email you instantly.
 
-**Explore map** (`explore.html`): all 158 neighbourhoods shaded on one map by the same scores; pick up to 3 priorities, click an area, then "Get my full neighbourhood report" opens the quiz with those priorities preset. See OPERATIONS.md.
+**Explore map** (`explore.html`): pick up to 3 priorities and the map lights up the areas that fit (no numbers, no order); click an area for what it stands out for and its plain facts, then "Get my full neighbourhood report" opens the quiz with those priorities preset. See OPERATIONS.md.
 
 **Homepage hero map** (`embed/hero-map.html`): the category-tab map shown at the top of homeistoronto.ca's homepage (iframe); its report button opens the quiz tagged `homeistoronto`.
 
-**Index** (`toronto-index.html`): all 158 neighbourhoods ranked (every factor weighted the same) with findings, a category map, top 10s, the full table and CSV, and an embed widget (`embed/toronto-top10.html`) other sites can paste in; widget clicks are tagged `embed:<site>` so leads show which site sent them.
+**Index** (`toronto-index.html`): a neutral A to Z guide (since Dec 10, 2026): what each of the 158 neighbourhoods stands out for (its own three strongest factors), a light-up map, findings that are facts about measures, the A to Z table with factor filters and a CSV of plain facts. No overall score and no order numbers. Its embed widget (`embed/toronto-top10.html`, same address as before) is a "Find your fit" box other sites can paste in; widget clicks are tagged `embed:<site>` so leads show which site sent them.
 
 **Listings by email** (`listings.html`): a buyer gives area, home type, budget, bedrooms and how often. The lead lands in the Sheet (type `listing-request`) and Jason gets a "New listing request" email with the search laid out for a REALM saved search. Open with `?area=<name>` to prefill. Needs the current `apps-script/Code.gs` deployed (new version) for the new email and columns.
 
-**Press kit** (`press.html`): data-driven findings with sources, a downloadable chart per finding (PNG, wide and square), top 10, CSV, logos, citation and contact. All worked out from the data.
+**Press kit** (`press.html`): data-driven findings with sources, a downloadable chart per finding (PNG, wide and square; no area is named), CSV, logos, citation and contact. All worked out from the data.
 
 **Calculators** (`calculators.html`): land transfer tax (Ontario + Toronto, April 1, 2026 rates), mortgage, affordability, closing costs, property tax (Toronto 2026) and rent vs buy. Rates live in `RATES` at the top of `calculators.js`.
 

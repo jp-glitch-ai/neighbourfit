@@ -22,12 +22,15 @@ Attribution lines:
 - Contains information licensed under the Open Government Licence – Toronto Police Service.
 - © OpenStreetMap contributors.
 
-## How the scores work
+## How the factors work
 
-Each factor is a 1–10 score that ranks the neighbourhood against Toronto's other 157 (percentile rank: 10 = best in the city, 1 = lowest). They are comparisons, not absolute grades.
+Behind the pages, each factor is a number from 1 to 10. It shows where a neighbourhood sits among Toronto's 158 on that measure (a percentile). The Index, Press and Explore pages do not show these numbers and do not put neighbourhoods in order. They use them in two ways:
+
+- **Stands out for:** each neighbourhood's own three strongest factors of the eight. This compares a neighbourhood with itself, so every neighbourhood has three.
+- **Fit for what you picked:** the quiz and the Explore map match areas to the factors a visitor picks.
 
 - **School quality:** average % of students meeting the provincial standard (Grade 3 and 6 reading, writing, math; Grade 9 math; Grade 10 literacy) across schools inside or within 1 km of the neighbourhood.
-- **Safety:** weighted crime rate per 100,000 residents (assault, robbery, break and enter, auto theft, theft over, shootings, homicides), averaged over the last 3 years. Downtown areas with many visitors and few residents score lower on a per-resident basis.
+- **Safety:** weighted crime rate per 100,000 residents (assault, robbery, break and enter, auto theft, theft over, shootings, homicides), averaged over the last 3 years. Downtown areas with many visitors and few residents show larger rates per resident.
 - **Transit access:** scheduled TTC stop visits per km², plus a bonus if a subway station is within 800 m.
 - **Parks & green space:** share of the neighbourhood's area that is green space.
 - **Walkability:** shops, groceries, pharmacies, cafés and restaurants per km².
@@ -36,4 +39,4 @@ Each factor is a 1–10 score that ranks the neighbourhood against Toronto's oth
 - **Family-friendly:** share of residents under 15 (45%), plus safety, schools and parks.
 - **Price:** 2021 Census median owner-estimated value of all owned homes, including condos. It will be replaced by live IDX listing prices.
 
-Scores are for guidance only and are not a guarantee about any home or school.
+The factors are for guidance only and are not a guarantee about any home or school.

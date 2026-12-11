@@ -1,145 +1,143 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The NeighbourhoodFit Index 2026: the best neighbourhoods in Toronto</title>
-  <meta name="description" content="All 158 Toronto neighbourhoods ranked on schools, safety, transit, parks, walkability, restaurants, quiet streets and families, from public data. Map, findings, top 10s by category and the full table." />
+  <title>The NeighbourhoodFit Index 2026: what each Toronto neighbourhood stands out for</title>
+  <meta name="description" content="All 158 Toronto neighbourhoods, A to Z. See what each one stands out for: schools, safety, transit, parks, walkability, restaurants, quiet streets and families. Plain facts from public data, a map and the full table." />
   <link rel="canonical" href="https://jp-glitch-ai.github.io/neighbourfit/toronto-index.html" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <meta property="og:title" content="The NeighbourhoodFit Index 2026: the best neighbourhoods in Toronto" />
-  <meta property="og:description" content="158 neighbourhoods, 8 categories from public data. See the map, the findings and every score." />
+  <meta property="og:title" content="The NeighbourhoodFit Index 2026: what each Toronto neighbourhood stands out for" />
+  <meta property="og:description" content="158 neighbourhoods, A to Z. What each one stands out for, with plain facts from public data. Map, findings and the full table." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://jp-glitch-ai.github.io/neighbourfit/toronto-index.html" />
-  <meta name="theme-color" content="#0f1b2d" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link rel="stylesheet" href="styles.css?v=11" />
-  <link rel="stylesheet" href="toronto-index.css?v=4" />
+  <link rel="stylesheet" href="toronto-index.css?v=5" />
   <link rel="stylesheet" href="signature.css?v=1" />
 </head>
-<body class="ti">
+<body class="ti ng">
   <header class="topbar">
     <a class="logo" href="./"><span class="logo-a">Neighbourhood</span><span class="logo-b">Fit</span><small>An educated approach to where you live</small></a>
     <nav class="ti-nav"><a href="#the-map">Map</a><a href="#all">All 158</a><a href="#method">Method</a><a href="calculators.html">Calculators</a><a href="press.html">Press</a><a href="./" id="nav-quiz" class="ti-navcta">Find my fit</a></nav>
   </header>
 
-  <main class="ti-main">
-    <section class="ti-hero">
-      <p class="eyebrow">The NeighbourhoodFit Index 2026 · Toronto</p>
-      <h1>The best neighbourhoods in <em>Toronto</em></h1>
-      <p class="lead">We ranked all <span class="js-n">158</span> City of Toronto neighbourhoods on eight things home buyers ask about: schools, safety, transit, parks, walkability, restaurants, quiet streets and families. Number 1 is <b id="no1">…</b>. Everything comes from open public data; no sale prices are used in the scores.</p>
-      <div class="ti-actions">
-        <a class="btn primary" href="#all">See all <span class="js-n">158</span> areas</a>
-        <button class="btn ghost" type="button" id="csv-top">Download the data (CSV)</button>
-        <a class="btn ghost" href="#method">How we scored it</a>
+  <main>
+    <section class="ng-hero">
+      <p class="ng-eyebrow">The NeighbourhoodFit Index 2026 · Toronto</p>
+      <h1>What each Toronto neighbourhood stands out for.</h1>
+      <p class="ng-lead">All <span class="js-n">158</span> neighbourhoods, A to Z. Each one has its own three strongest factors. Plain facts from open public data.</p>
+      <div class="ng-actions">
+        <a class="ng-btn" id="hero-quiz" href="./">Find my fit</a>
+        <a class="ng-btn ng-btn2" href="#all">See all <span class="js-n">158</span> areas</a>
       </div>
-      <div class="ti-stats" id="stats"></div>
+      <p class="ng-links"><button type="button" class="ng-link" id="csv-top">Download the data (CSV)</button><a class="ng-link" href="#method">How it works</a></p>
+      <div class="ng-stats" id="stats"></div>
     </section>
 
-    <section class="ti-sec" aria-labelledby="f-h">
-      <h2 id="f-h">Five findings</h2>
-      <div id="findings"></div>
-    </section>
-
-    <section class="ti-sec" id="the-map" aria-labelledby="m-h">
-      <h2 id="m-h">The map</h2>
-      <div class="ti-mapcard">
-        <div class="nfm-tabs" id="m-tabs" role="group" aria-label="Colour the map by"></div>
-        <div class="ti-tools"><button class="ti-tool" id="m-dbtn" type="button" aria-pressed="false" hidden>TRREB districts</button><button class="ti-tool" id="m-reset" type="button">Zoom to Toronto</button></div>
-        <div id="m-map" role="region" aria-label="Map of Toronto neighbourhoods"></div>
-        <div class="ti-legend"><span>Lower</span><span class="ti-ramp" id="m-ramp"></span><span>Higher</span><span class="ti-legsrc"><b id="m-leg">Overall</b> · City of Toronto Open Data</span></div>
-        <div class="ti-info" id="m-info" aria-live="polite"></div>
+    <section class="ng-band" id="the-map" aria-labelledby="m-h">
+      <div class="ng-wrap">
+        <h2 id="m-h">Light up the map.</h2>
+        <p class="ng-sub">Press a button. Tap an area to see its facts.</p>
+        <div class="nfm-tabs" id="m-tabs" role="group" aria-label="Light up areas that stand out for"></div>
+        <div class="ng-mapcard">
+          <div class="ti-tools"><button class="ti-tool" id="m-dbtn" type="button" aria-pressed="false" hidden>TRREB districts</button><button class="ti-tool" id="m-reset" type="button">Zoom to Toronto</button></div>
+          <div id="m-map" role="region" aria-label="Map of Toronto neighbourhoods"></div>
+        </div>
+        <p class="ng-legend" aria-live="polite"><i class="ng-swatch" id="m-swatch" hidden aria-hidden="true"></i><span id="m-leg">Press a button to light up the map.</span></p>
+        <div class="ng-info" id="m-info" aria-live="polite"></div>
       </div>
     </section>
 
-    <section class="ti-sec ti-lists" aria-labelledby="t-h">
-      <div class="ti-col">
-        <h2 id="t-h">The top 10</h2>
-        <p class="ti-note">Overall: the average of all eight categories, each counted the same.</p>
-        <ol class="ti-list" id="list" aria-label="Top 10 neighbourhoods"></ol>
-      </div>
-      <div class="ti-col">
-        <h2>Best value</h2>
-        <p class="ti-note">In the top quarter overall, outside the top 10, with a median home value below the Toronto median (2021 Census).</p>
-        <ol class="ti-mini" id="value"></ol>
-        <h2 class="ti-h2b">Family favourites</h2>
-        <p class="ti-note">Highest share of children under 15 among areas in the top half overall.</p>
-        <ol class="ti-mini" id="kids"></ol>
+    <section class="ng-sec" aria-labelledby="f-h">
+      <div class="ng-wrap ng-narrow">
+        <h2 id="f-h">Facts about Toronto's neighbourhoods.</h2>
+        <p class="ng-sub">Counts and medians across all <span class="js-n">158</span> areas.</p>
+        <div id="findings"></div>
       </div>
     </section>
 
-    <section class="ti-sec" aria-labelledby="c-h">
-      <h2 id="c-h">Top 10 by category</h2>
-      <div class="ti-cats" id="cats"></div>
-    </section>
-
-    <section class="ti-sec" id="all" aria-labelledby="a-h">
-      <div class="ti-tablehead">
-        <h2 id="a-h">Every neighbourhood</h2>
-        <input type="search" id="q" placeholder="Search a neighbourhood or district (E01)" aria-label="Search a neighbourhood or district" />
-        <button class="btn ghost ti-small" type="button" id="csv">Download CSV</button>
+    <section class="ng-band" id="all" aria-labelledby="a-h">
+      <div class="ng-wrap">
+        <h2 id="a-h">Every neighbourhood, A to Z.</h2>
+        <p class="ng-sub">Pick a factor to see the areas that stand out for it.</p>
+        <div class="ng-chips" id="filters" role="group" aria-label="Show areas that stand out for"></div>
+        <div class="ng-tools">
+          <input type="search" id="q" placeholder="Search a neighbourhood or district (E01)" aria-label="Search a neighbourhood or district" />
+          <button class="ng-link" type="button" id="csv">Download CSV</button>
+        </div>
+        <p class="ng-count" id="count" aria-live="polite"></p>
+        <div class="ti-tablewrap"><table class="ti-table" id="table"><thead></thead><tbody></tbody></table></div>
+        <button class="ng-btn ng-btn2 ng-more" type="button" id="more">Show all areas</button>
+        <p class="ti-note">"Stands out for" shows each area's own three strongest factors. Districts follow TRREB district names (C01–C15, E01–E11, W01–W10). Outlines on the map are approximate. Check exact boundaries in REALM.</p>
       </div>
-      <div class="ti-tablewrap"><table class="ti-table" id="table"><thead></thead><tbody></tbody></table></div>
-      <button class="btn ghost ti-more" type="button" id="more">Show all <span class="js-n">158</span> areas</button>
-      <p class="ti-note">Scores run from 10 to 100 and show where a neighbourhood ranks among Toronto's <span class="js-n">158</span> on that category: 100 is the best in the city. Click a column to sort. Districts follow TRREB district names (C01–C15, E01–E11, W01–W10); outlines on the map are approximate, so check exact boundaries in REALM.</p>
     </section>
 
-    <section class="ti-cta">
-      <p class="who">Find the one that fits you</p>
-      <p><strong>The Index weighs every category the same. Your life doesn't.</strong></p>
-      <p class="small">Tell us what matters, your budget and your timing, and get your personal top 3 in about a minute. Free and private.</p>
-      <a class="btn primary" id="cta-quiz" href="./">Find my neighbourhood</a>
-      <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" id="cta-listings" href="listings.html">Email me new listings</a>
-    </section>
-
-    <section class="ti-sec ti-method" id="method">
-      <h2>How we scored it</h2>
-      <p>Each neighbourhood gets a score on each category based on where it ranks among Toronto's <span class="js-n">158</span> (100 is the best in the city). The overall Index is the average of the eight.</p>
-      <ul class="ti-method-list">
-        <li><b>Schools:</b> share of students meeting the provincial standard (EQAO 2024–25) at schools in or within 1 km of the area.</li>
-        <li><b>Safety:</b> police-reported crime per 100,000 residents, 3-year average 2023 to 2025 (Toronto Police Service).</li>
-        <li><b>Transit:</b> scheduled TTC stop visits per km², plus a subway station within 800 m.</li>
-        <li><b>Parks:</b> share of the area that is green space (City of Toronto).</li>
-        <li><b>Walkability:</b> shops, groceries, pharmacies, cafés and restaurants per km². <b>Restaurants:</b> restaurants and bars per km² (OpenStreetMap).</li>
-        <li><b>Quiet:</b> lower population density and fewer bars and restaurants. <b>Families:</b> share of children under 15 (2021 Census), plus safety, schools and parks.</li>
-      </ul>
-      <p>Data updated <span id="built">Nov 24, 2026</span>. <a href="data/SOURCES.md" target="_blank" rel="noopener">Full sources and licences</a>.</p>
-      <p class="small">Scores compare neighbourhoods using public data. They are a starting point, not advice, and say nothing about any single home or school. Safety figures are police-reported crime rates per resident, shown for information only.</p>
-    </section>
-
-    <section class="ti-sec ti-embed">
-      <h2>Use it</h2>
-      <p class="small">Free to republish with a credit and a link. Embed the live top 10:</p>
-      <textarea id="embed-code" readonly rows="5" aria-label="Embed code"></textarea>
-      <button class="btn primary ti-copy" id="copy" type="button">Copy embed code</button>
-      <p class="small">Or cite it:</p>
-      <textarea id="cite" readonly rows="2" aria-label="Citation"></textarea>
-      <button class="btn ghost ti-copy" id="copy-cite" type="button">Copy citation</button>
-      <p class="small"><a href="embed/toronto-top10.html" target="_blank" rel="noopener">Preview the widget</a> · Journalists: findings, logos and contact details are in the <a href="press.html">press kit</a>.</p>
-    </section>
-
-    <div class="sig" aria-label="Jason Pittelli, Realtor, Bosley Real Estate">
-      <p class="sig-name">Jason Pittelli, <em class="sig-title">Realtor®</em></p>
-      <p><a href="tel:+16472702157">647 270 2157</a></p>
-      <p><a href="mailto:Jpittelli@bosleyrealestate.com">Jpittelli@bosleyrealestate.com</a></p>
-      <div class="sig-logos">
-        <a class="sig-hit" href="https://homeistoronto.ca" target="_blank" rel="noopener">home<b>is</b>toronto.ca</a>
-        <img src="https://homeistoronto.ca/wp-content/uploads/2026/09/Bosley-Logo-EST-1928.png" alt="Bosley Real Estate" />
+    <section class="ng-cta">
+      <h2>Find the one that fits you.</h2>
+      <p>Tell us what matters, your budget and your timing. Get your personal matches in about a minute. Free and private.</p>
+      <div class="ng-actions">
+        <a class="ng-btn" id="cta-quiz" href="./">Find my neighbourhood</a>
+        <a class="ng-btn ng-btn2" id="cta-listings" href="listings.html">Email me new listings</a>
       </div>
-      <p class="sig-brokerage">Bosley Real Estate Ltd., Brokerage · 103 Vanderhoof Ave, East York, ON M4G 2H5</p>
+    </section>
+
+    <section class="ng-sec" id="method">
+      <div class="ng-wrap ng-text">
+        <h2>How it works.</h2>
+        <p>We work out eight factors for each of Toronto's <span class="js-n">158</span> neighbourhoods from open public data. Then we show each area's own three strongest factors. This compares an area with itself, so every area has three. We do not put areas in order, and we do not give an overall score.</p>
+        <ul class="ti-method-list">
+          <li><b>Schools:</b> share of students meeting the provincial standard (EQAO 2024–25) at schools in or within 1 km of the area.</li>
+          <li><b>Safety:</b> police-reported crime per 100,000 residents, 3-year average 2023 to 2025 (Toronto Police Service).</li>
+          <li><b>Transit:</b> scheduled TTC stop visits per km², plus a subway station within 800 m.</li>
+          <li><b>Parks:</b> share of the area that is green space (City of Toronto).</li>
+          <li><b>Walkability:</b> shops, groceries, pharmacies, cafés and restaurants per km². <b>Restaurants:</b> restaurants and bars per km² (OpenStreetMap).</li>
+          <li><b>Quiet:</b> fewer people per km² and fewer bars and restaurants. <b>Families:</b> share of children under 15 (2021 Census), plus safety, schools and parks.</li>
+        </ul>
+        <p>Data updated <span id="built">Nov 24, 2026</span>. No sale prices are used. <a href="data/SOURCES.md" target="_blank" rel="noopener">Full sources and licences</a>.</p>
+        <p class="small">This is a starting point, not advice. It says nothing about any single home or school. Safety uses police-reported crime rates per resident, for information only.</p>
+      </div>
+    </section>
+
+    <section class="ng-sec ng-tight">
+      <div class="ng-wrap ng-text ti-embed">
+        <h2>Use it.</h2>
+        <p class="ng-sub">Free to republish with a credit and a link.</p>
+        <p class="small">Put the "Find your fit" box on your site:</p>
+        <textarea id="embed-code" readonly rows="5" aria-label="Embed code"></textarea>
+        <button class="ng-btn ng-btn2" id="copy" type="button">Copy embed code</button>
+        <p class="small">Or cite it:</p>
+        <textarea id="cite" readonly rows="2" aria-label="Citation"></textarea>
+        <button class="ng-btn ng-btn2" id="copy-cite" type="button">Copy citation</button>
+        <p class="small"><a href="embed/toronto-top10.html" target="_blank" rel="noopener">Preview the box</a> · Journalists: findings, charts, logos and contact details are in the <a href="press.html">press kit</a>.</p>
+      </div>
+    </section>
+
+    <div class="ng-wrap ng-text">
+      <div class="sig" aria-label="Jason Pittelli, Realtor, Bosley Real Estate">
+        <p class="sig-name">Jason Pittelli, <em class="sig-title">Realtor®</em></p>
+        <p><a href="tel:+16472702157">647 270 2157</a></p>
+        <p><a href="mailto:Jpittelli@bosleyrealestate.com">Jpittelli@bosleyrealestate.com</a></p>
+        <div class="sig-logos">
+          <a class="sig-hit" href="https://homeistoronto.ca" target="_blank" rel="noopener">home<b>is</b>toronto.ca</a>
+          <img src="https://homeistoronto.ca/wp-content/uploads/2026/09/Bosley-Logo-EST-1928.png" alt="Bosley Real Estate" />
+        </div>
+        <p class="sig-brokerage">Bosley Real Estate Ltd., Brokerage · 103 Vanderhoof Ave, East York, ON M4G 2H5</p>
+      </div>
+      <p class="small ti-foot"><a href="calculators.html">Calculators</a> · <a href="listings.html">Listings by email</a> · <a href="press.html">Press</a> · <a href="privacy.html">Privacy</a></p>
     </div>
-    <p class="small ti-foot"><a href="calculators.html">Calculators</a> · <a href="listings.html">Listings by email</a> · <a href="press.html">Press</a> · <a href="privacy.html">Privacy</a></p>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data/neighbourhoods.js?v=10"></script>
   <script src="data/boundaries.js?v=1"></script>
-  <script src="index-core.js?v=2"></script>
   <script src="data/districts.js?v=1"></script>
-  <script src="index-map.js?v=3"></script>
-  <script src="toronto-index.js?v=5"></script>
+  <script src="index-core.js?v=3"></script>
+  <script src="index-map.js?v=4"></script>
+  <script src="toronto-index.js?v=6"></script>
 </body>
 </html>

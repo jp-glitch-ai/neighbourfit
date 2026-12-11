@@ -3,7 +3,7 @@
 **Owner:** Jason Pittelli (maintenance and lead follow-up). **Live site:** https://jp-glitch-ai.github.io/neighbourfit/
 
 ## What it does
-Visitor answers a 3-step quiz → sees top-3 neighbourhood matches → gives name + email (+ optional phone, consent required) → gets a full report → can ask for a call.
+Visitor answers a 3-step quiz → sees 3 closest neighbourhood matches → gives name + email (+ optional phone, consent required) → gets a full report → can ask for a call.
 
 | Event | Where it goes |
 |---|---|
@@ -14,7 +14,7 @@ Visitor answers a 3-step quiz → sees top-3 neighbourhood matches → gives nam
 **Limits:** it never emails or calls leads itself; follow-up is Jason's. No payment or password data is collected.
 
 ## Explore map (`explore.html`)
-A second way in: all 158 neighbourhoods shaded on the map by the same scores as the quiz (`data/neighbourhoods.js`), with City boundaries, TTC station and school overlays (`data/boundaries.js`). Visitors pick up to 3 priorities, click an area for its scores and facts, then **Get my full neighbourhood report** opens the quiz with those priorities preset (`./?priorities=schools,transit,parks&hood=99`). The lead then goes through the normal email gate. It collects nothing itself.
+A second way in: all 158 neighbourhoods on the map (`data/neighbourhoods.js`), with City boundaries, TTC station and school overlays (`data/boundaries.js`). Visitors pick up to 3 priorities and the map lights up the areas that fit (about a third, no numbers). They click an area for what it stands out for and its plain facts, then **Get my full neighbourhood report** opens the quiz with those priorities preset (`./?priorities=schools,transit,parks&hood=99`). The lead then goes through the normal email gate. It collects nothing itself.
 
 - **In the Sheet:** leads that came from the map have `explore:<neighbourhood>` in the **campaign** column.
 - **Safety layer:** police-reported rates, shown with an on-page "information only, not advice" note. Keep that note.
@@ -22,11 +22,12 @@ A second way in: all 158 neighbourhoods shaded on the map by the same scores as 
 - **Pause it:** delete the "Explore all neighbourhoods on the map" link in `index.html` and push; to remove it fully, also delete `explore.html`. The quiz is unaffected either way.
 
 ## Index page and embed widget (`toronto-index.html`, `embed/toronto-top10.html`)
-The NeighbourhoodFit Index page (full version since Dec 6, 2026): headline stats, five findings with charts, the category map (`index-map.js`), the top 10, best value, family favourites, top 10 by category, a sortable/searchable table of all 158 with a CSV download, embed code and citation. Overall = even average of the 8 scores in `data/neighbourhoods.js` (shared logic in `index-core.js`). Every number and finding is worked out from the data when the page loads, so it updates by itself when the data is rebuilt; re-read the five finding headlines after a rebuild.
+The NeighbourhoodFit Index page. Since Dec 10, 2026 it is a neutral A to Z guide (Jason: no area is put above or below another): headline stats, a light-up map (`index-map.js`), findings with count charts, an A to Z table of all 158 with factor filters, search and a CSV download, embed code and citation. "Stands out for" = an area's own three strongest factors of the 8 in `data/neighbourhoods.js` (shared logic, findings and CSV in `index-core.js`). There is no overall score and no order number anywhere. Median home value and the crime rate show only in the panel for one tapped area, never in the table or CSV. Every number and finding is worked out from the data when the page loads; re-read the finding headlines after a rebuild. Never add wording that puts areas in order.
 
 - **Leads:** every link into the map or quiz keeps where the visitor came from. Leads that start on the Index page show `index` in the Sheet's **source** column; leads from the widget on someone else's site show `embed:<their website>` (for example `embed:blogto.com`). The **campaign** column shows `index2026`.
 - **Embed code:** on the Index page ("Put the Index on your site"). It includes a credit line linking back, with your name and the brokerage. The widget needs at most 620 px of height; the code sets 660.
-- **Pause:** remove the "Top 10" link from `explore.html`. To stop the widget on other sites, replace `embed/toronto-top10.html` with a short page linking to the Index (deleting it leaves a broken box on their pages).
+- **Widget:** same address as before, so boxes already on other sites keep working. It now shows a "Find your fit" panel (pick up to 3 factors, one button into the quiz), not a list of areas. Old links such as `toronto-index.html#hood-99` open that area on the map. `toronto-index.html?stands=parks#all` opens the table filtered to one factor.
+- **Pause:** remove the "All 158 areas" link from `explore.html`. To stop the widget on other sites, replace `embed/toronto-top10.html` with a short page linking to the Index (deleting it leaves a broken box on their pages).
 
 ## Homepage hero map (`embed/hero-map.html` on homeistoronto.ca)
 The map at the top of homeistoronto.ca's homepage (since Dec 8, 2026: navy homeistoronto.ca branding, side panel plus map card, same map as the Index page). Tabs colour all 158 neighbourhoods by Overall or one category (Schools, Safety, Transit, Parks, Walkability, Restaurants, Quiet, Families) and list that tab's top 5; tapping an area shows all its scores. The button opens the quiz (whole page) with that category and area preset; "See all 158 ranked" opens the Index page. Shared map code: `index-map.js`.
@@ -51,7 +52,7 @@ A "TRREB districts" button on both maps draws the 35 TRREB districts (C01–C15,
 |---|---|---|---|
 | `listings.html` | Area, home type, budget, bedrooms, how often; name, email, consent box (unticked) | Row in **NeighbourFit Leads** (`type` = `listing-request`, stage `LISTING ALERTS`, tier HOT) and one email to Jason: "New listing request: a buyer in <area>" | Never emails the buyer. Never touches REALM. Jason saves the search himself (skill `listing-alert-setup` writes the click card). |
 | `calculators.html` | Numbers typed by the visitor | Land transfer tax, mortgage, affordability, closing costs, property tax, rent vs buy | Collects nothing. Estimates only; the page says so. |
-| `press.html` | None | Findings, top 10, CSV, citation, contact | Collects nothing. All numbers come from `data/neighbourhoods.js`. |
+| `press.html` | None | Findings, charts, CSV, citation, contact | Collects nothing. All numbers come from `data/neighbourhoods.js`. |
 
 - **Prefill the form:** `listings.html?area=Lawrence%20Park%20North`. The quiz report and the Index page link to it.
 - **Reply:** hit Reply on the email. It goes to the buyer (Reply-To).
