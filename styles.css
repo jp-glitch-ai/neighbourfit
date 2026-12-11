@@ -112,3 +112,6 @@ label.check input { margin-top: 3px; accent-color: var(--blue); }
 .disclaimer a { color: inherit; }
 .logo .logo-a { color: var(--navy); }
 .logo .logo-b { color: var(--blue); font-weight: 600; }
+/* Wordmark in the top bar: "is" and ".ca" in blue, ".ca" smaller. */
+.topbar .tag b { font-weight: 600; color: var(--blue); }
+.topbar .tag small { font-size: .82em; color: var(--blue); }

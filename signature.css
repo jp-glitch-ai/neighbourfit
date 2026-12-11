@@ -10,3 +10,5 @@
 .sig .sig-hit { font-size: 18px; font-weight: 500; letter-spacing: -.01em; color: var(--navy); }
 .sig .sig-hit b { color: var(--blue); font-weight: 600; }
 .sig .sig-brokerage { font-size: 11px; color: var(--muted); }
+/* Wordmark (Jason, Dec 11): ".ca" is smaller than the rest and the same blue as "is". Flat, no gradients. */
+.sig .sig-hit small { font-size: .78em; font-weight: 500; color: var(--blue); }
