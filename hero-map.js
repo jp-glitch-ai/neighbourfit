@@ -314,14 +314,14 @@
     OVERLAY_KEYS.forEach(([k]) => keyBtn[k] && keyBtn[k].setAttribute("aria-pressed", state.overlays[k] ? "true" : "false"));
     if (legend) {
       legend.textContent = !state.mapReady ? "The map could not load right now."
-        : state.picks.length ? `Blue areas stand out for ${pickText()}.` : "Push a button to light up the map.";
+        : state.picks.length ? `Blue areas stand out for ${pickText()}.` : "Find the Toronto neighbourhood that fits your life: pick up to 3 things that matter to you.";
     }
     if (swatch) swatch.hidden = !state.mapReady || !state.picks.length;
     if (picker) picker.value = state.selected == null ? "" : String(state.selected);
     if (fineD) fineD.hidden = !state.overlays.districts;
     if (cta) {
       const name = state.selected != null ? nameOf(state.selected) : "";
-      cta.textContent = name ? `Build my plan around ${name} →` : state.picks.length ? `Build my plan with ${pickText()} →` : "Build my plan →";
+      cta.textContent = name ? `Start finding my home in ${name} →` : state.picks.length ? `Start finding a home with ${pickText()} →` : "Start finding your perfect home →";
       cta.href = ctaHref();
     }
     paint();
