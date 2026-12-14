@@ -1,0 +1,85 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "neighbourfit",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8820",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/jason/Documents/neighbourfit"
+      ],
+      "port": 8820
+    },
+    {
+      "name": "site-analytics-test",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8821",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/jason/Documents/site-analytics/test"
+      ],
+      "port": 8821
+    },
+    {
+      "name": "home-search",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/jason/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/7eea60ec-e519-4873-bcb7-f26f6776ed1e/277c4a31-0a6b-44b8-abac-070c915cb7bf/scratch-2026-11-26-a8ab6b/home-search/server.js",
+        "--demo"
+      ],
+      "port": 5180
+    },
+    {
+      "name": "neighbourfit-c",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8827",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/jason/Documents/neighbourfit"
+      ],
+      "port": 8827,
+      "autoPort": false
+    },
+    {
+      "name": "neighbourfit-b",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8823",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/jason/Documents/neighbourfit"
+      ],
+      "port": 8823
+    },
+    {
+      "name": "audrey-demo",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8830",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/jason/.claude/skills/cross-check/demo"
+      ],
+      "port": 8830
+    }
+  ]
+}
