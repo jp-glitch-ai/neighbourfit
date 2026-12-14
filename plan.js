@@ -357,6 +357,9 @@
   if (urlPri.length) { state.priorities = urlPri; state.mapPicks = true; }
   if (urlHood) { state.hood = urlHood.id; state.mapPicks = true; }
   state.priorities = validPri(Array.isArray(state.priorities) ? state.priorities : []);
+  const QT = ["hot", "warm", "cool"].includes(q.get("tier")) ? q.get("tier") : "";
+  const urlPersona = q.get("persona");
+  if (urlPersona && byId(urlPersona)) state.persona = urlPersona;
   if (state.persona && !byId(state.persona)) state.persona = null;
   window.NFPlan.state = state;
 
@@ -549,9 +552,11 @@
     const lead = {
       type: "plan", source: "plan",
       createdAt: now, timestamp: now,
-      tier: val("#phone") ? "HOT" : "WARM", score: val("#phone") ? 80 : 60,
+      tier: QT === "hot" || (QT !== "cool" && val("#phone")) ? "HOT" : QT === "cool" ? "COOL" : "WARM",
+      score: QT === "hot" ? 90 : QT === "cool" ? 40 : val("#phone") ? 80 : 60,
       name: val("#name"), email: val("#email"), phone: val("#phone"),
-      stage: "PLAN: " + p.who, timeline: "", preapproved: "",
+      stage: "PLAN: " + p.who, timeline: q.get("when") || "", preapproved: q.get("ready") || "",
+      quinn: QT ? "Quinn Questions: " + QT : "",
       persona: p.id, inputs: r.inputs,
       budget: summary,
       results: { headline: r.headline.map((x) => ({ label: x.label, value: x.text })), stages: r.stages.map((s) => ({ title: s.title, done: (state.done[p.id] || []).includes(s.id) })) },
