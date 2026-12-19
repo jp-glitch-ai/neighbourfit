@@ -151,6 +151,9 @@ function render(){
   const v=$('#view');
   if(cur&&valueFor==cur){return renderValue(v,byId(cur))}
   if(cur){return renderContact(v,byId(cur))}
+  if(!db.real&&view!=='settings'){v.innerHTML=`<div class="card" style="margin-top:14px;border-color:#0a66d8"><div class="name">Load your leads</div><p class="sub">Tap below. Pick <b>hubspot-contacts.json</b> from Files → Google Drive → CRM data. Your leads stay on this phone only.</p><label class="btn primary" style="cursor:pointer">📥 Load my leads<input type="file" accept=".json,application/json" style="display:none" onchange="importFile(this.files[0])"></label><p class="sub" style="margin-top:12px">Below: 3 test contacts until you load yours.</p></div>`+'<div id="rest"></div>';const r=document.getElementById('rest');const was=view;if(was==='today'){}return renderRest(r)}
+  renderRest(v)}
+function renderRest(v){
   if(view==='today'){
     const due=[];db.contacts.forEach(c=>c.tasks.forEach(t=>{if(!t.done&&t.due<=todayStr())due.push([c,t])}));
     const drip=dueDrips();
@@ -177,7 +180,7 @@ function render(){
     <small>The Shortcut gets {to, msg} and sends from your own number. No Twilio. $0.</small>
     <h2>Email sign-off</h2><input id="ssig" value="${esc(db.settings.sig)}">
     <div class="row" style="margin-top:16px"><button class="btn primary" onclick="saveSettings()">Save</button></div>
-    <h2>Data</h2><div class="row"><button class="btn ghost" onclick="exportData()">Export backup</button><button class="btn ghost" onclick="if(confirm('Reset to test data?')){localStorage.removeItem(KEY);location.reload()}">Reset test data</button></div>`;
+    <h2>Data</h2><label class="btn primary" style="cursor:pointer;margin-bottom:10px">📥 Load leads file<input type="file" accept=".json,application/json" style="display:none" onchange="importFile(this.files[0])"></label><div class="row"><button class="btn ghost" onclick="exportData()">Export backup</button><button class="btn ghost" onclick="if(confirm('Reset to test data?')){localStorage.removeItem(KEY);location.reload()}">Reset test data</button></div>`;
   }
 }
 function renderContact(v,c){
@@ -200,6 +203,7 @@ window.typeNote=cid=>{const t=prompt('Note');if(t){logIt(byId(cid),'note',t);ren
 window.addTask=(cid,text,due)=>{text=text||prompt('Task');if(!text)return;byId(cid).tasks.push({id:Date.now(),text,due:due||prompt('Due (YYYY-MM-DD)',todayStr())||todayStr(),done:false});save();render()};
 window.toggleDrip=(cid,did)=>{const c=byId(cid);const on=c.drips.findIndex(x=>x.id===did);if(on>=0)c.drips.splice(on,1);else{if(!c.consent&&!confirm('No consent on file. CASL needs consent before drip emails/texts. Mark consent and add?'))return;c.consent=true;c.drips.push({id:did,start:Date.now(),sent:[]});logIt(c,'drip','Added to '+db.drips.find(d=>d.id===did).name)}save();render()};
 window.saveSettings=()=>{db.fields=$('#sf').value.split('\n').map(s=>s.trim()).filter(Boolean);db.stages=$('#ss').value.split('\n').map(s=>s.trim()).filter(Boolean);db.settings.shortcut=$('#ssc').value;db.settings.sig=$('#ssig').value;save();alert('Saved')};
+window.importFile=async f=>{if(!f)return;try{const d=JSON.parse(await f.text());const list=d.contacts||[];if(!list.length)throw 'No contacts in file';if(d.fields){Object.assign(db,d)}else{db.contacts=list}db.real=true;save();alert(list.length+' leads loaded. They are saved on this phone.');view='contacts';render()}catch(e){alert('Could not load: '+e)}};
 window.exportData=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:'application/json'}));a.download='cal-crm-backup.json';a.click()};
 window.editDrip=id=>{let d=db.drips.find(x=>x.id===id);const txt=prompt('Drip steps, one per line: day|email or text|message. Use {first} {address} {area}.',d?d.steps.map(s=>`${s.day}|${s.ch}|${s.text}`).join('\n'):'0|email|Hi {first}, ');if(txt==null)return;const steps=txt.split('\n').map(l=>l.split('|')).filter(p=>p.length>=3).map(p=>({day:+p[0]||0,ch:p[1].trim(),text:p.slice(2).join('|').trim()}));if(!d){const name=prompt('Drip name');if(!name)return;d={id:'d'+Date.now(),name,steps};db.drips.push(d)}else d.steps=steps;save();render()};
 const fill=(t,c)=>t.replace(/\{first\}/g,c.first).replace(/\{address\}/g,c.address).replace(/\{area\}/g,c.custom.Area||'your area');
