@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cal CRM">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<title>Cal Contacts CRM</title>
+<style>
+:root{--blue:#0a66d8;--ink:#111;--mut:#6b7280;--line:#e5e7eb;--bg:#fff;--soft:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);padding-bottom:110px}
+header{position:sticky;top:0;background:#fff;padding:14px 18px 10px;border-bottom:1px solid var(--line);z-index:5}
+h1{font-size:22px;margin:0 0 10px}
+h2{font-size:18px;margin:22px 0 8px}
+input,select,textarea{font:inherit;width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+textarea{min-height:80px}
+main{padding:10px 18px}
+.tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto}
+.tabs button{border:0;background:var(--soft);padding:8px 14px;border-radius:20px;font:inherit;white-space:nowrap}
+.tabs button.on{background:var(--ink);color:#fff}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;background:#fff}
+.row{display:flex;align-items:center;gap:10px}
+.name{font-weight:600;font-size:17px}
+.sub{color:var(--mut);font-size:14px}
+.pill{font-size:12px;padding:3px 9px;border-radius:12px;background:var(--soft);color:var(--ink)}
+.acts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.acts a,.acts button,.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:14px;padding:12px 4px;background:var(--soft);color:var(--ink);text-decoration:none;font:inherit;font-size:13px;min-height:58px}
+.acts .call{background:#e8f1fd;color:var(--blue)}
+.btn.primary{background:var(--blue);color:#fff;flex-direction:row;padding:14px 18px;font-size:16px}
+.btn.ghost{background:var(--soft);flex-direction:row;padding:12px 16px}
+.ico{font-size:22px}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}
+.tl .item{margin:10px 0}
+.tl .when{font-size:12px;color:var(--mut)}
+#mic{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:34px;box-shadow:0 6px 20px rgba(10,102,216,.35);z-index:20}
+#mic.live{background:#d92d20;animation:p 1s infinite}
+@keyframes p{50%{box-shadow:0 0 0 14px rgba(217,45,32,.15)}}
+#say{position:fixed;left:12px;right:12px;bottom:110px;background:#111;color:#fff;border-radius:16px;padding:14px;display:none;z-index:19}
+#say .h{font-size:12px;opacity:.7}
+#say .b{display:flex;gap:8px;margin-top:10px}
+#say .b button{flex:1;border:0;border-radius:12px;padding:12px;font:inherit}
+.ok{background:#22c55e;color:#fff}.no{background:#444;color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--soft);border-radius:14px;padding:12px}
+.stat b{font-size:24px;display:block}
+.hide{display:none}
+.back{border:0;background:none;color:var(--blue);font:inherit;padding:0;margin-bottom:8px}
+label{font-size:13px;color:var(--mut);display:block;margin:10px 0 4px}
+.warn{color:#b42318;font-size:13px}
+small{color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <div class="row" style="justify-content:space-between">
+    <h1>📇 Cal Contacts</h1>
+    <span class="sub" id="today"></span>
+  </div>
+  <input id="q" placeholder="Search name, address, phone…" autocomplete="off">
+  <div class="tabs" id="tabs">
+    <button data-v="today" class="on">Today</button>
+    <button data-v="contacts">Contacts</button>
+    <button data-v="drips">Drips</button>
+    <button data-v="settings">Settings</button>
+  </div>
+</header>
+<main id="view"></main>
+
+<div id="say"><div class="h" id="sayH">Listening…</div><div id="sayT"></div><div class="b hide" id="sayB"><button class="ok" id="sayOk">Send / Do it</button><button class="no" id="sayNo">Cancel</button></div></div>
+<button id="mic" aria-label="Voice command">🎙️</button>
+
+<script>
+/* ---------- Data (stored on this phone; test data only) ---------- */
+const KEY='calcrm.v1';
+const seed={
+  fields:['Budget','Area','Timeline'],
+  stages:['New lead','Talking','Showing','Offer','Client','Past client'],
+  drips:[
+    {id:'buyer',name:'Buyer drip',steps:[{day:0,ch:'email',text:'Hi {first}, great chatting today. Here are homes that fit what you told me.'},{day:3,ch:'text',text:'Hi {first}, it\'s Jason. Any of those homes catch your eye?'},{day:10,ch:'email',text:'{first}, a quick market update for {area}.'}]},
+    {id:'seller',name:'Seller drip',steps:[{day:0,ch:'email',text:'Hi {first}, thanks for the call about {address}. Here is what homes near you sold for.'},{day:7,ch:'text',text:'Hi {first}, it\'s Jason. Want me to drop by {address} for a free price check?'}]},
+    {id:'renter',name:'Renter to buyer',steps:[{day:0,ch:'email',text:'Hi {first}, here is how your rent compares to owning in {area}.'},{day:30,ch:'email',text:'{first}, one month in. Want a simple plan to buy?'}]}
+  ],
+  contacts:[
+    {id:1,first:'Jane',last:'Sample',phone:'+16475550101',email:'jane@example.com',address:'123 Main St',stage:'Talking',consent:true,custom:{Budget:'$900k',Area:'Leslieville',Timeline:'Spring'},drips:[],log:[{t:Date.now()-864e5,type:'call',text:'Called. Wants 3 bed near a park.'}],tasks:[{id:11,text:'Send Leslieville listings',due:new Date().toISOString().slice(0,10),done:false}]},
+    {id:2,first:'Jimmy',last:'Test',phone:'+14165550102',email:'jimmy@example.com',address:'45 Oak Ave',stage:'New lead',consent:false,custom:{Budget:'',Area:'East York',Timeline:''},drips:[],log:[],tasks:[]},
+    {id:3,first:'Priya',last:'Demo',phone:'+16475550103',email:'priya@example.com',address:'8 Lake Rd',stage:'Showing',consent:true,custom:{Budget:'$1.2M',Area:'Danforth',Timeline:'Now'},drips:[],log:[],tasks:[{id:12,text:'Book showing Saturday',due:new Date().toISOString().slice(0,10),done:false}]}
+  ],
+  settings:{shortcut:'CRM Text',sig:'Jason Pittelli, Realtor® | 647 270 2157'}
+};
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||seed;
+/* Value-add date fields (added in v1.1). Dates as YYYY-MM-DD. */
+const VFIELDS=['Birthday','Home bought','Mortgage renewal','Lease end','Life event','Owner or renter'];
+VFIELDS.forEach(f=>{if(!db.fields.includes(f))db.fields.push(f)});
+db.settings.gifts=db.settings.gifts||{coffee:'https://www.starbucks.ca/gift',timmies:'https://www.timhortons.ca/gift-cards',ubereats:'https://www.ubereats.com/gift-cards',flowers:'https://www.google.com/search?q=flower+delivery+toronto',pie:'https://www.google.com/search?q=pie+delivery+toronto'};
+db.settings.trades=db.settings.trades||'Plumber: (add name + phone)\nElectrician: (add)\nPainter: (add)\nMortgage broker: (add)';
+const seedDates={1:{Birthday:'1990-12-20','Owner or renter':'Renter','Lease end':'2027-03-01'},2:{'Home bought':'2025-12-28','Mortgage renewal':'2027-05-01','Owner or renter':'Owner'},3:{Birthday:'1988-01-05','Life event':'New baby'}};
+db.contacts.forEach(c=>{if(seedDates[c.id])Object.entries(seedDates[c.id]).forEach(([k,v])=>{if(!c.custom[k])c.custom[k]=v})});
+localStorage.setItem(KEY,JSON.stringify(db));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const todayStr=()=>new Date().toISOString().slice(0,10);
+$('#today').textContent=new Date().toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'});
+
+/* ---------- Audio notes (IndexedDB) ---------- */
+const idb=new Promise(r=>{const o=indexedDB.open('calcrm-audio',1);o.onupgradeneeded=()=>o.result.createObjectStore('a');o.onsuccess=()=>r(o.result)});
+async function putAudio(k,blob){const d=await idb;d.transaction('a','readwrite').objectStore('a').put(blob,k)}
+async function getAudio(k){const d=await idb;return new Promise(r=>{const q=d.transaction('a').objectStore('a').get(k);q.onsuccess=()=>r(q.result)})}
+
+/* ---------- Channels: all free, all from Jason's own phone ---------- */
+const digits=p=>p.replace(/[^\d]/g,'');
+const telUrl=c=>'tel:'+c.phone;
+const smsUrl=(c,t='')=>'sms:'+c.phone+(t?'&body='+encodeURIComponent(t):'');
+const waUrl=(c,t='')=>'https://wa.me/'+digits(c.phone)+(t?'?text='+encodeURIComponent(t):'');
+const mailUrl=(c,s,b)=>'mailto:'+c.email+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b+'\n\n'+db.settings.sig);
+// Hands-free text: iPhone Shortcut sends from Jason's number with no tap.
+const shortcutUrl=(c,t)=>'shortcuts://run-shortcut?name='+encodeURIComponent(db.settings.shortcut)+'&input=text&text='+encodeURIComponent(JSON.stringify({to:c.phone,msg:t}));
+function logIt(c,type,text,extra){c.log.unshift(Object.assign({t:Date.now(),type,text},extra||{}));save()}
+function go(url){location.href=url}
+
+/* ---------- Views ---------- */
+let view='today',cur=null;
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;cur=null;valueFor=null;render()});
+$('#q').oninput=()=>{view='contacts';cur=null;render()};
+function setTab(){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view))}
+
+function contactCard(c){
+  const next=c.tasks.find(t=>!t.done);
+  const last=c.log[0];
+  return `<div class="card"><div class="row" style="justify-content:space-between" onclick="openC(${c.id})">
+   <div><div class="name">${esc(c.first)} ${esc(c.last)}</div><div class="sub">${esc(c.address)} · ${esc(c.custom.Area||'')}</div>
+   <div class="sub">${last?('Last: '+esc(last.type)+' '+fmt(last.t)):'No touches yet'}${next?' · Next: '+esc(next.text):''}</div></div>
+   <span class="pill">${esc(c.stage)}</span></div>
+   <div class="acts">
+    <a class="call" href="${telUrl(c)}" onclick="logIt(byId(${c.id}),'call','Called')"><span class="ico">📞</span>Call</a>
+    <a href="${smsUrl(c)}" onclick="logIt(byId(${c.id}),'text','Opened text')"><span class="ico">💬</span>Text</a>
+    <a href="${waUrl(c)}" onclick="logIt(byId(${c.id}),'whatsapp','Opened WhatsApp')"><span class="ico">🟢</span>WhatsApp</a>
+    <a href="mailto:${esc(c.email)}"><span class="ico">✉️</span>Email</a>
+    <button onclick="openValue(${c.id})"><span class="ico">🎁</span>Value</button>
+   </div></div>`;
+}
+const byId=id=>db.contacts.find(c=>c.id==id);
+window.openC=id=>{cur=id;valueFor=null;render()};
+
+function render(){
+  setTab();
+  const v=$('#view');
+  if(cur&&valueFor==cur){return renderValue(v,byId(cur))}
+  if(cur){return renderContact(v,byId(cur))}
+  if(view==='today'){
+    const due=[];db.contacts.forEach(c=>c.tasks.forEach(t=>{if(!t.done&&t.due<=todayStr())due.push([c,t])}));
+    const drip=dueDrips();
+    v.innerHTML=`<div class="grid2" style="margin-top:8px">
+      <div class="stat"><b>${due.length}</b>Tasks due</div><div class="stat"><b>${drip.length}</b>Drip steps due</div>
+      <div class="stat"><b>${db.contacts.length}</b>Contacts</div><div class="stat"><b>${db.contacts.filter(c=>c.log.some(l=>Date.now()-l.t<7*864e5)).length}</b>Touched this week</div></div>
+      <h2>Do today</h2>${due.map(([c,t])=>`<div class="card"><div class="row" style="justify-content:space-between"><div><div class="name">${esc(t.text)}</div><div class="sub">${esc(c.first)} ${esc(c.last)}</div></div><button class="btn ghost" onclick="doneTask(${c.id},${t.id})">✓</button></div><div class="acts"><a class="call" href="${telUrl(c)}"><span class="ico">📞</span>Call</a><a href="${smsUrl(c)}"><span class="ico">💬</span>Text</a><a href="${waUrl(c)}"><span class="ico">🟢</span>WhatsApp</a><button onclick="openC(${c.id})"><span class="ico">👤</span>Open</button><button onclick="openValue(${c.id})"><span class="ico">🎁</span>Value</button></div></div>`).join('')||'<p class="sub">Nothing due. 🎉</p>'}
+      <h2>✨ 3 people to delight</h2>${delight().map(([c,i])=>`<div class="card"><div class="name">${esc(c.first)} ${esc(c.last)}</div><div class="sub">${esc(i.v.l)}</div><div class="row" style="margin-top:10px;gap:8px"><button class="btn primary" onclick="sendValue(${c.id},'${i.v.k}')">Send</button><button class="btn ghost" onclick="openValue(${c.id})">More ideas</button></div></div>`).join('')||'<p class="sub">Add birthdays and home dates to get ideas.</p>'}
+      <h2>Drip steps due</h2>${drip.map(([c,d,s,i])=>`<div class="card"><div class="name">${esc(c.first)}: ${esc(d.name)} step ${i+1}</div><div class="sub">${esc(s.ch)} · ${esc(fill(s.text,c))}</div><div class="row" style="margin-top:10px"><button class="btn primary" onclick="sendDrip(${c.id},'${d.id}',${i})">Send now</button></div></div>`).join('')||'<p class="sub">None due.</p>'}
+      <p class="sub" style="margin-top:24px">Tip: tap 🎙️ and say “call Jane”, “text Jimmy I'm 10 minutes out”, “note for Jane at 123 Main she wants a garage”, “put Jane on buyer drip”, “email Priya the listings”, “remind me to call Jimmy tomorrow”.</p>`;
+  }
+  if(view==='contacts'){
+    const q=$('#q').value.toLowerCase();
+    const list=db.contacts.filter(c=>!q||JSON.stringify([c.first,c.last,c.address,c.phone,c.email,c.custom]).toLowerCase().includes(q));
+    v.innerHTML=`<div class="row" style="margin-top:8px"><button class="btn primary" onclick="newC()">＋ New contact</button></div>`+list.map(contactCard).join('');
+  }
+  if(view==='drips'){
+    v.innerHTML=`<p class="sub">Drips only send to contacts with consent on file (CASL). Every step waits for your OK.</p>`+db.drips.map(d=>`<div class="card"><div class="name">${esc(d.name)}</div>${d.steps.map((s,i)=>`<div class="sub">Day ${s.day} · ${s.ch}: ${esc(s.text)}</div>`).join('')}<div class="sub" style="margin-top:8px">On it: ${db.contacts.filter(c=>c.drips.some(x=>x.id===d.id)).map(c=>esc(c.first)).join(', ')||'nobody yet'}</div><button class="btn ghost" style="margin-top:10px" onclick="editDrip('${d.id}')">Edit</button></div>`).join('')+`<button class="btn primary" onclick="editDrip()">＋ New drip</button>`;
+  }
+  if(view==='settings'){
+    v.innerHTML=`<h2>Custom fields</h2><p class="sub">One per line. Shows on every contact.</p><textarea id="sf">${esc(db.fields.join('\n'))}</textarea>
+    <h2>Stages</h2><textarea id="ss">${esc(db.stages.join('\n'))}</textarea>
+    <h2>Hands-free texting</h2><label>iPhone Shortcut name</label><input id="ssc" value="${esc(db.settings.shortcut)}">
+    <small>The Shortcut gets {to, msg} and sends from your own number. No Twilio. $0.</small>
+    <h2>Email sign-off</h2><input id="ssig" value="${esc(db.settings.sig)}">
+    <div class="row" style="margin-top:16px"><button class="btn primary" onclick="saveSettings()">Save</button></div>
+    <h2>Data</h2><div class="row"><button class="btn ghost" onclick="exportData()">Export backup</button><button class="btn ghost" onclick="if(confirm('Reset to test data?')){localStorage.removeItem(KEY);location.reload()}">Reset test data</button></div>`;
+  }
+}
+function renderContact(v,c){
+  v.innerHTML=`<button class="back" onclick="cur=null;render()">‹ Back</button>`+contactCard(c)+`
+   <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="recNote(${c.id})">🎙️ Voice note</button><button class="btn ghost" onclick="typeNote(${c.id})">📝 Note</button><button class="btn ghost" onclick="addTask(${c.id})">✅ Task</button></div>
+   <h2>Details</h2>
+   <label>Stage</label><select onchange="byId(${c.id}).stage=this.value;save()">${db.stages.map(s=>`<option ${s===c.stage?'selected':''}>${esc(s)}</option>`).join('')}</select>
+   ${['first','last','phone','email','address'].map(f=>`<label>${f}</label><input value="${esc(c[f])}" onchange="byId(${c.id})['${f}']=this.value;save()">`).join('')}
+   ${db.fields.map(f=>`<label>${esc(f)}</label><input value="${esc(c.custom[f]||'')}" onchange="byId(${c.id}).custom['${esc(f)}']=this.value;save()">`).join('')}
+   <label><input type="checkbox" style="width:auto" ${c.consent?'checked':''} onchange="byId(${c.id}).consent=this.checked;save()"> Consent to email/text on file (CASL)</label>
+   <h2>Drips</h2>${db.drips.map(d=>{const on=c.drips.some(x=>x.id===d.id);return `<div class="row" style="justify-content:space-between;margin:6px 0"><span>${esc(d.name)}</span><button class="btn ghost" onclick="toggleDrip(${c.id},'${d.id}')">${on?'Remove':'Add'}</button></div>`}).join('')}
+   <h2>Tasks</h2>${c.tasks.map(t=>`<div class="row" style="justify-content:space-between"><span style="${t.done?'text-decoration:line-through;color:#999':''}">${esc(t.text)} <small>${esc(t.due)}</small></span>${t.done?'':`<button class="btn ghost" onclick="doneTask(${c.id},${t.id})">✓</button>`}</div>`).join('')||'<p class="sub">None</p>'}
+   <h2>Timeline</h2><div class="tl">${c.log.map((l,i)=>`<div class="item"><div class="when">${fmt(l.t)} · ${esc(l.type)}</div><div>${esc(l.text)}</div>${l.audio?`<button class="btn ghost" style="margin-top:6px" onclick="play('${l.audio}')">▶︎ Play recording</button>`:''}</div>`).join('')||'<p class="sub">Nothing yet</p>'}</div>`;
+}
+
+/* ---------- Actions ---------- */
+window.doneTask=(cid,tid)=>{const c=byId(cid);const t=c.tasks.find(x=>x.id==tid);t.done=true;logIt(c,'task','Done: '+t.text);render()};
+window.newC=()=>{const id=Date.now();db.contacts.unshift({id,first:'New',last:'',phone:'',email:'',address:'',stage:db.stages[0],consent:false,custom:{},drips:[],log:[],tasks:[]});save();openC(id)};
+window.typeNote=cid=>{const t=prompt('Note');if(t){logIt(byId(cid),'note',t);render()}};
+window.addTask=(cid,text,due)=>{text=text||prompt('Task');if(!text)return;byId(cid).tasks.push({id:Date.now(),text,due:due||prompt('Due (YYYY-MM-DD)',todayStr())||todayStr(),done:false});save();render()};
+window.toggleDrip=(cid,did)=>{const c=byId(cid);const on=c.drips.findIndex(x=>x.id===did);if(on>=0)c.drips.splice(on,1);else{if(!c.consent&&!confirm('No consent on file. CASL needs consent before drip emails/texts. Mark consent and add?'))return;c.consent=true;c.drips.push({id:did,start:Date.now(),sent:[]});logIt(c,'drip','Added to '+db.drips.find(d=>d.id===did).name)}save();render()};
+window.saveSettings=()=>{db.fields=$('#sf').value.split('\n').map(s=>s.trim()).filter(Boolean);db.stages=$('#ss').value.split('\n').map(s=>s.trim()).filter(Boolean);db.settings.shortcut=$('#ssc').value;db.settings.sig=$('#ssig').value;save();alert('Saved')};
+window.exportData=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:'application/json'}));a.download='cal-crm-backup.json';a.click()};
+window.editDrip=id=>{let d=db.drips.find(x=>x.id===id);const txt=prompt('Drip steps, one per line: day|email or text|message. Use {first} {address} {area}.',d?d.steps.map(s=>`${s.day}|${s.ch}|${s.text}`).join('\n'):'0|email|Hi {first}, ');if(txt==null)return;const steps=txt.split('\n').map(l=>l.split('|')).filter(p=>p.length>=3).map(p=>({day:+p[0]||0,ch:p[1].trim(),text:p.slice(2).join('|').trim()}));if(!d){const name=prompt('Drip name');if(!name)return;d={id:'d'+Date.now(),name,steps};db.drips.push(d)}else d.steps=steps;save();render()};
+const fill=(t,c)=>t.replace(/\{first\}/g,c.first).replace(/\{address\}/g,c.address).replace(/\{area\}/g,c.custom.Area||'your area');
+function dueDrips(){const out=[];db.contacts.forEach(c=>{if(!c.consent)return;c.drips.forEach(e=>{const d=db.drips.find(x=>x.id===e.id);if(!d)return;d.steps.forEach((s,i)=>{if(!e.sent.includes(i)&&Date.now()-e.start>=s.day*864e5)out.push([c,d,s,i])})})});return out}
+window.sendDrip=(cid,did,i)=>{const c=byId(cid),d=db.drips.find(x=>x.id===did),s=d.steps[i],e=c.drips.find(x=>x.id===did);e.sent.push(i);const msg=fill(s.text,c);logIt(c,s.ch,'Drip: '+msg);if(s.ch==='text')go(shortcutUrl(c,msg));else go(mailUrl(c,d.name,msg));};
+window.play=async k=>{const b=await getAudio(k);if(b)new Audio(URL.createObjectURL(b)).play()};
+
+/* ---------- Value-add ideas ---------- */
+const D=864e5;
+function nextYearly(s){if(!s)return null;const p=s.split('-');const n=new Date();let d=new Date(n.getFullYear(),+p[1]-1,+p[2]);if(d<new Date(n.toDateString()))d.setFullYear(d.getFullYear()+1);return Math.round((d-new Date(n.toDateString()))/D)}
+function daysTo(s){if(!s)return null;return Math.round((new Date(s)-new Date(new Date().toDateString()))/D)}
+const yrs=s=>s?new Date().getFullYear()-+s.slice(0,4):0;
+const isOwner=c=>/own/i.test(c.custom['Owner or renter']||'');
+const isRenter=c=>/rent/i.test(c.custom['Owner or renter']||'');
+const mo=new Date().getMonth();
+// key, group, label, when it fits (score: higher = more urgent), channel, message, optional gift link
+const VALUE=[
+ {k:'bday',g:'🎂 Life moments',l:'Birthday coffee',fit:c=>{const d=nextYearly(c.custom.Birthday);return d!=null&&d<=7?10-d:0},ch:'text',gift:'coffee',m:c=>`Happy birthday ${c.first}! 🎉 A coffee is on me today. Hope it's a great year. – Jason`},
+ {k:'bdayvn',g:'🎂 Life moments',l:'Birthday voice note',fit:c=>{const d=nextYearly(c.custom.Birthday);return d!=null&&d<=1?9:0},ch:'voice',m:c=>`Happy birthday ${c.first}!`},
+ {k:'anniv',g:'🎂 Life moments',l:'Home anniversary',fit:c=>{const d=nextYearly(c.custom['Home bought']);return d!=null&&d<=14?9:0},ch:'email',m:c=>`Hi ${c.first}, happy ${yrs(c.custom['Home bought'])||1}-year home anniversary at ${c.address}! 🏡 Want a free update on what it's worth today? Just reply "yes".`},
+ {k:'life',g:'🎂 Life moments',l:'Life event card',fit:c=>c.custom['Life event']?7:0,ch:'text',m:c=>`Hi ${c.first}, congratulations on the ${(c.custom['Life event']||'big news').toLowerCase()}! So happy for you. – Jason`},
+ {k:'move',g:'🎂 Life moments',l:'Moving day kit',fit:c=>/client/i.test(c.stage)?5:0,ch:'email',gift:'pie',m:c=>`Hi ${c.first}, moving day checklist: 1) Hydro, gas, water, internet. 2) Canada Post mail forwarding. 3) Update licence and health card address (ServiceOntario). 4) Home insurance. 5) Change locks. Pizza for the movers is on me! – Jason`},
+ {k:'worth',g:'🏠 Home owner',l:"What's my home worth?",fit:c=>isOwner(c)?4:0,ch:'email',m:c=>`Hi ${c.first}, here's a quick value update for ${c.address}, with 3 recent sales nearby. Want the full report? Reply "yes".`},
+ {k:'tax',g:'🏠 Home owner',l:'Property tax reminder',fit:c=>isOwner(c)&&[1,2,5,6].includes(mo)?6:0,ch:'text',m:c=>`Hi ${c.first}, friendly reminder: a Toronto property tax instalment is due soon. If your assessment looks high, you can file a Request for Reconsideration with MPAC. Happy to help. – Jason`},
+ {k:'mort',g:'🏠 Home owner',l:'Mortgage renewal alert',fit:c=>{const d=daysTo(c.custom['Mortgage renewal']);return d!=null&&d<=183&&d>=0?8:0},ch:'text',m:c=>`Hi ${c.first}, your mortgage renews in about ${Math.round(daysTo(c.custom['Mortgage renewal'])/30)} months. Shopping early can save real money. Want an intro to a broker I trust? – Jason`},
+ {k:'maint',g:'🏠 Home owner',l:'Seasonal maintenance',fit:c=>isOwner(c)?3:0,ch:'email',m:c=>`Hi ${c.first}, ${[11,0,1].includes(mo)?'winter':[2,3,4].includes(mo)?'spring':[5,6,7].includes(mo)?'summer':'fall'} home checklist: furnace filter, smoke and CO alarms, gutters, outside taps, AC/furnace service. – Jason`},
+ {k:'trades',g:'🏠 Home owner',l:'Trusted trades list',fit:c=>isOwner(c)?2:0,ch:'text',m:c=>`Hi ${c.first}, here are trades I trust:\n${db.settings.trades}`},
+ {k:'street',g:'🏙️ Neighbourhood',l:'New on your street',fit:c=>c.address?3:0,ch:'email',m:c=>`Hi ${c.first}, here's what listed and sold near ${c.address} this month.`},
+ {k:'events',g:'🏙️ Neighbourhood',l:'Local events',fit:c=>c.custom.Area?2:0,ch:'email',m:c=>`Hi ${c.first}, a few things happening in ${c.custom.Area||'your area'} this month.`},
+ {k:'school',g:'🏙️ Neighbourhood',l:'School and transit update',fit:c=>c.custom.Area?1:0,ch:'email',m:c=>`Hi ${c.first}, school and transit news for ${c.custom.Area||'your area'}.`},
+ {k:'lease',g:'🤝 Renter to buyer',l:'Lease renewal + rent vs buy',fit:c=>{const d=daysTo(c.custom['Lease end']);return d!=null&&d<=90&&d>=0?9:0},ch:'email',m:c=>`Hi ${c.first}, your lease ends in about ${daysTo(c.custom['Lease end'])} days. Want a simple rent-vs-buy number for ${c.custom.Area||'your area'}? No pressure. – Jason`},
+ {k:'fhsa',g:'🤝 Renter to buyer',l:'FHSA check-in',fit:c=>isRenter(c)&&mo===0?7:isRenter(c)?1:0,ch:'text',m:c=>`Hi ${c.first}, quick reminder: your First Home Savings Account (FHSA) room tops up each year. Worth a look. – Jason`},
+ {k:'alerts',g:'🤝 Renter to buyer',l:'Set up listing alerts',fit:c=>/lead|talking|showing/i.test(c.stage)?4:0,ch:'text',m:c=>`Hi ${c.first}, I'll set you up with new-listing alerts in ${c.custom.Area||'your area'}. You'll see homes the day they list. – Jason`},
+ {k:'popby',g:'🎁 Relationship',l:'Pop-by gift',fit:c=>/client/i.test(c.stage)?3:0,ch:'text',gift:'pie',m:c=>`Hi ${c.first}, I left a little something at your door. Just saying thanks! – Jason`},
+ {k:'referral',g:'🎁 Relationship',l:'Referral thank-you',fit:()=>0,ch:'text',gift:'ubereats',m:c=>`${c.first}, thank you so much for the referral. It means a lot. Dinner's on me! – Jason`},
+ {k:'event',g:'🎁 Relationship',l:'Client event invite',fit:c=>/client/i.test(c.stage)?2:0,ch:'email',m:c=>`Hi ${c.first}, you're invited to my client appreciation event! Details to follow. Bring the family.`},
+ {k:'think',g:'🎁 Relationship',l:'"Thinking of you" voice note',fit:c=>{const l=c.log[0];return !l||Date.now()-l.t>60*D?5:0},ch:'voice',m:c=>`Thinking of you`}
+];
+const ideas=c=>VALUE.map(v=>({v,s:v.fit(c)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+// CASL: value messages are personal 1-to-1 notes, but still need consent on file for email/text.
+window.openValue=cid=>{cur=cid;valueFor=cid;render()};
+let valueFor=null;
+function renderValue(v,c){
+  const top=ideas(c).slice(0,3).map(x=>x.v.k);
+  const groups=[...new Set(VALUE.map(x=>x.g))];
+  v.innerHTML=`<button class="back" onclick="valueFor=null;render()">‹ Back to ${esc(c.first)}</button><h2>🎁 Value for ${esc(c.first)}</h2>
+  ${c.consent?'':'<p class="warn">No CASL consent on file. You can still call. Mark consent before texts or emails.</p>'}
+  <h2>Best right now</h2>${top.map(k=>valBtn(c,VALUE.find(x=>x.k===k),true)).join('')||'<p class="sub">Add a birthday, home date or lease date to get ideas.</p>'}
+  ${groups.map(g=>`<h2>${g}</h2>`+VALUE.filter(x=>x.g===g).map(x=>valBtn(c,x)).join('')).join('')}`;
+}
+function valBtn(c,x,hot){return `<div class="card" style="${hot?'border-color:#0a66d8':''}"><div class="name">${esc(x.l)}</div><div class="sub">${x.ch==='voice'?'Record a short voice note, send by WhatsApp':esc(x.m(c))}</div><div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px"><button class="btn primary" onclick="sendValue(${c.id},'${x.k}')">Send ${x.ch==='voice'?'voice note':x.ch==='email'?'email':'text'}</button>${x.ch!=='email'&&x.ch!=='voice'?`<button class="btn ghost" onclick="sendValue(${c.id},'${x.k}','wa')">WhatsApp</button>`:''}${x.gift?`<button class="btn ghost" onclick="gift('${x.gift}')">🎁 Order gift</button>`:''}</div></div>`}
+window.gift=k=>{alert('Opening the gift store. You pay there yourself. Keep gifts within RECO and brokerage limits.');window.open(db.settings.gifts[k],'_blank')};
+window.sendValue=(cid,k,via)=>{const c=byId(cid),x=VALUE.find(y=>y.k===k);
+  if(x.ch==='voice'){return recNote(cid,true)}
+  if(!c.consent&&!confirm('No consent on file (CASL). Send anyway as a personal 1-to-1 message?'))return;
+  const msg=x.m(c);logIt(c,'value',x.l+': '+msg);
+  if(via==='wa')return go(waUrl(c,msg));
+  if(x.ch==='email')return go(mailUrl(c,x.l,msg));
+  return go(shortcutUrl(c,msg))};
+function delight(){const all=[];db.contacts.forEach(c=>{const i=ideas(c)[0];if(i)all.push([c,i])});return all.sort((a,b)=>b[1].s-a[1].s).slice(0,3)}
+
+/* ---------- Voice ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function speak(t){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}}
+function listen(){return new Promise((res,rej)=>{if(!SR)return rej('Voice not supported here. Use Safari on iPhone.');const r=new SR();r.lang='en-CA';r.interimResults=true;let fin='';r.onresult=e=>{fin=[...e.results].map(x=>x[0].transcript).join(' ');$('#sayT').textContent=fin};r.onerror=e=>rej(e.error);r.onend=()=>res(fin.trim());r.start()})}
+const box=(h,t,ask)=>{$('#say').style.display='block';$('#sayH').textContent=h;$('#sayT').textContent=t||'';$('#sayB').classList.toggle('hide',!ask)};
+const hideBox=()=>{$('#say').style.display='none';$('#mic').classList.remove('live')};
+
+// Find a contact by first name, full name, or street address said aloud.
+function findC(s){s=s.toLowerCase();let best=null,score=0;db.contacts.forEach(c=>{let k=0;if(s.includes(c.first.toLowerCase()))k+=2;if(c.last&&s.includes(c.last.toLowerCase()))k+=2;const num=(c.address.match(/^\d+/)||[])[0];if(num&&s.includes(num))k+=2;const st=c.address.replace(/^\d+\s*/,'').split(' ')[0].toLowerCase();if(st&&s.includes(st))k+=1;if(k>score){score=k;best=c}});return best}
+const strip=(s,c)=>s.replace(new RegExp('\\b('+[c.first,c.last].filter(Boolean).join('|')+')\\b','ig'),'').replace(/\bat \d+\s+\w+(\s+(street|st|ave|avenue|road|rd|drive|dr))?\b/i,'').replace(/^\s*(that|saying|to say|,)\s*/i,'').trim();
+
+function parse(t){
+  const s=t.toLowerCase().trim();let m;
+  if(m=s.match(/^(call|phone|dial)\s+(.+)/))return{act:'call',who:m[2]};
+  if(m=t.match(/^(whatsapp|what's app)\s+(.+)/i))return{act:'wa',rest:m[2]};
+  if(m=t.match(/^(text|message|send a text to|tell)\s+(.+)/i))return{act:'text',rest:m[2]};
+  if(m=t.match(/^(email|e-mail|send an email to)\s+(.+)/i))return{act:'email',rest:m[2]};
+  if(m=t.match(/^(add a |make a |take a )?note (for|to|on|about)\s+(.+)/i))return{act:'note',rest:m[3]};
+  if(m=s.match(/^(put|add|start)\s+(.+?)\s+(on|onto|to|in)\s+(the\s+)?(.+?)\s*drip/))return{act:'drip',who:m[2],drip:m[5]};
+  if(m=t.match(/^(remind me to|task|todo|to do)\s+(.+)/i))return{act:'task',rest:m[2]};
+  if(m=s.match(/^send\s+(.+)/)){const v=VALUE.map(x=>({x,n:x.l.toLowerCase().split(/\W+/).filter(w=>w.length>3&&s.includes(w)).length})).sort((a,b)=>b.n-a.n)[0];if(v&&v.n)return{act:'value',who:m[1],k:v.x.k}}
+  if(m=s.match(/^(open|show|pull up)\s+(.+)/))return{act:'open',who:m[2]};
+  if(m=s.match(/^(move|mark|set)\s+(.+?)\s+(to|as)\s+(.+)/))return{act:'stage',who:m[2],stage:m[4]};
+  return{act:'?'}
+}
+function dueFrom(s){const d=new Date();if(/tomorrow/i.test(s))d.setDate(d.getDate()+1);else if(m=s.match(/in (\d+) days?/i))d.setDate(d.getDate()+ +m[1]);else if(/next week/i.test(s))d.setDate(d.getDate()+7);return d.toISOString().slice(0,10)}
+let m;
+
+async function confirmVoice(prompt){box('Say “send” or “cancel”',prompt,true);speak(prompt+'. Say send, or cancel.');return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};$('#sayOk').onclick=()=>fin(true);$('#sayNo').onclick=()=>fin(false);setTimeout(async()=>{try{const a=(await listen()).toLowerCase();if(/\b(send|yes|do it|go|confirm|ok)\b/.test(a))fin(true);else if(a)fin(false)}catch(e){}},2600)})}
+
+async function run(t){
+  const p=parse(t);
+  const need=s=>{const c=findC(s);if(!c){speak('I could not find that contact.');box('Not found',t);setTimeout(hideBox,2500)}return c};
+  if(p.act==='call'){const c=need(p.who);if(!c)return;speak('Calling '+c.first);logIt(c,'call','Called (voice)');hideBox();return go(telUrl(c))}
+  if(p.act==='open'){const c=need(p.who);if(!c)return;hideBox();speak(c.first+'. '+c.stage+'. '+(c.tasks.find(x=>!x.done)?.text||'No open tasks'));return openC(c.id)}
+  if(p.act==='text'||p.act==='wa'){const c=need(p.rest);if(!c)return;const msg=strip(p.rest,c);if(!await confirmVoice(`${p.act==='wa'?'WhatsApp':'Text'} ${c.first}: ${msg}`))return cancel();logIt(c,p.act==='wa'?'whatsapp':'text',msg);hideBox();return go(p.act==='wa'?waUrl(c,msg):shortcutUrl(c,msg))}
+  if(p.act==='email'){const c=need(p.rest);if(!c)return;let msg=strip(p.rest,c);if(/listings?/i.test(msg))msg=`Hi ${c.first}, here are the homes we talked about in ${c.custom.Area||'your area'}.`;if(!await confirmVoice(`Email ${c.first}: ${msg}`))return cancel();logIt(c,'email',msg);hideBox();return go(mailUrl(c,'Following up',msg))}
+  if(p.act==='note'){const c=need(p.rest);if(!c)return;const n=strip(p.rest,c);logIt(c,'note',n);speak('Saved to '+c.first);box('Note saved',c.first+': '+n);setTimeout(hideBox,2000);return render()}
+  if(p.act==='drip'){const c=need(p.who);if(!c)return;const d=db.drips.find(x=>x.name.toLowerCase().includes(p.drip.trim().split(' ')[0]));if(!d){speak('I could not find that drip.');return hideBox()}if(!c.consent){speak('No consent on file for '+c.first+'. I did not add them. Open the card to mark consent.');box('Blocked: no CASL consent',c.first);return setTimeout(hideBox,3500)}if(!await confirmVoice(`Put ${c.first} on ${d.name}`))return cancel();if(!c.drips.some(x=>x.id===d.id)){c.drips.push({id:d.id,start:Date.now(),sent:[]});logIt(c,'drip','Added to '+d.name+' (voice)')}speak('Done.');hideBox();return render()}
+  if(p.act==='task'){const c=findC(p.rest)||db.contacts[0];const due=dueFrom(p.rest);const txt=p.rest.replace(/\b(tomorrow|next week|in \d+ days?)\b/ig,'').trim();c.tasks.push({id:Date.now(),text:txt,due,done:false});save();speak('Task saved for '+due);box('Task saved',txt+' · '+due);setTimeout(hideBox,2000);return render()}
+  if(p.act==='value'){const c=need(p.who);if(!c)return;const x=VALUE.find(y=>y.k===p.k);if(x.ch!=='voice'&&!c.consent){speak('No consent on file for '+c.first+'.');box('Blocked: no CASL consent',c.first);return setTimeout(hideBox,3500)}if(!await confirmVoice(x.l+' for '+c.first+(x.ch==='voice'?'':': '+x.m(c))))return cancel();hideBox();return sendValue(c.id,x.k)}
+  if(p.act==='stage'){const c=need(p.who);if(!c)return;const st=db.stages.find(x=>x.toLowerCase().includes(p.stage.split(' ')[0]));if(st){c.stage=st;logIt(c,'stage','Stage: '+st);speak(c.first+' is now '+st)}hideBox();return render()}
+  speak('Sorry, try: call Jane, text Jimmy, note for Jane, or put Jane on buyer drip.');box('Did not catch a command',t);setTimeout(hideBox,3500);
+}
+function cancel(){speak('Cancelled.');hideBox()}
+$('#mic').onclick=async()=>{$('#mic').classList.add('live');box('Listening…','');try{const t=await listen();if(!t)return hideBox();await run(t)}catch(e){box('Voice error',String(e));setTimeout(hideBox,3000)}$('#mic').classList.remove('live')};
+
+/* Voice note: records audio and transcribes at the same time. */
+window.recNote=async (cid,share)=>{const c=byId(cid);let rec,chunks=[];try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st);rec.ondataavailable=e=>chunks.push(e.data);rec.start()}catch(e){return alert('Mic blocked: '+e)}
+  $('#mic').classList.add('live');box('Recording voice note for '+c.first+'… stop talking to finish','');
+  let text='';try{text=await listen()}catch(e){}
+  rec.onstop=async()=>{const k='a'+Date.now();await putAudio(k,new Blob(chunks,{type:rec.mimeType}));logIt(c,'voice note',text||'(no transcript)',{audio:k});rec.stream.getTracks().forEach(t=>t.stop());hideBox();render();if(share){const f=new File(chunks,'voice-note-for-'+c.first+'.m4a',{type:rec.mimeType});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else go(waUrl(c))}};rec.stop()};
+
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script>
+</body>
+</html>
